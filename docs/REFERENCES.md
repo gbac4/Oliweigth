@@ -37,6 +37,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 | Tendance | régression sur 28 jours, au moins 3 pesées sur 21 jours | ⚠️ | `energy.js` `weightTrend` |
 | Pas d'ajustement | −100 kcal (perte trop lente) / +150 (trop rapide) ; ±100 en stabilisation | ⚠️ | `energy.js` `kcalSuggestion` |
 | Fréquence et cumul | au plus toutes les 3 semaines, total ±300 kcal, toujours validé par la personne | ⚠️ | `energy.js` `ADJ_MAX` |
+| Perte trop rapide en allaitement | dès 14 jours, tendance sur 14 jours > 1 kg/semaine → alerte + proposition de +150 kcal/jour (rappel après 7 jours) | ⚠️ | `alertes.js` |
 | Stabiliser | fourchette ±1 kg ; réaction si la tendance dépasse ±0,25 kg/semaine | ⚠️ | `energy.js`, `rules.js` |
 
 ## 4. Repas et portions

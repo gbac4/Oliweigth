@@ -50,6 +50,9 @@ function menusToReview() {
 }
 function ruleBanners() {
   const b = [];
+  // fiche #50 : sécurité d'abord, la perte trop rapide en allaitement passe en tête
+  const fl = typeof fastLossBanner === 'function' ? fastLossBanner() : '';
+  if (fl) b.push(fl);
   if (isPaused())
     b.push(
       `<div class="alert info">⏸️ Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. En cas de maladie, suis les conseils de ton médecin.</div>`,
