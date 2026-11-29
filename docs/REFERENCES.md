@@ -62,7 +62,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 
 | Règle | Statut | Source | Code |
 |---|---|---|---|
-| Table des aliments pour 100 g | ✅ | Fichier canadien sur les éléments nutritifs (Santé Canada) ; table FAO/INFOODS d'Afrique de l'Ouest | `foods.js` `FOODS` |
+| Table des aliments pour 100 g | ✅ | Fichier canadien sur les éléments nutritifs (Santé Canada) ; table FAO/INFOODS d'Afrique de l'Ouest 2019 (`data/aliments.json`, 6 922 aliments, construction : `tools/foods/`) | `aliments.js`, `foods.js` `FOODS` |
 | Calories des plats de la banque | ⚠️ | **Estimations par plat**, pas encore calculées ingrédient par ingrédient (prévu : phase 1, étape 2) | `config.js`, `pantry.js` |
 | Ajouts rapides et extras | ⚠️ | Valeurs fixes arrondies ; l'auto-surveillance compte plus que la précision (Burke et al., 2011) | `config.js` `ADDS` |
 

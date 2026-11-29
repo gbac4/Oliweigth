@@ -1,0 +1,69 @@
+{
+  "_note": "Nom courant → mots de la table officielle. Utilisé par la recherche d'aliments (js/aliments.js). Ajouter ici plutôt que renommer un aliment.",
+  "macabo": [
+    "chou caraibe"
+  ],
+  "ndole": [
+    "vernonie"
+  ],
+  "feuilles ameres": [
+    "vernonie"
+  ],
+  "whey": [
+    "lactoserum",
+    "proteine"
+  ],
+  "fromage blanc": [
+    "cottage"
+  ],
+  "steak": [
+    "boeuf bifteck"
+  ],
+  "bifteck": [
+    "boeuf bifteck"
+  ],
+  "viande hachee": [
+    "hache"
+  ],
+  "pates": [
+    "pates alimentaires",
+    "spaghetti"
+  ],
+  "spaghetti": [
+    "spaghetti",
+    "pates alimentaires"
+  ],
+  "yaourt": [
+    "yogourt"
+  ],
+  "bissap": [
+    "hibiscus",
+    "oseille"
+  ],
+  "gombo": [
+    "gombo",
+    "okra"
+  ],
+  "baton de manioc": [
+    "manioc"
+  ],
+  "couscous de mais": [
+    "mais"
+  ],
+  "pate d'arachide": [
+    "arachide"
+  ],
+  "beurre de cacahuete": [
+    "arachide"
+  ],
+  "cacahuete": [
+    "arachide"
+  ],
+  "pomme de terre": [
+    "pomme de terre"
+  ],
+  "patate": [
+    "pomme de terre",
+    "patate douce"
+  ]
+}

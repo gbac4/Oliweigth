@@ -13,3 +13,4 @@ Gravité (G) et probabilité (P) de 1 à 3 ; criticité = G × P. Revu tous les 
 | R7 | Conseil perçu comme médical | 2 | 2 | 4 | Avertissement « pas un dispositif médical », renvoi vers diététiste ou médecin | Vérification juridique avant serveur ou version payante | ouvert |
 | R8 | App trop lourde ou difficile à maintenir | 2 | 2 | 4 | 500 lignes max par fichier, calculs séparés, base d'aliments chargée à la demande | Découper `cycle.js` | ouvert |
 | R9 | Perte du compte GitHub du responsable | 3 | 1 | 3 | 2FA | Codes de récupération rangés hors ligne | ouvert |
+| R10 | Licence de la table FAO (WAFCT 2019) : usage non commercial seulement | 2 | 2 | 4 | Bêta gratuite ; source et licence notées dans `tools/foods/SOURCES.md` | Demander l'autorisation de la FAO ou retirer ces données avant toute version payante | ouvert |

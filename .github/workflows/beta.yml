@@ -16,7 +16,7 @@ jobs:
       - name: Construire la version bêta
         run: |
           mkdir site
-          cp -r index.html manifest.webmanifest sw.js icon-192.png icon-512.png css js site/
+          cp -r index.html manifest.webmanifest sw.js icon-192.png icon-512.png css js data site/
           cd site
           # données séparées de l'app normale (même domaine gbac4.github.io)
           sed -i "s/'oliweight\.v2'/'oliweight-beta.v2'/; s/'oliweight\.sync'/'oliweight-beta.sync'/" js/config.js
