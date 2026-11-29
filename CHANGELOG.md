@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.10.0 — 2026-11-29 (base d'aliments officielle)
+- Nouvelle base d'aliments `data/aliments.json` : 5 894 aliments du Fichier canadien sur les éléments nutritifs (Santé Canada) et 1 028 de la table FAO d'Afrique de l'Ouest 2019, avec calories, protéines, lipides, glucides, fibres et fer pour 100 g, et 15 983 mesures maison (tasse, pièce, tranche). Chargée seulement à la première recherche (≈ 250 Ko compressé), gardée hors ligne.
+- Aucun aliment écarté par oubli : tout est gardé sauf les aliments pour bébés (règle écrite). Synonymes courants : macabo → chou caraïbe, ndolé → vernonie, steak → bifteck de bœuf, whey → lactosérum…
+- Safou (Dacryodes edulis, 263 kcal/100 g, FAO/USDA 1968) et okok (Gnetum, 103 kcal/100 g, PROTA) ajoutés depuis des sources publiées et citées ; « whey » renvoie à la poudre protéinée (78 g de protéines/100 g), pas à la poudre de lactosérum.
+- Recherche classée : l'aliment simple avant les plats qui le contiennent, les abats et les produits aromatisés seulement s'ils sont demandés.
+- Construction reproductible : `tools/foods/build_foods.py`, sources et empreintes dans `tools/foods/SOURCES.md`. Pas encore d'écran : la calculatrice (étape suivante) s'en servira.
+
 ## 3.9.0 — 2026-11-26 (changer les menus de la semaine)
 - Menus : « Changer de plat » sur chaque repas des jours à venir (semaine en cours et suivantes) : plats équivalents ou « Mes recettes ». Les calories, l'écran Aujourd'hui et la liste de courses suivent. Avec la cuisine pour 2 jours, le jour voisin qui a le même plat change aussi. Demande d'un testeur.
 - Aujourd'hui : « Pas aujourd'hui ? Échanger avec un autre jour » : le repas est échangé avec celui d'un jour suivant de la semaine (pas pour un « je n'aime pas », pour un « pas envie aujourd'hui »).

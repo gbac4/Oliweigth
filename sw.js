@@ -2,7 +2,7 @@
 // Change VERSION à chaque mise en ligne : les téléphones récupèrent alors la nouvelle version.
 // Seulement nos propres caches : une autre app du même domaine (la bêta) garde les siens.
 const CACHE_PREFIX = 'oliweight-v';
-const VERSION = 'oliweight-v3.9.0';
+const VERSION = 'oliweight-v3.10.0';
 const CORE = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const CORE = [
   './js/photos.js',
   './js/menus.js',
   './js/foods.js',
+  './js/aliments.js',
   './js/recipes.js',
   './js/semaine.js',
   './js/planedit.js',
