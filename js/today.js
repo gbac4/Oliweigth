@@ -89,6 +89,7 @@ function renderToday() {
   $('quickFeed').classList.toggle('hidden', !isBreastfeeding());
   renderRing();
   renderExtras();
+  renderCalc();
   const slots = effCodes(selectedDate),
     base = planFor(selectedDate),
     act = activeSlots(selectedDate),
