@@ -1,0 +1,21 @@
+{
+  "_note": "Aliments absents du FCÉN et de la table FAO 2019, ajoutés à partir d'une source publiée et citée. Jamais de valeur inventée. Pour 100 g de partie comestible, frais.",
+  "aliments": [
+    {
+      "id": "lit:safou",
+      "n": "Safou (prune africaine, Dacryodes edulis), pulpe, cru",
+      "g": "Fruits et jus de fruits",
+      "k": 263, "p": 4.6, "f": 23.2, "c": 6.7, "fi": 8.2, "fe": 0.8,
+      "source": "FAO/USDA, Food Composition Table for Use in Africa (1968), n° 877 : 263 kcal, eau 56,2 g, protéines 4,6 g, lipides 23,2 g, glucides totaux 14,9 g dont fibres 8,2 g, fer 0,8 mg. Glucides disponibles = 14,9 − 8,2. Teneur en lipides très variable selon la variété et la maturité.",
+      "url": "https://www.fao.org/4/x6877e/X6877E13.htm"
+    },
+    {
+      "id": "lit:okok",
+      "n": "Okok / eru (Gnetum africanum, G. buchholzianum), feuilles fraîches, crues",
+      "g": "Légumes et produits végétaux",
+      "k": 103, "p": 6.0, "f": 1.3, "c": 16.1, "fi": 5.5, "fe": 5.6,
+      "source": "PROTA (Ressources végétales de l'Afrique tropicale), fiche Gnetum buchholzianum, d'après Leung, Busson et Jardin (1968) : 103 kcal, eau 70 g, protéines 6,0 g, lipides 1,3 g, glucides 21,6 g, fibres 5,5 g, fer 5,6 mg. Glucides disponibles = 21,6 − 5,5. Feuilles crues : la cuisson (eau, huile, arachide) change la valeur du plat.",
+      "url": "https://uses.plantnet-project.org/en/Gnetum_buchholzianum_(PROTA)"
+    }
+  ]
+}

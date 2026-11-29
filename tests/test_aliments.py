@@ -21,7 +21,8 @@ def test_file_is_complete_and_traceable():
     m = d["meta"]
     assert m["colonnes"][:4] == ["id", "n", "g", "k"]
     assert m["sources"]["cnf"]["aliments"] > 5800 and m["sources"]["fao"]["aliments"] > 1000
-    assert all(len(h) == 64 for s in m["sources"].values() for h in s["fichiers"].values())  # empreintes SHA-256
+    assert all(len(h) == 64 for k in ("cnf", "fao") for h in m["sources"][k]["fichiers"].values())  # empreintes SHA-256
+    assert all(v["url"].startswith("https://") for v in m["sources"]["litterature"].values())  # ajouts sourcés
     ids = [f[0] for f in d["foods"]]
     assert len(ids) == len(set(ids))
     assert all(f[3] is not None and 0 <= f[3] <= 902 for f in d["foods"])  # kcal pour 100 g, ≤ huile pure
@@ -70,3 +71,14 @@ def test_search_ranks_simple_food_first(page):
     assert first("banane") == "banane, crue"
     assert "partiellement ecreme" in first("lait 1%")  # pas le lait à la fraise
     assert "maternel" not in first("lait")
+
+
+def test_literature_foods_and_whey(page):
+    page.evaluate("loadFoods()")
+    page.wait_for_function("FOOD_DB !== null")
+    first = lambda q: page.evaluate(f"searchFoods({q!r}, 1)[0].id")
+    assert first("safou") == "lit:safou" and first("okok") == "lit:okok" and first("eru") == "lit:okok"
+    assert page.evaluate("foodNutrients('lit:safou', 100).kcal") == 263
+    assert "FAO/USDA" in page.evaluate("foodSourceLabel(FOOD_DB.byId.get('lit:safou'))")
+    # « whey » = poudre protéinée (≈ 78 g de protéines), pas la poudre de lactosérum (≈ 12 g)
+    assert first("whey") == "cnf:7231"

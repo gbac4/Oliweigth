@@ -127,5 +127,7 @@ function measureLabel(label) {
     .replace(/^5 ml\b/, '1 c. à thé (5 ml)');
 }
 function foodSourceLabel(f) {
+  if (f.id.startsWith('lit:'))
+    return FOOD_DB?.meta.sources.litterature?.[f.id]?.source.split(' : ')[0] || 'Littérature';
   return f.id.startsWith('fao:') ? 'FAO, Afrique de l’Ouest 2019' : 'Santé Canada (FCÉN)';
 }

@@ -10,8 +10,7 @@
     "vernonie"
   ],
   "whey": [
-    "lactoserum",
-    "proteine"
+    "poudre proteinee"
   ],
   "fromage blanc": [
     "cottage"
@@ -65,5 +64,23 @@
   "patate": [
     "pomme de terre",
     "patate douce"
+  ],
+  "proteine en poudre": [
+    "poudre proteinee"
+  ],
+  "poudre de proteine": [
+    "poudre proteinee"
+  ],
+  "okok": [
+    "gnetum"
+  ],
+  "eru": [
+    "gnetum"
+  ],
+  "koko": [
+    "gnetum"
+  ],
+  "prune africaine": [
+    "safou"
   ]
 }

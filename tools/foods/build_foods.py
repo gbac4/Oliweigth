@@ -125,6 +125,8 @@ def main():
     a = ap.parse_args()
     cnf, measures, excluded, cnf_files = build_cnf(a.cnf)
     fao = build_wafct(a.wafct)
+    # Aliments absents des deux tables, ajoutés depuis une source publiée (tools/foods/ajouts.json)
+    extra = json.load(open(os.path.join(os.path.dirname(__file__), 'ajouts.json'), encoding='utf-8'))['aliments']
     # Format compact : [id, nom, groupe, kcal, prot, lip, gluc, fibres, fer, estimés]
     keys = ['id', 'n', 'g', 'k', 'p', 'f', 'c', 'fi', 'fe']
     data = {
@@ -138,9 +140,10 @@ def main():
                         'fichiers': {os.path.basename(p): sha256(p) for p in cnf_files}},
                 'fao': {'nom': 'Table de composition des aliments d’Afrique de l’Ouest 2019 (FAO/INFOODS)',
                         'aliments': len(fao), 'fichiers': {os.path.basename(a.wafct): sha256(a.wafct)}},
+                'litterature': {e['id']: {'source': e['source'], 'url': e['url']} for e in extra},
             },
         },
-        'foods': [[f.get(k) for k in keys] + [f.get('e', [])] for f in cnf + fao],
+        'foods': [[f.get(k) for k in keys] + [f.get('e', [])] for f in cnf + fao + extra],
         'measures': measures,
         'synonymes': {k: v for k, v in json.load(open(os.path.join(os.path.dirname(__file__), 'synonymes.json'), encoding='utf-8')).items() if not k.startswith('_')},
     }

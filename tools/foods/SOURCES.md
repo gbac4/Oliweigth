@@ -28,4 +28,4 @@ Les fichiers bruts (plus de 20 Mo) ne sont **pas versionnés**. Pour refaire l'e
 - FAO : une valeur entre crochets dans la table est « estimée » ; elle est gardée et marquée (`estimes`).
 - Mesures maison (tasse, pièce, tranche) : conversions en grammes du FCÉN (type 6).
 - Noms courants absents des tables (macabo, ndolé, whey…) : `synonymes.json`, jamais en renommant un aliment.
-- Aliments absents des deux tables (safou, okok/gnetum, whey isolée, fromage blanc 0 %) : **pas de valeur inventée** ; saisie de l'étiquette (marquée « étiquette ») ou source fournie et documentée ici.
+- Aliments absents des deux tables : ajoutés seulement depuis une **source publiée et citée** (`ajouts.json`, identifiant `lit:`) : safou (FAO/USDA 1968), okok (PROTA, d'après Leung et al. 1968). Sinon saisie de l'étiquette. Restent sans valeur : fromage blanc 0 % (équivalent le plus proche : fromage cottage), whey isolée (la poudre protéinée de lactosérum du FCÉN, ou l'étiquette de la marque).
