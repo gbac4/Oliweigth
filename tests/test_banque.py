@@ -1,0 +1,83 @@
+"""Banque, lot 1 : recettes de la testeuse 1 visibles par toutes, et passage aux menus de l'app."""
+from conftest import fixture, load_state, state
+
+NEW = ["P13", "C13", "C14", "C15", "C16", "C17", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
+
+
+def bank(page):
+    return page.evaluate("Object.fromEntries(recipeBank().map(r => [r.code, r]))")
+
+
+def test_new_recipes_in_bank_with_kcal_and_moment(page):
+    b = bank(page)
+    for c in NEW:
+        assert c in b, c
+        assert b[c]["kcal"] > 0
+    assert b["P13"]["moment"] == "P"
+    assert all(b[c]["moment"] == "C" for c in ["C13", "C14", "C15", "C16", "C17"])
+    assert all(b[c]["moment"] == "R" for c in ["B1", "B2", "B3", "B4", "B5", "B6", "B7"])
+    assert b["S-C"]["kcal"] == 498
+
+
+def test_families_for_ma_semaine_type(page):
+    fam = page.evaluate("Object.fromEntries(['B1','B2','B3','B4','B5','B6','B7','S-C'].map(c => [c, familyOfMeal(DEFAULT_MEALS[c])]))")
+    assert fam == {
+        "B1": "volaille",
+        "B2": "volaille",
+        "B3": "boeuf",
+        "B4": "boeuf",
+        "B5": "boeuf",
+        "B6": "volaille",
+        "B7": "mer",
+        "S-C": "boeuf",
+    }
+
+
+def excluded(page, prof):
+    return set(
+        page.evaluate(
+            "p => { const ok = new Set(compatibleRecipes(p).map(r => r.code));"
+            " return recipeBank().filter(r => !ok.has(r.code)).map(r => r.code); }",
+            prof,
+        )
+    )
+
+
+def test_allergies_cover_new_recipes(page):
+    ex = excluded(page, {"allergies": "crustacés"})
+    assert {"B3", "B4", "B5", "B7", "S-C"} <= ex  # écrevisses séchées et crevettes
+    assert excluded(page, {"allergies": "écrevisse"}) >= {"B3", "S-C"}
+    lait = excluded(page, {"allergies": "lait"})
+    assert {"P13", "C13", "C15", "C16", "C17"} <= lait
+    assert "B4" not in lait
+    assert "C15" in excluded(page, {"allergies": "noix"})
+    assert "B2" in excluded(page, {"sante": ["coeliaque"]})  # croûtons
+
+
+def test_soy_drink_is_not_dairy(page):
+    tags = page.evaluate("recipeMeta('X1', {nom:'Test', ing:['O:Lait de soya', 'L:Noix de coco']}).tags")
+    assert "lait" not in tags and "noix" not in tags
+
+
+def test_migration_adds_recipes_and_updates_s_c(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    d = state(page)
+    for c in NEW:
+        assert c in d["meals"], c
+    assert d["meals"]["S-C"]["kcal"] == 498
+    assert "120 g de bœuf" in d["meals"]["S-C"]["details"]
+
+
+def test_switch_published_cycle_to_bank(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    before = state(page)
+    assert before["meta"].get("menusFrom") != "banque"
+    page.click("[data-screen=settings]")
+    assert page.locator("[data-regen]").count() == 0
+    page.once("dialog", lambda dlg: dlg.accept())
+    page.click("#profileWarn [data-tobank]")
+    d = state(page)
+    assert d["meta"]["menusFrom"] == "banque"
+    assert d["current"]["basePlan"] == before["current"]["basePlan"]  # semaine en cours inchangée
+    assert d["weeks"][0]["startDate"] == "2026-11-16"
+    assert page.locator("#profileWarn [data-tobank]").count() == 0

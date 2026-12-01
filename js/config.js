@@ -6,7 +6,7 @@ var SYNC_KEY = 'oliweight.sync',
   syncTimer = null,
   syncBusy = false,
   BLOCS = {1: [1, 2], 3: [3, 4], 5: [5, 6]};
-const APP_VERSION = '3.11.0';
+const APP_VERSION = '3.12.0';
 const KEY = 'oliweight.v2';
 const LEGACY_KEYS = ['oliweight.v1', 'zen.v1'];
 const REASONS = [
@@ -254,6 +254,137 @@ const DEFAULT_MEALS = {
     details: 'Okok (moitié moins d’huile et d’arachide) + ½ bâton de manioc (environ 100 g).',
     ing: ['L:Feuilles d’okok', 'P:Bœuf maigre', 'E:Pâte d’arachide', 'F:Bâton de manioc'],
   },
+  // Banque, lot 1 (2026-11-30) : recettes de la testeuse 1, quantités écrites sur ses cartes,
+  // calories recalculées avec data/aliments.json (voir docs/DECISIONS.md). « socle » regroupe les variantes d'un même plat.
+  P13: {
+    nom: 'Porridge protéiné aux bleuets',
+    socle: 'porridge-bleuets',
+    details:
+      '50 g de flocons d’avoine + 50 g de fromage blanc 0 % + 150 ml de lait 1 % + ¼ de mesure de whey (environ 6 g), bien mélangés.\nAjouter 150 g de bleuets surgelés (1 tasse). Se prépare la veille.',
+    ing: [
+      'F:Flocons d’avoine',
+      'O:Fromage blanc 0 %',
+      'O:Lait 1 %',
+      'O:Poudre de protéines (whey)',
+      'L:Bleuets surgelés',
+    ],
+    kcal: 395,
+  },
+  C13: {
+    nom: 'Poivron farci au thon',
+    socle: 'poivron-farci',
+    details:
+      '½ poivron (80 g) garni de 60 g de thon au naturel égoutté + 30 g de tomate et 15 g d’oignon en dés, herbes.\nDessus : 15 g de fromage râpé. Four 180 °C, 12 à 15 min.',
+    ing: ['L:Poivrons', 'P:Thon au naturel', 'L:Tomates', 'L:Oignons', 'O:Fromage râpé'],
+    kcal: 145,
+  },
+  C14: {
+    nom: 'Poivron farci à la sardine',
+    socle: 'poivron-farci',
+    details:
+      '½ poivron (80 g) garni de 60 g de sardines à l’huile bien égouttées + 30 g de tomate et 15 g d’oignon en dés, herbes.\nDessus : 15 g de fromage râpé. Four 180 °C, 12 à 15 min.',
+    ing: ['L:Poivrons', 'P:Sardines', 'L:Tomates', 'L:Oignons', 'O:Fromage râpé'],
+    kcal: 217,
+  },
+  C15: {
+    nom: 'Pomme rôtie façon crumble',
+    details:
+      '1 petite pomme en dés (100 g) + cannelle, 2 min au micro-ondes.\nDessus : 150 g de skyr ou de fromage blanc 0 % + 10 g de noix de Grenoble concassées.',
+    ing: ['L:Pommes', 'O:Skyr ou fromage blanc 0 %', 'E:Noix de Grenoble', 'E:Cannelle'],
+    kcal: 205,
+  },
+  C16: {
+    nom: 'Verrine thon-concombre',
+    details:
+      '80 g de concombre en dés au fond du verre.\nDessus : 80 g de thon au naturel émietté mélangé à 50 g de fromage blanc 0 %, 1 c. à soupe de jus de citron, ciboulette, sel, poivre.',
+    ing: ['L:Concombres', 'P:Thon au naturel', 'O:Fromage blanc 0 %', 'L:Citrons'],
+    kcal: 140,
+  },
+  C17: {
+    nom: 'Boisson lattée protéinée',
+    details:
+      'Au mélangeur : 200 ml de boisson de soya non sucrée + 20 g de poudre de protéines (whey) + 50 g de yogourt grec 0 % + une saveur, et des glaçons.\nSaveurs (160 à 195 kcal) : matcha (½ c. à thé), cannelle, 50 g de fraises, 3 g de coco râpée, 1 c. à soupe de caramel sans sucre, cacao (1 c. à thé), 5 g de poudre de noisette, 30 g de banane, caroube, 1 c. à thé de beurre d’arachide, 50 g de framboises, de pêche ou de myrtilles.',
+    ing: ['O:Boisson de soya non sucrée', 'O:Poudre de protéines (whey)', 'O:Yogourt grec 0 %'],
+    kcal: 175,
+  },
+  B1: {
+    nom: 'Poulet grillé, riz basmati et salade',
+    details:
+      '130 g de blanc de poulet grillé (cuit) + 120 g de riz basmati cuit.\nSalade : 100 g de tomates, 80 g de concombre, 20 g d’oignon, persil, 1 c. à thé d’huile d’olive (5 g), ail et épices.',
+    ing: ['P:Poulet', 'F:Riz basmati', 'L:Tomates', 'L:Concombres', 'L:Oignons', 'E:Huile d’olive'],
+    kcal: 442,
+  },
+  B2: {
+    nom: 'Salade composée au poulet grillé',
+    details:
+      '200 g de laitue + 140 g de poulet grillé en lamelles + 50 g de tomates cerises + 15 g de croûtons + 10 g d’oignons grillés.\nSauce : 20 g de mayonnaise + 1 c. à thé de jus de citron (réduire la mayonnaise pour alléger).',
+    ing: ['L:Laitue', 'P:Poulet', 'L:Tomates cerises', 'F:Croûtons', 'E:Oignons grillés', 'E:Mayonnaise', 'L:Citrons'],
+    kcal: 500,
+  },
+  B3: {
+    nom: 'Mets de pistache et bobolo',
+    details:
+      '35 g de graines de courge moulues (pistache) mixées avec 1 petit œuf, 10 g d’écrevisses séchées et un peu de bouillon + 70 g de bœuf maigre cuit en dés, cuit à la vapeur 45 min.\nAvec 90 g de bobolo (bâton de manioc).',
+    ing: ['E:Graines de courge moulues', 'P:Bœuf maigre', 'O:Œufs', 'P:Écrevisses séchées', 'F:Bâton de manioc'],
+    kcal: 500,
+  },
+  B4: {
+    nom: 'Ndolé aux graines de courge et plantain vapeur',
+    socle: 'ndole',
+    details:
+      '150 g de feuilles de ndolé lavées + 80 g de bœuf maigre + 50 g de crevettes + 20 g de graines de courge moulues + 10 g d’écrevisses séchées, 1 c. à thé d’huile (5 g).\nAvec 100 g de plantain mûr cuit à la vapeur.',
+    ing: [
+      'L:Feuilles de ndolé',
+      'P:Bœuf maigre',
+      'P:Crevettes',
+      'E:Graines de courge moulues',
+      'P:Écrevisses séchées',
+      'E:Huile végétale',
+      'F:Plantains',
+    ],
+    kcal: 586,
+  },
+  B5: {
+    nom: 'Ndolé aux graines de courge et manioc vapeur',
+    socle: 'ndole',
+    details:
+      '150 g de feuilles de ndolé lavées + 80 g de bœuf maigre + 50 g de crevettes + 20 g de graines de courge moulues + 10 g d’écrevisses séchées, 1 c. à thé d’huile (5 g).\nAvec 85 g de manioc cuit (vapeur ou bouilli).',
+    ing: [
+      'L:Feuilles de ndolé',
+      'P:Bœuf maigre',
+      'P:Crevettes',
+      'E:Graines de courge moulues',
+      'P:Écrevisses séchées',
+      'E:Huile végétale',
+      'F:Manioc',
+    ],
+    kcal: 538,
+  },
+  B6: {
+    nom: 'Nkui, poulet grillé et couscous de maïs',
+    details:
+      '130 g de blanc de poulet grillé sans matière grasse + 120 g de couscous de maïs cuit + 100 ml de sauce nkui.\nAvec 150 g d’épinards sautés dans 1 c. à thé d’huile (5 g) et de l’ail.',
+    ing: ['P:Poulet', 'F:Farine de maïs', 'E:Épices à nkui', 'L:Épinards', 'E:Huile végétale'],
+    kcal: 499,
+  },
+  B7: {
+    nom: 'Sauce gombo aux crevettes + couscous de maïs',
+    socle: 'gombo',
+    details:
+      '150 g de crevettes crues décortiquées + 150 g de gombo frais haché + 50 g de tomate + 40 g d’oignon, céleri et poireau + 10 g d’écrevisses séchées, 1 c. à thé d’huile (5 g).\nAvec 120 g de couscous de maïs cuit.',
+    ing: [
+      'P:Crevettes',
+      'L:Gombo',
+      'L:Tomates',
+      'L:Oignons',
+      'L:Céleri',
+      'L:Poireaux',
+      'P:Écrevisses séchées',
+      'E:Huile végétale',
+      'F:Farine de maïs',
+    ],
+    kcal: 499,
+  },
   'S-A': {
     nom: 'Poisson braisé sauce tomate + plantain',
     details:
@@ -268,9 +399,21 @@ const DEFAULT_MEALS = {
   },
   'S-C': {
     nom: 'Sauce gombo au bœuf maigre + couscous de maïs',
+    socle: 'gombo',
     details:
-      'Gombo et épinards, 1 c. à soupe d’huile de palme par personne, bœuf maigre (environ 100 g) + crevettes séchées + 1 petite boule de couscous (taille d’un poing fermé, environ 150 g).\nCuisiné une fois pour vendredi et samedi.',
-    ing: ['L:Gombo', 'L:Épinards', 'P:Bœuf maigre', 'P:Crevettes séchées', 'E:Huile de palme', 'F:Farine de maïs'],
+      '120 g de bœuf maigre en dés + 150 g de gombo frais haché + 50 g de tomate + 40 g d’oignon, céleri et poireau + 10 g d’écrevisses séchées, 1 c. à thé d’huile (5 g).\nAvec 120 g de couscous de maïs cuit.\nCuisiné une fois pour vendredi et samedi.',
+    ing: [
+      'P:Bœuf maigre',
+      'L:Gombo',
+      'L:Tomates',
+      'L:Oignons',
+      'L:Céleri',
+      'L:Poireaux',
+      'P:Écrevisses séchées',
+      'E:Huile végétale',
+      'F:Farine de maïs',
+    ],
+    kcal: 498,
   },
   'S-D': {
     nom: 'Poisson grillé, épinards, taro',
