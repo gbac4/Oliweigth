@@ -274,6 +274,18 @@ const PATCHES = [
       if (!d.meals.C3) d.meals.C3 = clone(DEFAULT_MEALS.C3);
     },
   },
+  {
+    // Banque, lot 1 : nouveaux plats visibles par toutes ; S-C remplacé par la version mesurée de la carte,
+    // seulement si la personne ne l'a pas modifié.
+    id: 'banque-lot1',
+    run: (d) => {
+      ['P13', 'C13', 'C14', 'C15', 'C16', 'C17', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'].forEach((k) => {
+        if (!d.meals[k]) d.meals[k] = clone(NEW_MEALS[k]);
+      });
+      const sc = d.meals['S-C'];
+      if (!sc || String(sc.details || '').startsWith('Gombo et épinards')) d.meals['S-C'] = clone(NEW_MEALS['S-C']);
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];

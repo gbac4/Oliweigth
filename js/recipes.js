@@ -12,14 +12,14 @@ const BUDGETS = {serre: 'Économique', moyen: 'Moyen', confortable: 'Plus cher'}
 const TEMPS = {court: 'Rapide', moyen: 'Moyen', long: 'Long'};
 const MOMENTS = {P: 'Petit-déjeuner', C: 'Collation', R: 'Repas (dîner ou souper)'};
 const TAGS = {
-  gluten: [/pain|pates|spaghetti|nouilles|couscous de ble|orge|tortilla|flourish|pita/, 'Gluten'],
+  gluten: [/pain|pates|spaghetti|nouilles|couscous de ble|orge|tortilla|flourish|pita|crouton|craquelin/, 'Gluten'],
   arachide: [/arachide/, 'Arachide'],
   poisson: [/sardine|maquereau|tilapia|saumon|truite|thon|poisson/, 'Poisson'],
-  crustaces: [/crevette/, 'Crustacés'],
-  lait: [/\blait\b(?! de coco)|yaourt|fromage|feta|whey/, 'Produits laitiers'],
+  crustaces: [/crevette|ecrevisse/, 'Crustacés'],
+  lait: [/\blait\b(?! de (?:coco|soya|soja|amande))|yaourt|yogourt|skyr|fromage|feta|whey/, 'Produits laitiers'],
   oeuf: [/\boeufs?\b|omelette/, 'Œuf'],
   porc: [/jambon|porc/, 'Porc'],
-  noix: [/amande|noix/, 'Noix'],
+  noix: [/amande|noix(?! de coco)|noisette/, 'Noix'],
   sel: [/crevettes sechees|bouillon|jambon|feta/, 'Riche en sel'],
   sucre: [/miel|sirop|sucre|jus de fruit|chocolat/, 'Sucres ajoutés'],
   fer: [/epinard|lentille|haricot|boeuf|pois chiche|sardine|okok/, 'Riche en fer'],
@@ -30,9 +30,9 @@ const ALLERGY_WORDS = [
   [/lait|lactose|laitier/, 'lait'],
   [/gluten|ble/, 'gluten'],
   [/poisson/, 'poisson'],
-  [/crevette|fruits de mer|crustace/, 'crustaces'],
+  [/crevette|ecrevisse|fruits de mer|crustace/, 'crustaces'],
   [/\boeufs?\b|omelette/, 'oeuf'],
-  [/noix|amande/, 'noix'],
+  [/noix|amande|noisette/, 'noix'],
   [/porc|jambon/, 'porc'],
 ];
 function nrm(x) {
@@ -323,11 +323,36 @@ function ensureFutureWeeks() {
   return ch;
 }
 function regenButtonHTML() {
-  return canRegenerateMenus()
-    ? `<button type="button" data-regen style="margin-top:8px;width:100%">🔄 Refaire mes menus à partir de lundi prochain</button>`
+  if (canRegenerateMenus())
+    return `<button type="button" data-regen style="margin-top:8px;width:100%">🔄 Refaire mes menus à partir de lundi prochain</button>`;
+  // Cycle publié (ex. menus importés) : on propose de passer aux menus créés par l'app, sans toucher la semaine en cours.
+  return data.current
+    ? `<button type="button" data-tobank style="margin-top:8px;width:100%">🔄 Passer aux menus créés par l’app (à partir de lundi prochain)</button>`
     : '';
 }
+// Passe un cycle publié aux menus de la banque : semaine en cours, historique et notes inchangés.
+function switchToBankMenus() {
+  if (canRegenerateMenus() || !data.current) return false;
+  const prev = data.meta.menusFrom;
+  data.meta.menusFrom = 'banque';
+  if (regenerateFromNextWeek()) return true;
+  data.meta.menusFrom = prev;
+  return false;
+}
 document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-tobank]')) {
+    if (
+      !confirm(
+        'Passer aux menus créés par l’app à partir de lundi prochain ?\nLa semaine en cours ne change pas. Les semaines suivantes prévues sont remplacées par des menus tirés de la banque de recettes, selon ton profil et « Ma semaine type ».',
+      )
+    )
+      return;
+    if (switchToBankMenus()) {
+      renderAll();
+      toast('Menus de l’app prêts à partir de lundi prochain.');
+    }
+    return;
+  }
   if (!e.target.closest('[data-regen]')) return;
   if (!confirm('Refaire les menus à partir de lundi prochain ? La semaine en cours ne change pas.')) return;
   if (regenerateFromNextWeek()) {

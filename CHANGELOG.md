@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.12.0 — 2026-11-30 (banque de recettes, lot 1)
+- 13 plats ajoutés à la banque commune, d'après les cartes de recettes de la testeuse 1 (quantités écrites, calories recalculées avec la base d'aliments) : porridge protéiné aux bleuets ; poivron farci au thon ou à la sardine, pomme rôtie façon crumble, verrine thon-concombre, boisson lattée protéinée (15 saveurs dans une seule fiche) ; poulet grillé riz basmati salade, salade composée au poulet, mets de pistache et bobolo, ndolé (plantain ou manioc), nkui poulet couscous de maïs, sauce gombo aux crevettes.
+- Sauce gombo au bœuf (S-C) remplacée par la version mesurée de la carte (120 g de bœuf, 120 g de couscous, 1 c. à thé d'huile : 498 kcal), sauf si la personne l'avait modifiée.
+- Tout le monde voit ces plats dans Recettes ; ils entrent dans les menus créés par l'app (semaines à venir).
+- Réglages : « Passer aux menus créés par l'app » pour les personnes qui suivent un cycle importé. La semaine en cours, l'historique et les notes ne changent pas.
+- Allergies : les écrevisses comptent comme crustacés, la noisette comme noix, les croûtons et craquelins comme gluten, le skyr et le yogourt comme produits laitiers ; la boisson de soya et la noix de coco ne sont plus prises pour du lait ou des noix.
+
 ## 3.11.0 — 2026-11-29 (🧮 Puis-je manger ça ?)
 - Aujourd'hui › « 🧮 Puis-je manger ça ? » : chercher un ou plusieurs aliments dans la base officielle (Santé Canada + FAO), régler la quantité en grammes ou en mesure maison (1 tasse, 1 morceau…), voir les calories et les protéines.
 - Verdict : en extra, ça rentre ou « +X kcal au-dessus » ; meilleur moment = le repas restant le plus proche. Jamais à la place d'un repas principal si c'est moins de la moitié de ses calories ; une collation n'est remplacée que par quelque chose de taille proche (+150 kcal au plus).
