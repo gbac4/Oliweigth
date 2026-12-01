@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.11.0 — 2026-11-29 (🧮 Puis-je manger ça ?)
+- Aujourd'hui › « 🧮 Puis-je manger ça ? » : chercher un ou plusieurs aliments dans la base officielle (Santé Canada + FAO), régler la quantité en grammes ou en mesure maison (1 tasse, 1 morceau…), voir les calories et les protéines.
+- Verdict : en extra, ça rentre ou « +X kcal au-dessus » ; meilleur moment = le repas restant le plus proche. Jamais à la place d'un repas principal si c'est moins de la moitié de ses calories ; une collation n'est remplacée que par quelque chose de taille proche (+150 kcal au plus).
+- Actions : « Ajouter en extra » (le détail des aliments est gardé) ou « À la place du souper » (repas noté « Remplacé » avec les calories calculées).
+- Rappel du poids attendu : cru avant cuisson, sec, ou cuit dans l'assiette.
+- Aliment absent : saisie des kcal pour 100 g de l'étiquette (900 au plus).
+
 ## 3.10.0 — 2026-11-29 (base d'aliments officielle)
 - Nouvelle base d'aliments `data/aliments.json` : 5 894 aliments du Fichier canadien sur les éléments nutritifs (Santé Canada) et 1 028 de la table FAO d'Afrique de l'Ouest 2019, avec calories, protéines, lipides, glucides, fibres et fer pour 100 g, et 15 983 mesures maison (tasse, pièce, tranche). Chargée seulement à la première recherche (≈ 250 Ko compressé), gardée hors ligne.
 - Aucun aliment écarté par oubli : tout est gardé sauf les aliments pour bébés (règle écrite). Synonymes courants : macabo → chou caraïbe, ndolé → vernonie, steak → bifteck de bœuf, whey → lactosérum…

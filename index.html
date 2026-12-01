@@ -23,6 +23,10 @@
  <div class="quick-row"><button type="button" data-counter="water" data-delta="250">+ Eau</button><button type="button" data-jump="extrasSec">+ Extra</button><button type="button" id="quickFeed" data-counter="feedsDay" data-delta="1">+ Tétée</button></div>
  <div class="row between" style="margin:18px 2px 8px"><h2 style="margin:0;font-size:1.1rem">Ma journée</h2><button id="allDone" class="small-btn">Tout respecté</button></div>
  <div id="todayMeals" class="timeline"></div>
+ <details class="card fold" id="calcSec"><summary>🧮 Puis-je manger ça ?</summary><p class="small muted">Cherche un aliment, règle la quantité : l’app calcule les calories et te dit où il rentre dans ta journée. Valeurs : Santé Canada et FAO.</p>
+  <input id="calcSearch" type="search" placeholder="Ex. steak, plantain, riz cuit…" autocomplete="off" aria-label="Chercher un aliment" style="width:100%;min-height:44px">
+  <div id="calcResults" class="calc-results"></div><div id="calcItems"></div><div id="calcVerdict"></div>
+  <details class="small" style="margin-top:8px"><summary class="muted">Aliment absent ? Saisir l’étiquette</summary><div class="row" style="margin-top:6px"><input id="calcLabelName" type="text" maxlength="60" placeholder="Nom" style="flex:2"><input id="calcLabelKcal" type="number" min="1" max="900" inputmode="numeric" placeholder="kcal/100 g" style="flex:1;max-width:110px"></div><button id="calcLabelAdd" style="width:100%;margin-top:6px">Ajouter</button></details></details>
  <details class="card fold" id="extrasSec"><summary>Extras hors menu <span class="fold-sum" id="extrasSum"></span></summary><p class="small muted">Tout ce qui est mangé en plus des repas. Touche un aliment : les calories s’ajoutent seules.</p>
   <div class="extra-chips" id="extraChips"></div>
   <div class="row"><input id="extraName" type="text" maxlength="60" placeholder="Autre aliment…" style="flex:2;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:9px 11px"><input id="extraKcal" type="number" min="0" max="3000" step="10" inputmode="numeric" placeholder="kcal" style="flex:1;max-width:90px"></div>
@@ -135,6 +139,7 @@
 <script src="./js/recipes.js"></script>
 <script src="./js/semaine.js"></script>
 <script src="./js/planedit.js"></script>
+<script src="./js/calcul.js"></script>
 <script src="./js/creator.js"></script>
 <script src="./js/pantry.js"></script>
 <script src="./js/today.js"></script>

@@ -337,6 +337,40 @@ input[type='time'] {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 10%, var(--surface));
 }
+.calc-results {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+.calc-hit {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  min-height: 40px;
+  font-size: 0.82rem;
+}
+.calc-item {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+.calc-item .row {
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+}
+.calc-item select {
+  flex: 1;
+  min-width: 0;
+}
+.calc-total {
+  margin-top: 10px;
+  font-size: 1.05rem;
+}
+.calc-actions {
+  gap: 6px;
+}
 .reason-list {
   display: flex;
   gap: 7px;
