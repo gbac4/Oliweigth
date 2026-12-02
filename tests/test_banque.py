@@ -81,3 +81,23 @@ def test_switch_published_cycle_to_bank(page):
     assert d["current"]["basePlan"] == before["current"]["basePlan"]  # semaine en cours inchangée
     assert d["weeks"][0]["startDate"] == "2026-11-16"
     assert page.locator("#profileWarn [data-tobank]").count() == 0
+
+
+def test_failing_patch_does_not_block_startup(page):
+    r = page.evaluate(
+        "() => { PATCHES.push({id: 'test-boom', run: () => { throw new Error('boom'); }});"
+        " const d = {meta: {patches: []}, meals: {}}; applyPatches(d); PATCHES.pop();"
+        " return {done: d.meta.patches.includes('test-boom'), lot1: d.meta.patches.includes('banque-lot1'), log: diagText()}; }"
+    )
+    assert r["done"] is False and r["lot1"] is True
+    assert "boom" in r["log"]
+
+
+def test_lot1_patch_on_real_user_data(page):
+    """Bug v3.12.0 : chez une vraie utilisatrice (S-C d'origine, sans les nouveaux plats), le patch plantait."""
+    r = page.evaluate(
+        "() => { const p = PATCHES.find(x => x.id === 'banque-lot1');"
+        " const d = {meta: {patches: []}, meals: {'S-C': {nom: 'ancien', details: 'Gombo et épinards…', kcal: 510}}};"
+        " p.run(d); return {n: Object.keys(d.meals).length, sc: d.meals['S-C'].kcal, p13: d.meals.P13 && d.meals.P13.kcal}; }"
+    )
+    assert r == {"n": 14, "sc": 498, "p13": 395}

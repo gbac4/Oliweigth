@@ -279,11 +279,13 @@ const PATCHES = [
     // seulement si la personne ne l'a pas modifié.
     id: 'banque-lot1',
     run: (d) => {
+      d.meals = d.meals || {};
       ['P13', 'C13', 'C14', 'C15', 'C16', 'C17', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'].forEach((k) => {
-        if (!d.meals[k]) d.meals[k] = clone(NEW_MEALS[k]);
+        if (!d.meals[k] && DEFAULT_MEALS[k]) d.meals[k] = clone(DEFAULT_MEALS[k]);
       });
       const sc = d.meals['S-C'];
-      if (!sc || String(sc.details || '').startsWith('Gombo et épinards')) d.meals['S-C'] = clone(NEW_MEALS['S-C']);
+      if (DEFAULT_MEALS['S-C'] && (!sc || String(sc.details || '').startsWith('Gombo et épinards')))
+        d.meals['S-C'] = clone(DEFAULT_MEALS['S-C']);
     },
   },
 ];
@@ -292,9 +294,14 @@ function applyPatches(d) {
   let changed = false;
   PATCHES.forEach((p) => {
     if (!d.meta.patches.includes(p.id)) {
-      p.run(d);
-      d.meta.patches.push(p.id);
-      changed = true;
+      // Une mise à jour ratée ne doit jamais empêcher l'app de démarrer : on la note et on réessaie au prochain lancement.
+      try {
+        p.run(d);
+        d.meta.patches.push(p.id);
+        changed = true;
+      } catch (err) {
+        if (typeof diagLog === 'function') diagLog('patch ' + p.id + ' : ' + ((err && err.message) || err));
+      }
     }
   });
   return changed;
