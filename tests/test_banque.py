@@ -81,3 +81,13 @@ def test_switch_published_cycle_to_bank(page):
     assert d["current"]["basePlan"] == before["current"]["basePlan"]  # semaine en cours inchangée
     assert d["weeks"][0]["startDate"] == "2026-11-16"
     assert page.locator("#profileWarn [data-tobank]").count() == 0
+
+
+def test_failing_patch_does_not_block_startup(page):
+    r = page.evaluate(
+        "() => { PATCHES.push({id: 'test-boom', run: () => { throw new Error('boom'); }});"
+        " const d = {meta: {patches: []}, meals: {}}; applyPatches(d); PATCHES.pop();"
+        " return {done: d.meta.patches.includes('test-boom'), lot1: d.meta.patches.includes('banque-lot1'), log: diagText()}; }"
+    )
+    assert r["done"] is False and r["lot1"] is True
+    assert "boom" in r["log"]

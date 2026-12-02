@@ -2,6 +2,10 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.12.2 — 2026-12-01 (robustesse au démarrage)
+- Une mise à jour des données qui échoue n'empêche plus l'app de s'afficher : l'erreur va dans le diagnostic et la mise à jour est retentée au lancement suivant.
+- Banque, lot 1 : la mise à jour vérifie que chaque plat existe avant de le copier.
+
 ## 3.12.0 — 2026-11-30 (banque de recettes, lot 1)
 - 13 plats ajoutés à la banque commune, d'après les cartes de recettes de la testeuse 1 (quantités écrites, calories recalculées avec la base d'aliments) : porridge protéiné aux bleuets ; poivron farci au thon ou à la sardine, pomme rôtie façon crumble, verrine thon-concombre, boisson lattée protéinée (15 saveurs dans une seule fiche) ; poulet grillé riz basmati salade, salade composée au poulet, mets de pistache et bobolo, ndolé (plantain ou manioc), nkui poulet couscous de maïs, sauce gombo aux crevettes.
 - Sauce gombo au bœuf (S-C) remplacée par la version mesurée de la carte (120 g de bœuf, 120 g de couscous, 1 c. à thé d'huile : 498 kcal), sauf si la personne l'avait modifiée.
