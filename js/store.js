@@ -281,11 +281,11 @@ const PATCHES = [
     run: (d) => {
       d.meals = d.meals || {};
       ['P13', 'C13', 'C14', 'C15', 'C16', 'C17', 'B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'].forEach((k) => {
-        if (!d.meals[k] && NEW_MEALS[k]) d.meals[k] = clone(NEW_MEALS[k]);
+        if (!d.meals[k] && DEFAULT_MEALS[k]) d.meals[k] = clone(DEFAULT_MEALS[k]);
       });
       const sc = d.meals['S-C'];
-      if (NEW_MEALS['S-C'] && (!sc || String(sc.details || '').startsWith('Gombo et épinards')))
-        d.meals['S-C'] = clone(NEW_MEALS['S-C']);
+      if (DEFAULT_MEALS['S-C'] && (!sc || String(sc.details || '').startsWith('Gombo et épinards')))
+        d.meals['S-C'] = clone(DEFAULT_MEALS['S-C']);
     },
   },
 ];

@@ -91,3 +91,13 @@ def test_failing_patch_does_not_block_startup(page):
     )
     assert r["done"] is False and r["lot1"] is True
     assert "boom" in r["log"]
+
+
+def test_lot1_patch_on_real_user_data(page):
+    """Bug v3.12.0 : chez une vraie utilisatrice (S-C d'origine, sans les nouveaux plats), le patch plantait."""
+    r = page.evaluate(
+        "() => { const p = PATCHES.find(x => x.id === 'banque-lot1');"
+        " const d = {meta: {patches: []}, meals: {'S-C': {nom: 'ancien', details: 'Gombo et épinards…', kcal: 510}}};"
+        " p.run(d); return {n: Object.keys(d.meals).length, sc: d.meals['S-C'].kcal, p13: d.meals.P13 && d.meals.P13.kcal}; }"
+    )
+    assert r == {"n": 14, "sc": 498, "p13": 395}
