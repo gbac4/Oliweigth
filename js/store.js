@@ -306,6 +306,22 @@ const PATCHES = [
       (d.weeks || []).forEach((w) => all(w.meals));
     },
   },
+  {
+    // « Poulet grillé, gombo sauté + pommes de terre » : association irréaliste (le gombo se mange en sauce,
+    // avec viande ou crevettes et couscous de maïs). Remplacé là où le texte d'origine est resté tel quel.
+    id: 'gombo-sauce',
+    run: (d) => {
+      const fix = (meals) =>
+        Object.entries(meals || {}).forEach(([k, m]) => {
+          if (!m || m.nom !== 'Poulet grillé, gombo sauté' || !String(m.details || '').includes('gombo sauté')) return;
+          const ref = k === 'D4C' ? DEFAULT_CYCLE.weeks.map((w) => w.meals?.D4C).find(Boolean) : DEFAULT_MEALS.D1;
+          if (ref) meals[k] = clone(ref);
+        });
+      fix(d.meals);
+      fix(d.current?.meals);
+      (d.weeks || []).forEach((w) => fix(w.meals));
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];

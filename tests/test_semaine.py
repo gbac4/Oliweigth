@@ -17,9 +17,10 @@ def run(page, sem="null", two="true"):
 
 def test_families_are_read_from_dish_name_first(page):
     new_user(page, "oui")
-    f = page.evaluate("""JSON.stringify(Object.fromEntries(recipeBank().filter(r => ['S-C','DCR','D3D','D4D','S3A','D2C'].includes(r.code)).map(r => [r.code, familyOf(r)])))""")
+    f = page.evaluate("""JSON.stringify(Object.fromEntries(recipeBank().filter(r => ['S-C','D4C','DCR','D3D','D4D','S3A','D2C'].includes(r.code)).map(r => [r.code, familyOf(r)])))""")
     f = json.loads(f)
-    assert f["S-C"] == "boeuf"  # sauce gombo au bœuf, même avec des crevettes séchées
+    # sauce gombo au bœuf, même avec des écrevisses séchées (fiche unique : S-C ou D4C, même nom)
+    assert f.get("S-C", f.get("D4C")) == "boeuf"
     assert f["DCR"] == "mer" and f["D3D"] == "legumineuse" and f["D4D"] == "oeuf"
     assert f["D2C"] == "poisson" and f["S3A"] == "volaille"  # pâté chinois : dindon ou bœuf → dindon
 
