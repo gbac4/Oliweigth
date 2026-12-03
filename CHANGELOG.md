@@ -2,6 +2,9 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.12.5 — 2026-12-02 (whey en grammes)
+- « Whey + fruit » : « 1 dose » remplacé par « 1 mesure de 30 g (environ 120 kcal) dans 250 ml d’eau + 1 fruit moyen ». Les doses varient de 22 à 44 g selon les marques : la portion est maintenant vérifiable. Dans du lait : +105 kcal à noter en extra. Total compté inchangé (200 kcal). Mis à jour aussi dans la semaine en cours et les semaines prévues.
+
 ## 3.12.4 — 2026-12-02 (sécurité : perte trop rapide en allaitement)
 - Nouvelle alerte en tête de l'écran Aujourd'hui : en allaitement, dès 14 jours de suivi, si la tendance des 2 dernières semaines dépasse 1 kg par semaine (le double du maximum de 0,5 kg), l'app le dit, rappelle que le lait peut baisser, conseille un médecin ou une consultante en lactation et propose +150 kcal par jour (« Oui » ou « Plus tard », rappel 7 jours après). Au maximum d'ajustement (+300), seul le conseil professionnel reste.
 - Pourquoi : la vérification habituelle ignore les 14 premiers jours puis attend 21 jours de pesées ; une perte trop rapide n'était signalée qu'après environ 5 semaines (cas réel observé chez une testeuse).
