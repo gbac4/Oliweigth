@@ -2,6 +2,9 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.12.3 — 2026-12-02 (portions sous la limite)
+- Correctif : le total prévu du jour pouvait dépasser la limite (ex. 1 980 prévues pour 1 940) alors que la personne suivait exactement les portions. Le facteur de portion était arrondi au 0,05 le plus proche, parfois vers le haut, et ignoré entre 0,95 et 1,05. Il est maintenant toujours arrondi vers le bas : le prévu reste sous l'objectif du jour.
+
 ## 3.12.2 — 2026-12-01 (robustesse au démarrage)
 - Une mise à jour des données qui échoue n'empêche plus l'app de s'afficher : l'erreur va dans le diagnostic et la mise à jour est retentée au lancement suivant.
 - **Correctif urgent** : en v3.12.0, la mise à jour « banque, lot 1 » plantait chez les utilisatrices réelles (plats cherchés au mauvais endroit) et l'écran Aujourd'hui restait vide. Elle lit maintenant les plats par défaut et vérifie que chacun existe.
