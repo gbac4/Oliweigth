@@ -2,6 +2,10 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.12.4 — 2026-12-02 (sécurité : perte trop rapide en allaitement)
+- Nouvelle alerte en tête de l'écran Aujourd'hui : en allaitement, dès 14 jours de suivi, si la tendance des 2 dernières semaines dépasse 1 kg par semaine (le double du maximum de 0,5 kg), l'app le dit, rappelle que le lait peut baisser, conseille un médecin ou une consultante en lactation et propose +150 kcal par jour (« Oui » ou « Plus tard », rappel 7 jours après). Au maximum d'ajustement (+300), seul le conseil professionnel reste.
+- Pourquoi : la vérification habituelle ignore les 14 premiers jours puis attend 21 jours de pesées ; une perte trop rapide n'était signalée qu'après environ 5 semaines (cas réel observé chez une testeuse).
+
 ## 3.12.3 — 2026-12-02 (portions sous la limite)
 - Correctif : le total prévu du jour pouvait dépasser la limite (ex. 1 980 prévues pour 1 940) alors que la personne suivait exactement les portions. Le facteur de portion était arrondi au 0,05 le plus proche, parfois vers le haut, et ignoré entre 0,95 et 1,05. Il est maintenant toujours arrondi vers le bas : le prévu reste sous l'objectif du jour.
 

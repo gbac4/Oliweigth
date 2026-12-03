@@ -6,7 +6,7 @@ Gravité (G) et probabilité (P) de 1 à 3 ; criticité = G × P. Revu tous les 
 |---|---|---|---|---|---|---|---|
 | R1 | Donnée de santé publiée dans le repo public | 3 | 1 | 3 | Règle « données fictives », relecture des PR, app refuse un repo public | Activer *secret scanning* + *push protection* | ouvert |
 | R2 | Clé d'accès volée ou partagée | 3 | 2 | 6 | Clé limitée à 1 repo, 90 jours, stockée hors sauvegardes | Registre des dates d'expiration | ouvert |
-| R3 | Calcul faux → budget trop bas (faim, baisse de lait) | 3 | 2 | 6 | Plancher 1 800 / 1 500 kcal, perte plafonnée, tests des calculs, ajustement selon la tendance | Suivre « faim » et notes des testeurs ; fiche sur la clarté de l'échelle de faim | ouvert |
+| R3 | Calcul faux → budget trop bas (faim, baisse de lait) | 3 | 2 | 6 | Plancher 1 800 / 1 500 kcal, perte plafonnée, tests des calculs, ajustement selon la tendance, alerte de perte trop rapide en allaitement dès 14 jours (#50, après un cas réel) | Suivre « faim » et notes des testeurs ; fiche sur la clarté de l'échelle de faim | ouvert |
 | R4 | Mise à jour qui casse l'app ou les données | 2 | 2 | 4 | Tests, ESLint, bêta, `PATCHES` sans suppression, étiquettes, retour arrière | Protéger `main` (CI obligatoire) | ouvert |
 | R5 | Bêta reliée à une vraie personne | 3 | 1 | 3 | Données isolées à la construction, bandeau BÊTA, règle écrite | — | maîtrisé |
 | R6 | Bug invisible chez une testeuse | 2 | 2 | 4 | Journal d'erreurs + « Copier le diagnostic » | — | maîtrisé |
