@@ -650,12 +650,24 @@ const DEFAULT_CYCLE = {
           ],
           kcal: 520,
         },
+        // identique à S-C (même nom = une seule fiche dans la banque) ; variante crevettes : D1 / B7
         D4C: {
-          nom: 'Poulet grillé, gombo sauté',
+          nom: 'Sauce gombo au bœuf maigre + couscous de maïs',
+          socle: 'gombo',
           details:
-            'Préparé une fois pour vendredi et samedi.\nPoulet grillé (150 g) + gombo sauté + 3 petites pommes de terre bouillies (225 g en tout).',
-          ing: ['P:Poulet', 'L:Gombo', 'F:Pommes de terre'],
-          kcal: 500,
+            '120 g de bœuf maigre en dés + 150 g de gombo frais haché + 50 g de tomate + 40 g d’oignon, céleri et poireau + 10 g d’écrevisses séchées, 1 c. à thé d’huile (5 g).\nAvec 120 g de couscous de maïs cuit.\nCuisiné une fois pour vendredi et samedi.',
+          ing: [
+            'P:Bœuf maigre',
+            'L:Gombo',
+            'L:Tomates',
+            'L:Oignons',
+            'L:Céleri',
+            'L:Poireaux',
+            'P:Écrevisses séchées',
+            'E:Huile végétale',
+            'F:Farine de maïs',
+          ],
+          kcal: 498,
         },
         D4D: {
           nom: 'Œufs brouillés aux légumes',
