@@ -35,7 +35,10 @@ def test_today_shows_scaled_quantities(page):
     assert pf != 1
     open_meal(page, 0)
     card = page.locator("[data-meal='0']").inner_text()
-    assert "Quantités ajustées" in card and "Menu d’origine" in card
+    assert "Quantités ajustées" in card
+    # « Menu d'origine » seulement si l'arrondi change vraiment le texte (facteur arrondi vers le bas depuis v3.12.3)
+    changed = page.evaluate("(() => { const c = effCode('2026-11-12', 0); return scaleText(data.meals[c].details, mealScale('2026-11-12', 0)) !== data.meals[c].details; })()")
+    assert ("Menu d’origine" in card) == changed
 
 
 def test_planned_total_counts_removed_ingredients(page):

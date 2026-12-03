@@ -109,3 +109,14 @@ def test_all_done_only_marks_kept_meals(page):
     load_state(page, base(allaitement=True, repas="3"))
     page.click("#allDone")
     assert sorted(state(page)["logs"]["2026-11-12"]["meals"].keys()) == ["0", "2", "4"]
+
+
+def test_planned_never_above_goal(page):
+    """Bug v3.12 : prévu 1 980 pour une limite de 1 940 (facteur 0,98 arrondi à 1)."""
+    load_state(page, base(allaitement=False))
+    r = page.evaluate(
+        "() => { const out = []; for (let k = 0; k < 28; k++) { const d = shiftDate('2026-11-12', k);"
+        " out.push([d, dayKcal(d), dayGoal(d), portionFactor(d)]); } return out; }"
+    )
+    for d, planned, goal, f in r:
+        assert planned <= goal + 5, (d, planned, goal, f)  # 5 kcal : arrondis par repas

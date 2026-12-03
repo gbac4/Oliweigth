@@ -90,12 +90,13 @@ function dayGoal(date) {
   const c = carryIn(date);
   return c ? Math.max(kcalMin(), g - c) : g;
 }
-// Facteur de portion appliqué aux repas gardés pour que le jour atteigne son total (0,6 à 1,6, pas de 0,05)
+// Facteur de portion appliqué aux repas gardés pour que le jour atteigne son total (0,6 à 1,6, pas de 0,05).
+// Arrondi toujours vers le bas : le prévu ne doit jamais dépasser l'objectif du jour (bug v3.12 : 1 980 prévues
+// pour une limite de 1 940, car 0,98 était arrondi à 1).
 function portionFactor(date) {
   const kept = activeSlots(date).reduce((t, i) => t + mealBaseKcal(date, i), 0);
   if (!(kept > 0)) return 1;
-  const f = Math.round(clamp(dayGoal(date) / kept, 0.6, 1.6) * 20) / 20;
-  return Math.abs(f - 1) < 0.05 ? 1 : f;
+  return clamp(Math.floor((dayGoal(date) / kept) * 20 + 1e-9) / 20, 0.6, 1.6);
 }
 function slotKcal(date, i, code) {
   const c = code || effCode(date, i),
