@@ -288,6 +288,24 @@ const PATCHES = [
         d.meals['S-C'] = clone(DEFAULT_MEALS['S-C']);
     },
   },
+  {
+    // Whey + fruit : « 1 dose » sans poids induisait en erreur (doses de 22 à 44 g selon les marques).
+    // Remplace le texte d'origine partout où il est resté tel quel (banque, semaine en cours, semaines prévues).
+    id: 'whey-grammes',
+    run: (d) => {
+      const OLD = '1 dose de whey dans de l’eau ou du lait 1 % + 1 fruit.';
+      const fix = (m) => {
+        if (m && String(m.details || '').startsWith(OLD)) {
+          m.details = DEFAULT_MEALS.C2.details;
+          m.ing = clone(DEFAULT_MEALS.C2.ing);
+        }
+      };
+      const all = (meals) => Object.values(meals || {}).forEach(fix);
+      all(d.meals);
+      all(d.current?.meals);
+      (d.weeks || []).forEach((w) => all(w.meals));
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];

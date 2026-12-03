@@ -101,3 +101,12 @@ def test_lot1_patch_on_real_user_data(page):
         " p.run(d); return {n: Object.keys(d.meals).length, sc: d.meals['S-C'].kcal, p13: d.meals.P13 && d.meals.P13.kcal}; }"
     )
     assert r == {"n": 14, "sc": 498, "p13": 395}
+
+
+def test_whey_dose_in_grams_everywhere(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    d = state(page)
+    maps = [d["meals"], d["current"].get("meals", {})] + [w.get("meals", {}) for w in d.get("weeks", [])]
+    texts = [m.get("details", "") for mp in maps for m in mp.values() if m.get("nom") == "Whey + fruit"]
+    assert texts and all("30 g" in t and "1 dose" not in t for t in texts)
+    assert page.evaluate("kcalOf('C2')") == 200

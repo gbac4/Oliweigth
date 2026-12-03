@@ -116,8 +116,8 @@ const DEFAULT_CYCLE = {
         C2: {
           nom: 'Whey + fruit',
           details:
-            '1 dose de whey dans de l’eau ou du lait 1 % + 1 fruit.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
-          ing: ['E:Whey (sans caféine)', 'O:Lait 1 %', 'L:Fruits'],
+            '1 mesure de whey de 30 g (environ 120 kcal : vérifier sur l’étiquette) dans 250 ml d’eau + 1 fruit moyen.\nDans du lait 1 % au lieu de l’eau : +105 kcal, à noter en extra.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
+          ing: ['E:Whey (sans caféine)', 'L:Fruits'],
           kcal: 200,
         },
         C3: {
@@ -337,8 +337,8 @@ const DEFAULT_CYCLE = {
         C2: {
           nom: 'Whey + fruit',
           details:
-            '1 dose de whey dans de l’eau ou du lait 1 % + 1 fruit.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
-          ing: ['E:Whey (sans caféine)', 'O:Lait 1 %', 'L:Fruits'],
+            '1 mesure de whey de 30 g (environ 120 kcal : vérifier sur l’étiquette) dans 250 ml d’eau + 1 fruit moyen.\nDans du lait 1 % au lieu de l’eau : +105 kcal, à noter en extra.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
+          ing: ['E:Whey (sans caféine)', 'L:Fruits'],
           kcal: 200,
         },
         C3: {
@@ -560,8 +560,8 @@ const DEFAULT_CYCLE = {
         C2: {
           nom: 'Whey + fruit',
           details:
-            '1 dose de whey dans de l’eau ou du lait 1 % + 1 fruit.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
-          ing: ['E:Whey (sans caféine)', 'O:Lait 1 %', 'L:Fruits'],
+            '1 mesure de whey de 30 g (environ 120 kcal : vérifier sur l’étiquette) dans 250 ml d’eau + 1 fruit moyen.\nDans du lait 1 % au lieu de l’eau : +105 kcal, à noter en extra.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
+          ing: ['E:Whey (sans caféine)', 'L:Fruits'],
           kcal: 200,
         },
         C3: {
@@ -786,8 +786,8 @@ const DEFAULT_CYCLE = {
         C2: {
           nom: 'Whey + fruit',
           details:
-            '1 dose de whey dans de l’eau ou du lait 1 % + 1 fruit.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
-          ing: ['E:Whey (sans caféine)', 'O:Lait 1 %', 'L:Fruits'],
+            '1 mesure de whey de 30 g (environ 120 kcal : vérifier sur l’étiquette) dans 250 ml d’eau + 1 fruit moyen.\nDans du lait 1 % au lieu de l’eau : +105 kcal, à noter en extra.\nLe soir, seulement si faim et avant 21 h : un verre de lait ou un yaourt nature.',
+          ing: ['E:Whey (sans caféine)', 'L:Fruits'],
           kcal: 200,
         },
         C3: {
