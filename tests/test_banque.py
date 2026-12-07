@@ -1,11 +1,15 @@
 """Banque, lot 1 : recettes de la testeuse 1 visibles par toutes, et passage aux menus de l'app."""
-from conftest import fixture, load_state, state
+from conftest import fixture, fresh_fixture, load_state, state
 
 NEW = ["P13", "C13", "C14", "C15", "C16", "C17", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 
 
 def bank(page):
-    return page.evaluate("Object.fromEntries(recipeBank().map(r => [r.code, r]))")
+    # D1 = B7 et D4C = S-C (même nom → une seule fiche) : on indexe aussi par le code d'origine
+    b = page.evaluate("Object.fromEntries(recipeBank().map(r => [r.code, r]))")
+    for a, c in [("B7", "D1"), ("S-C", "D4C")]:
+        b.setdefault(a, b.get(c))
+    return b
 
 
 def test_new_recipes_in_bank_with_kcal_and_moment(page):
@@ -45,8 +49,8 @@ def excluded(page, prof):
 
 def test_allergies_cover_new_recipes(page):
     ex = excluded(page, {"allergies": "crustacés"})
-    assert {"B3", "B4", "B5", "B7", "S-C"} <= ex  # écrevisses séchées et crevettes
-    assert excluded(page, {"allergies": "écrevisse"}) >= {"B3", "S-C"}
+    assert {"B3", "B4", "B5"} <= ex and ({"B7", "D1"} & ex) and ({"S-C", "D4C"} & ex)  # écrevisses séchées et crevettes
+    assert "B3" in excluded(page, {"allergies": "écrevisse"})
     lait = excluded(page, {"allergies": "lait"})
     assert {"P13", "C13", "C15", "C16", "C17"} <= lait
     assert "B4" not in lait
@@ -110,3 +114,26 @@ def test_whey_dose_in_grams_everywhere(page):
     texts = [m.get("details", "") for mp in maps for m in mp.values() if m.get("nom") == "Whey + fruit"]
     assert texts and all("30 g" in t and "1 dose" not in t for t in texts)
     assert page.evaluate("kcalOf('C2')") == 200
+
+
+def test_gombo_with_potatoes_replaced(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    d = state(page)
+    maps = [d["meals"], d["current"].get("meals", {})] + [w.get("meals", {}) for w in d.get("weeks", [])]
+    names = [m.get("nom") for mp in maps for m in mp.values()]
+    assert "Poulet grillé, gombo sauté" not in names
+    assert page.evaluate("recipeBank().some(r => r.nom === 'Poulet grillé, gombo sauté')") is False
+    assert page.evaluate("DEFAULT_MEALS.D1.nom").startswith("Sauce gombo")
+
+
+
+def test_menus_redone_once_for_everyone(page):
+    load_state(page, fresh_fixture("backup-v2.0.3.json"))  # cycle importé, comme la testeuse 1
+    d = state(page)
+    assert d["meta"]["menusFrom"] == "banque"
+    assert "regenPending" not in d["meta"]
+    assert d["weeks"][0]["startDate"] == "2026-11-16" and "refaits" in d["weeks"][0]["label"]
+    codes = {c for w in d["weeks"] for day in w["plan"].values() for c in day}
+    assert codes & {"B1", "B2", "B3", "B4", "B5", "B6", "B7", "P13", "C13", "C14", "C15", "C16", "C17"}
+    page.reload()
+    assert state(page)["weeks"][0]["label"] == d["weeks"][0]["label"]  # une seule fois

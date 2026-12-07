@@ -29,9 +29,22 @@ def browser():
         b.close()
 
 
-def fixture(name):
+# Mise à jour ponctuelle (menus refaits pour toutes, déc. 2026) : déjà « faite » dans les données de test,
+# pour que les tests du comportement normal restent valables. test_banque la teste à part (fresh_fixture).
+ONE_OFF_PATCHES = ["menus-refaits-2026-12"]
+
+
+def fresh_fixture(name):
     with open(os.path.join(FIX, name), encoding="utf-8") as f:
         return json.load(f)
+
+
+def fixture(name):
+    d = fresh_fixture(name)
+    if isinstance(d, dict):
+        p = d.setdefault("meta", {}).setdefault("patches", [])
+        p.extend(x for x in ONE_OFF_PATCHES if x not in p)
+    return d
 
 
 FAKE_CLOCK = """(() => {

@@ -6,7 +6,7 @@ var SYNC_KEY = 'oliweight.sync',
   syncTimer = null,
   syncBusy = false,
   BLOCS = {1: [1, 2], 3: [3, 4], 5: [5, 6]};
-const APP_VERSION = '3.12.5';
+const APP_VERSION = '3.13.0';
 const KEY = 'oliweight.v2';
 const LEGACY_KEYS = ['oliweight.v1', 'zen.v1'];
 const REASONS = [
@@ -217,10 +217,22 @@ const DEFAULT_MEALS = {
     ing: ['E:Graines de chia', 'O:Yaourt grec nature', 'O:Lait 1 %', 'E:Miel'],
   },
   D1: {
-    nom: 'Poulet grillé, gombo sauté',
+    nom: 'Sauce gombo aux crevettes + couscous de maïs',
+    socle: 'gombo',
     details:
-      'Poulet grillé (taille de la paume, environ 120 g) + gombo sauté + 2 petites pommes de terre bouillies (150 g en tout, chacune de la taille d’un œuf).',
-    ing: ['P:Poulet', 'L:Gombo', 'F:Pommes de terre'],
+      '150 g de crevettes crues décortiquées + 150 g de gombo frais haché + 50 g de tomate + 40 g d’oignon, céleri et poireau + 10 g d’écrevisses séchées, 1 c. à thé d’huile (5 g).\nAvec 120 g de couscous de maïs cuit.',
+    ing: [
+      'P:Crevettes',
+      'L:Gombo',
+      'L:Tomates',
+      'L:Oignons',
+      'L:Céleri',
+      'L:Poireaux',
+      'P:Écrevisses séchées',
+      'E:Huile végétale',
+      'F:Farine de maïs',
+    ],
+    kcal: 499,
   },
   D2: {
     nom: 'Haricots aux légumes',

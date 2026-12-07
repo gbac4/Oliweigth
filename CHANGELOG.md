@@ -2,6 +2,10 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.13.0 — 2026-12-06 (gombo en sauce, menus refaits)
+- « Poulet grillé, gombo sauté + pommes de terre » retiré : le gombo se mange en sauce, avec de la viande ou des crevettes et du couscous de maïs. Remplacé par « Sauce gombo aux crevettes + couscous de maïs » (499 kcal) et « Sauce gombo au bœuf maigre + couscous de maïs » (498 kcal), y compris dans la semaine en cours et les semaines prévues, sauf si le plat avait été modifié.
+- Menus refaits une fois pour tout le monde à partir de lundi prochain, pour intégrer les nouvelles recettes. La semaine en cours ne change pas. Les personnes qui suivaient un cycle importé passent aux menus créés par l'app. Les changements faits à la main dans les semaines à venir sont remplacés.
+
 ## 3.12.5 — 2026-12-02 (whey en grammes)
 - « Whey + fruit » : « 1 dose » remplacé par « 1 mesure de 30 g (environ 120 kcal) dans 250 ml d’eau + 1 fruit moyen ». Les doses varient de 22 à 44 g selon les marques : la portion est maintenant vérifiable. Dans du lait : +105 kcal à noter en extra. Total compté inchangé (200 kcal). Mis à jour aussi dans la semaine en cours et les semaines prévues.
 
