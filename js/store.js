@@ -322,6 +322,14 @@ const PATCHES = [
       (d.weeks || []).forEach((w) => fix(w.meals));
     },
   },
+  {
+    // Décembre 2026 : semaines à venir refaites une fois pour intégrer les nouvelles recettes (lot 1, gombo en sauce).
+    // Le travail se fait au démarrage (applyDueWeeks), une fois le profil chargé. Semaine en cours inchangée.
+    id: 'menus-refaits-2026-12',
+    run: (d) => {
+      d.meta.regenPending = true;
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];

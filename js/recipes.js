@@ -71,15 +71,6 @@ function recipeMeta(code, m) {
 // Une entrée par nom de plat ; la dernière version (portions révisées du cycle) l'emporte.
 let RECIPE_CACHE = null,
   RECIPE_KEY = '';
-// Portions de fruit équivalentes (≈ 80 kcal) : affichées sous chaque plat qui contient « 1 fruit ».
-// Une liste plutôt qu'un fruit imposé : saison, prix et goûts varient ; le total compté reste juste.
-const FRUIT_PORTIONS =
-  '1 fruit ≈ 80 kcal, au choix : 1 pomme ou 1 poire moyenne · 1 petite banane · 1 grosse orange · 2 clémentines · 2 petits kiwis · 1 tasse de bleuets, d’ananas ou de papaye · 1 ½ tasse de fraises · ¾ de tasse de raisins ou de mangue. Varie d’un jour à l’autre.';
-function fruitHintHTML(m) {
-  return (m?.ing || []).includes('L:Fruits')
-    ? `<div class="small muted fruit-hint" style="margin-top:4px">🍎 ${esc(FRUIT_PORTIONS)}</div>`
-    : '';
-}
 function recipeBank() {
   const key = typeof data !== 'undefined' && data ? JSON.stringify(data.customRecipes || {}) : '';
   if (RECIPE_CACHE && RECIPE_KEY === key) return RECIPE_CACHE;
@@ -435,7 +426,7 @@ function renderRecipes() {
         ) => `<details class="day-panel"><summary>${esc(r.nom)} <span class="muted small">· ≈ ${fmtK(r.kcal)} kcal</span></summary><div class="day-content">
         <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="pill">${esc(MOMENTS[r.moment])}</span><span class="pill">${esc(CUISINES[r.cuisine])}</span><span class="pill">${esc(BUDGETS[r.budget])}</span><span class="pill">${esc(TEMPS[r.temps])}</span></div>
         ${r.tags.length ? `<div class="small muted">Contient / repère : ${esc(r.tags.map((t) => TAGS[t][1]).join(', '))}</div>` : ''}
-        ${photoBlock(r)}<div class="meal-detail">${esc(r.details || '')}</div>${fruitHintHTML(r)}${r.custom ? portionCalcHTML(r.code) : ''}</div></details>`,
+        ${photoBlock(r)}<div class="meal-detail">${esc(r.details || '')}</div>${r.custom ? portionCalcHTML(r.code) : ''}</div></details>`,
       )
       .join('') || '<div class="empty">Aucune recette ne correspond à ces filtres.</div>';
 }

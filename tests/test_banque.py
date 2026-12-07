@@ -1,5 +1,5 @@
 """Banque, lot 1 : recettes de la testeuse 1 visibles par toutes, et passage aux menus de l'app."""
-from conftest import fixture, load_state, state
+from conftest import fixture, fresh_fixture, load_state, state
 
 NEW = ["P13", "C13", "C14", "C15", "C16", "C17", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 
@@ -126,13 +126,14 @@ def test_gombo_with_potatoes_replaced(page):
     assert page.evaluate("DEFAULT_MEALS.D1.nom").startswith("Sauce gombo")
 
 
-def test_fruit_portions_shown(page):
-    load_state(page, fixture("backup-v2.0.3.json"))
-    page.click("[data-screen=menus]")
-    page.click("[data-menutab=recipes]")
-    page.fill("#rf-q", "Whey + fruit")
-    page.dispatch_event("#rf-q", "input")
-    card = page.locator("#recipeList details", has_text="Whey + fruit").first
-    card.locator("summary").click()
-    assert "2 clémentines" in card.inner_text()
-    assert page.evaluate("fruitHintHTML({ing: ['P:Poulet']})") == ""
+
+def test_menus_redone_once_for_everyone(page):
+    load_state(page, fresh_fixture("backup-v2.0.3.json"))  # cycle importé, comme la testeuse 1
+    d = state(page)
+    assert d["meta"]["menusFrom"] == "banque"
+    assert "regenPending" not in d["meta"]
+    assert d["weeks"][0]["startDate"] == "2026-11-16" and "refaits" in d["weeks"][0]["label"]
+    codes = {c for w in d["weeks"] for day in w["plan"].values() for c in day}
+    assert codes & {"B1", "B2", "B3", "B4", "B5", "B6", "B7", "P13", "C13", "C14", "C15", "C16", "C17"}
+    page.reload()
+    assert state(page)["weeks"][0]["label"] == d["weeks"][0]["label"]  # une seule fois
