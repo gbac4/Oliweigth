@@ -137,7 +137,14 @@ function applyDueWeeks() {
     const w = data.weeks.shift();
     if (data.current) data.history[data.current.startDate] = clone(data.plan);
     Object.assign(data.meals, w.meals || {});
-    data.current = {startDate: w.startDate, label: w.label, rev: w.rev, basePlan: w.basePlan, swaps: w.swaps || []};
+    data.current = {
+      startDate: w.startDate,
+      label: w.label,
+      rev: w.rev,
+      basePlan: w.basePlan,
+      swaps: w.swaps || [],
+      ...(w.unavail ? {unavail: w.unavail} : {}),
+    };
     data.plan = effPlan(data.current);
     if (w.label) data.settings.menuLabel = w.label;
     ch = true;
@@ -262,9 +269,9 @@ function shoppingItems() {
     arr.forEach((code) => {
       (vMeal(code).ing || []).forEach((raw) => {
         const [c, name] = String(raw).includes(':') ? String(raw).split(/:(.*)/s) : ['E', String(raw)];
-        const k = name.trim().toLowerCase();
+        const k = ingKey(name);
         if (!k) return;
-        if (!map.has(k)) map.set(k, {name: name.trim(), cat: CATS[c] ? c : 'E', codes: new Set()});
+        if (!map.has(k)) map.set(k, {name: ingLabel(name), cat: CATS[c] ? c : 'E', codes: new Set()});
         map.get(k).codes.add(code);
       });
     }),

@@ -670,6 +670,39 @@ input[type='time'] {
   margin-left: auto;
   font-size: 0.75rem;
 }
+/* fiche #57 : « Pas cette semaine » à droite de chaque ligne, sur 2 lignes pour laisser la place au nom */
+.shop-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.shop-line .shop-item {
+  flex: 1 1 auto;
+  border-bottom: 0;
+  min-width: 0;
+}
+.shop-line .shop-item span {
+  flex: 1 1 auto;
+  min-width: 4.5em;
+}
+.shop-line .shop-item input {
+  flex: none;
+}
+.shop-line .shop-item small {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+.shop-line .small-btn {
+  flex: none;
+  max-width: 6.5em;
+  min-height: 34px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  white-space: normal;
+}
 .slot-row {
   display: grid;
   grid-template-columns: 7.5rem 1fr auto;

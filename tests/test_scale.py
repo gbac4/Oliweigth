@@ -46,6 +46,6 @@ def test_planned_total_counts_removed_ingredients(page):
     d = "2026-11-12"
     before = page.evaluate(f"dayKcal('{d}')")
     open_meal(page, 1)
-    page.click("[data-meal='1'] [data-ing='amandes nature']")
-    page.click("[data-meal='1'] [data-ing-sans='amandes nature']")
+    page.click("[data-meal='1'] [data-ing='amandes']")
+    page.click("[data-meal='1'] [data-ing-sans='amandes']")
     assert page.evaluate(f"dayKcal('{d}')") == before - 88

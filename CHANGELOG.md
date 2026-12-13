@@ -2,6 +2,15 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.14.0 — 2026-12-12 (la semaine s'adapte aux courses)
+- Liste de courses : bouton « Pas cette semaine » sur chaque ingrédient. Les repas à venir qui en ont besoin sont remplacés, après un résumé à valider. « Je l’aurai finalement » remet les plats d’origine.
+- Un plat change seulement si un ingrédient indispensable manque (liste plat par plat dans docs/INDISPENSABLES.md) : sans céleri, la sauce gombo reste.
+- Remplacement, dans l’ordre : une variante du même plat (thon → sardine, manioc → plantain), sinon un plat de la banque de la même famille (poisson → poisson) et de la même cuisine (ndolé → okok), pas déjà dans la semaine. Aucun plat inventé.
+- Jamais touchés : les jours passés et les repas déjà notés. Un plat cuisiné pour 2 jours change sur les 2 jours. Si un minimum de « Ma semaine type » n’est plus atteint, l’app prévient sans bloquer.
+- Du vendredi au dimanche, un bandeau propose de préparer les courses de la semaine prochaine.
+- Liste de courses : un même ingrédient écrit de plusieurs façons n’a plus qu’une ligne (concombre/concombres, riz/riz basmati, thon au naturel/thon pâle en conserve…).
+- Recettes : les plats du lot 1 ont maintenant leur cuisine (camerounaise, canadienne, du monde) pour les filtres.
+
 ## 3.13.0 — 2026-12-06 (gombo en sauce, menus refaits)
 - « Poulet grillé, gombo sauté + pommes de terre » retiré : le gombo se mange en sauce, avec de la viande ou des crevettes et du couscous de maïs. Remplacé par « Sauce gombo aux crevettes + couscous de maïs » (499 kcal) et « Sauce gombo au bœuf maigre + couscous de maïs » (498 kcal), y compris dans la semaine en cours et les semaines prévues, sauf si le plat avait été modifié.
 - Menus refaits une fois pour tout le monde à partir de lundi prochain, pour intégrer les nouvelles recettes. La semaine en cours ne change pas. Les personnes qui suivaient un cycle importé passent aux menus créés par l'app. Les changements faits à la main dans les semaines à venir sont remplacés.
