@@ -2,6 +2,11 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.15.0 — 2026-12-13 (porc)
+- 4 plats au porc dans la banque, tous au filet ou à la longe maigre (pas de côtes, de poitrine ni de charcuterie), cuits à 71 °C à cœur : filet grillé, quinoa et légumes rôtis (475 kcal) ; filet grillé, plantain vapeur et salade (450) ; porc au four sauce tomate + riz (486) ; porc au four sauce oignons + riz (490).
+- Correctif « Ma semaine type » : avec « environ 1 fois par mois », un plat cuisiné pour 2 jours comptait comme 1 seul repas et pouvait donner 2 repas de porc dans la semaine. Il compte maintenant 2. (Le défaut ne se voyait pas : il n'y avait aucun plat au porc.)
+- Le porc reste limité par « Ma semaine type » (1 fois par semaine au plus par défaut) et exclu pour les personnes qui ont « porc » dans leur profil.
+
 ## 3.14.0 — 2026-12-12 (la semaine s'adapte aux courses)
 - Liste de courses : bouton « Pas cette semaine » sur chaque ingrédient. Les repas à venir qui en ont besoin sont remplacés, après un résumé à valider. « Je l’aurai finalement » remet les plats d’origine.
 - Un plat change seulement si un ingrédient indispensable manque (liste plat par plat dans docs/INDISPENSABLES.md) : sans céleri, la sauce gombo reste.

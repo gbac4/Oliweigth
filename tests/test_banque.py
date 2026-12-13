@@ -137,3 +137,25 @@ def test_menus_redone_once_for_everyone(page):
     assert codes & {"B1", "B2", "B3", "B4", "B5", "B6", "B7", "P13", "C13", "C14", "C15", "C16", "C17"}
     page.reload()
     assert state(page)["weeks"][0]["label"] == d["weeks"][0]["label"]  # une seule fois
+
+
+def test_pork_recipes(page):
+    b = page.evaluate(
+        "Object.fromEntries(recipeBank().filter(r => /porc/i.test(r.nom)).map(r => [r.code, [r.nom, r.kcal, r.moment, familyOfMeal(r), r.cuisine]]))"
+    )
+    assert {k: v[1] for k, v in b.items()} == {"B8": 475, "B9": 450, "B10": 486, "B11": 490}
+    assert all(v[2] == "R" and v[3] == "porc" for v in b.values())
+    # exclus pour une personne qui ne mange pas de porc
+    ex = page.evaluate("compatibleRecipes({allergies: 'porc'}).filter(r => /porc/i.test(r.nom)).length")
+    assert ex == 0
+    # variante du même plat d'abord : sans tomates, sauce tomate → sauce oignons
+    alt = page.evaluate(
+        "pickReplacement('B10', DEFAULT_MEALS.B10, 4, new Set(['tomates en dés (conserve)']), new Set(), {}, semaineRules()).nom"
+    )
+    assert alt == "Porc au four sauce oignons + riz"
+
+
+def test_pork_patch_for_existing_users(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    meals = state(page)["meals"]
+    assert all(k in meals for k in ["B8", "B9", "B10", "B11"])

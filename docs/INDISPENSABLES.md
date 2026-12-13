@@ -55,6 +55,8 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 | Chili au dindon et haricots rouges | Dindon haché maigre, Haricots rouges | Tomates en dés (conserve), Poivrons, Oignons, Maïs surgelé, Cumin, Chili en poudre, Laitue |
 | Curry de lentilles | Lentilles, Riz | Oignons, Tomates, Curry en poudre |
 | Curry de lentilles + riz | Lentilles, Riz | Oignons, Tomates, Cari en poudre |
+| Filet de porc grillé, plantain vapeur et salade | Filet de porc, Plantains | Laitue, Tomates, Oignons, Moutarde, Huile d’olive |
+| Filet de porc grillé, quinoa et légumes rôtis | Filet de porc, Quinoa | Courgettes, Poivrons, Oignons, Moutarde, Huile d’olive |
 | Haricots aux légumes | Haricots | Tomates, Oignons, Carottes |
 | Haricots aux légumes + pain | Haricots, Pain complet | Tomates, Oignons, Carottes |
 | Maquereau grillé, épinards, taro | Maquereau, Taro | Épinards |
@@ -67,6 +69,8 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 | Okok allégé au bœuf maigre | Feuilles d’okok, Bœuf maigre, Pâte d’arachide, Bâton de manioc | — |
 | Poisson braisé sauce tomate + plantain | Tilapia ou maquereau, Tomates, Plantains | Oignons, Poivrons, Épinards |
 | Poisson grillé, épinards, taro | Poisson, Taro | Épinards |
+| Porc au four sauce oignons + riz | Filet de porc, Oignons, Riz | Huile végétale, Bouillon, Moutarde, Haricots verts |
+| Porc au four sauce tomate + riz | Filet de porc, Tomates en dés (conserve), Riz | Oignons, Poivrons, Huile végétale |
 | Poulet DG allégé | Poulet, Plantains | Carottes, Haricots verts, Poivrons, Oignons |
 | Poulet au four citron-ail, patate douce | Poulet, Patates douces | Citrons, Ail, Haricots verts, Paprika |
 | Poulet aux légumes + riz | Poulet, Riz | Carottes, Poivrons, Haricots verts |

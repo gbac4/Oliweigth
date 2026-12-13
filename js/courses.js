@@ -101,6 +101,10 @@ const INDISP = {
   'sauce arachide allegee au poulet': ['Poulet', 'Pâte d’arachide', 'Plantains'],
   'chili au dindon et haricots rouges': ['Dindon haché maigre', 'Haricots rouges'],
   'saumon erable-moutarde au four': ['Saumon', 'Pommes de terre'],
+  'filet de porc grille, quinoa et legumes rotis': ['Filet de porc', 'Quinoa'],
+  'filet de porc grille, plantain vapeur et salade': ['Filet de porc', 'Plantains'],
+  'porc au four sauce tomate + riz': ['Filet de porc', 'Tomates en dés (conserve)', 'Riz'],
+  'porc au four sauce oignons + riz': ['Filet de porc', 'Oignons', 'Riz'],
 };
 function mealOfWeek(w, code) {
   return (w && w.meals && w.meals[code]) || data.meals[code] || DEFAULT_MEALS[code] || {nom: code, ing: []};

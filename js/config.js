@@ -6,7 +6,7 @@ var SYNC_KEY = 'oliweight.sync',
   syncTimer = null,
   syncBusy = false,
   BLOCS = {1: [1, 2], 3: [3, 4], 5: [5, 6]};
-const APP_VERSION = '3.14.0';
+const APP_VERSION = '3.15.0';
 const KEY = 'oliweight.v2';
 const LEGACY_KEYS = ['oliweight.v1', 'zen.v1'];
 const REASONS = [
@@ -396,6 +396,40 @@ const DEFAULT_MEALS = {
       'F:Farine de maïs',
     ],
     kcal: 499,
+  },
+  // Banque, porc (2026-12-13) : filet ou longe maigre seulement (pas de côtes, poitrine ni charcuterie), cuit à
+  // 71 °C à cœur. Calories : data/aliments.json (Fichier canadien sur les éléments nutritifs).
+  B8: {
+    nom: 'Filet de porc grillé, quinoa et légumes rôtis',
+    socle: 'porc-grille',
+    details:
+      '120 g de filet de porc maigre grillé (poids cuit), mariné à l’ail, 1 c. à thé de moutarde, citron et herbes. Cuire à 71 °C à cœur.\n150 g de quinoa cuit + 100 g de courgette, 80 g de poivron rouge et 40 g d’oignon rôtis avec 1 c. à thé d’huile d’olive (5 g).',
+    ing: ['P:Filet de porc', 'F:Quinoa', 'L:Courgettes', 'L:Poivrons', 'L:Oignons', 'E:Moutarde', 'E:Huile d’olive'],
+    kcal: 475,
+  },
+  B9: {
+    nom: 'Filet de porc grillé, plantain vapeur et salade',
+    socle: 'porc-grille',
+    details:
+      '120 g de filet de porc maigre grillé (poids cuit), mariné à l’ail, 1 c. à thé de moutarde, citron et herbes. Cuire à 71 °C à cœur.\n150 g de plantain mûr cuit à la vapeur.\nSalade : 80 g de laitue romaine, 80 g de tomate, 30 g d’oignon, 1 c. à thé d’huile d’olive (5 g).',
+    ing: ['P:Filet de porc', 'F:Plantains', 'L:Laitue', 'L:Tomates', 'L:Oignons', 'E:Moutarde', 'E:Huile d’olive'],
+    kcal: 450,
+  },
+  B10: {
+    nom: 'Porc au four sauce tomate + riz',
+    socle: 'porc-sauce',
+    details:
+      '120 g de filet de porc maigre (poids cuit), assaisonné à l’ail et aux épices, cuit au four à 200 °C jusqu’à 71 °C à cœur.\nSauce : 150 g de tomates en conserve, 50 g d’oignon et 50 g de poivron vert, revenus dans 1 c. à thé d’huile (5 g), puis mijotés 15 min.\nAvec 150 g de riz cuit.',
+    ing: ['P:Filet de porc', 'L:Tomates en dés (conserve)', 'L:Oignons', 'L:Poivrons', 'E:Huile végétale', 'F:Riz'],
+    kcal: 486,
+  },
+  B11: {
+    nom: 'Porc au four sauce oignons + riz',
+    socle: 'porc-sauce',
+    details:
+      '120 g de filet de porc maigre (poids cuit), assaisonné à l’ail et aux épices, cuit au four à 200 °C jusqu’à 71 °C à cœur.\nSauce : 120 g d’oignons émincés, fondus doucement dans 1 c. à thé d’huile (5 g), puis 100 ml de bouillon et 1 c. à thé de moutarde.\nAvec 130 g de riz cuit et 100 g de haricots verts vapeur.',
+    ing: ['P:Filet de porc', 'L:Oignons', 'E:Huile végétale', 'E:Bouillon', 'E:Moutarde', 'F:Riz', 'L:Haricots verts'],
+    kcal: 490,
   },
   'S-A': {
     nom: 'Poisson braisé sauce tomate + plantain',
