@@ -68,6 +68,10 @@ function ruleBanners() {
         ? `<div class="alert">🐢 Ton objectif de perte est trop rapide pour ton profil. En mangeant au minimum sûr (${fmtK(kcalMin())} kcal), le rythme réaliste est d’environ <b>${fr(rl, 2)} kg par semaine</b>. Tu peux baisser l’objectif dans Réglages : ce n’est pas un échec, c’est ton rythme.</div>`
         : `<div class="alert">🐢 Ton corps dépense environ ${fmtK(energyBreakdown().maint)} kcal par jour, moins que le minimum sûr (${fmtK(kcalMin())}). On ne descend pas plus bas : la perte viendra surtout de l’activité (marche quotidienne). Parles-en à ton médecin ou à une diététiste si tu veux aller plus loin.</div>`,
     );
+  if (typeof shopBanner === 'function') {
+    const sh = shopBanner();
+    if (sh) b.push(sh);
+  }
   if (menusToReview())
     b.push(
       canRegenerateMenus()

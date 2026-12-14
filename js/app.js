@@ -297,6 +297,7 @@ $('swapUndo').addEventListener('click', () => {
   const w = viewObj() || data.current;
   if (!confirm('Annuler tous les échanges et changements de plat de cette semaine ?')) return;
   w.swaps = [];
+  delete w.unavail; // les adaptations « Pas cette semaine » partent avec les échanges
   if (!viewObj()) data.plan = effPlan(data.current);
   save();
   renderMenus();

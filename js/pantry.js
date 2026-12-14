@@ -6,10 +6,37 @@
      d'une semaine à l'autre (data.pantry) ; les produits frais repartent à zéro chaque semaine. */
 const STAPLE_RE =
   /riz|lentille|pates|spaghetti|nouilles|farine|flocons|quinoa|orge|couscous|pois casses|conserve|en boite|surgele|whey|melange/;
+// Noms d'un même ingrédient regroupés sous une seule clé (fiche #57) : « Concombres » = « Concombre », etc.
+const ING_CANON = [
+  [/^concombres?$/, 'concombre', 'Concombre'],
+  [/^boeuf maigre( a ragout)?$/, 'bœuf maigre', 'Bœuf maigre'],
+  [/^crevettes( crues decortiquees)?$/, 'crevettes', 'Crevettes'],
+  [/^thon (au naturel|pale en conserve)$/, 'thon au naturel', 'Thon au naturel (conserve)'],
+  [/^sardines( en boite)?$/, 'sardines', 'Sardines'],
+  [/^amandes( nature)?$/, 'amandes', 'Amandes nature'],
+  [/^pate d.arachide( naturelle)?$/, 'pâte d’arachide', 'Pâte d’arachide naturelle'],
+  [/^(yaourt grec nature|yogourt grec 0 %)$/, 'yaourt grec nature', 'Yaourt grec nature'],
+  [/whey/, 'whey', 'Poudre de protéines (whey)'],
+  [/^riz( basmati)?$/, 'riz', 'Riz'],
+  [/^haricots rouges( en conserve)?$/, 'haricots rouges', 'Haricots rouges'],
+  [/^pois chiches( en conserve)?$/, 'pois chiches', 'Pois chiches en conserve'],
+  [/^pommes de terre( grelots)?$/, 'pommes de terre', 'Pommes de terre'],
+];
+function ingCanon(name) {
+  const n = nrm(String(name || '').trim());
+  return ING_CANON.find(([re]) => re.test(n)) || null;
+}
 function ingKey(name) {
-  return String(name || '')
-    .trim()
-    .toLowerCase();
+  const c = ingCanon(name);
+  return c
+    ? c[1]
+    : String(name || '')
+        .trim()
+        .toLowerCase();
+}
+function ingLabel(name) {
+  const c = ingCanon(name);
+  return c ? c[2] : String(name || '').trim();
 }
 function parseIng(raw) {
   const r = String(raw),
@@ -198,16 +225,20 @@ function shopRows() {
 function renderShop() {
   const rows = shopRows(),
     st = vStart(),
-    miss = rows.filter((i) => isMissing(i.key)),
-    rest = rows.filter((i) => !isMissing(i.key)),
-    toBuy = rows.filter((i) => !haveIt(i)).length;
+    // « Pas cette semaine » : listés même si plus aucun plat ne les demande (ils ont été remplacés)
+    away = Object.entries(shopWeek()?.unavail || {}).map(([key, name]) => ({key, name})),
+    miss = rows.filter((i) => isMissing(i.key) && !isUnavailRow(i.key)),
+    rest = rows.filter((i) => !isMissing(i.key) && !isUnavailRow(i.key)),
+    toBuy = rows.filter((i) => !haveIt(i) && !isUnavailRow(i.key)).length;
   $('shopInfo').textContent =
-    `Semaine du ${fmtDate(st, {day: 'numeric', month: 'long'})}. Coche ce que tu as déjà ou ce que tu viens d’acheter. Les produits de base (marqués « base ») restent cochés d’une semaine à l’autre.`;
+    `Semaine du ${fmtDate(st, {day: 'numeric', month: 'long'})}. Coche ce que tu as déjà ou ce que tu viens d’acheter. Tu n’en auras pas ? Touche « Pas cette semaine » : les plats qui en ont besoin sont remplacés. Les produits de base (marqués « base ») restent cochés d’une semaine à l’autre.`;
   $('shopCount').textContent = `${toBuy} à acheter`;
   const row = (i) => {
     const on = haveIt(i);
-    return `<label class="shop-item ${on ? 'done' : ''}"><input type="checkbox" data-shop="${esc(i.key)}" data-shop-name="${esc(i.name)}" data-shop-cat="${i.cat}" ${on ? 'checked' : ''}><span>${esc(i.name)}</span>${isStaple(i) ? '<em class="base-tag">base</em>' : ''}<small>${esc([...i.codes].join(' '))}</small></label>`;
+    return `<div class="shop-line"><label class="shop-item ${on ? 'done' : ''}"><input type="checkbox" data-shop="${esc(i.key)}" data-shop-name="${esc(i.name)}" data-shop-cat="${i.cat}" ${on ? 'checked' : ''}><span>${esc(i.name)}</span>${isStaple(i) ? '<em class="base-tag">base</em>' : ''}<small>${esc([...i.codes].join(' '))}</small></label>${on ? '' : `<button type="button" class="small-btn shop-away" data-unavail="${esc(i.key)}" data-unavail-name="${esc(i.name)}">Pas cette semaine</button>`}</div>`;
   };
+  const awayRow = (i) =>
+    `<div class="shop-line"><span class="shop-item done"><s>${esc(i.name)}</s></span><button type="button" class="small-btn" data-reavail="${esc(i.key)}">Je l’aurai finalement</button></div>`;
   $('shopList').innerHTML =
     (miss.length ? `<div class="shop-cat miss-cat">Manquants (${miss.length})</div>${miss.map(row).join('')}` : '') +
       Object.entries(CATS)
@@ -215,10 +246,13 @@ function renderShop() {
           const list = rest.filter((i) => i.cat === c);
           return list.length ? `<div class="shop-cat">${esc(label)}</div>` + list.map(row).join('') : '';
         })
-        .join('') || '<div class="empty">Ajoute des ingrédients aux menus pour générer la liste.</div>';
+        .join('') +
+      (away.length
+        ? `<div class="shop-cat">Pas cette semaine (${away.length}) : menu adapté</div>${away.map(awayRow).join('')}`
+        : '') || '<div class="empty">Ajoute des ingrédients aux menus pour générer la liste.</div>';
 }
 function shopText() {
-  const rows = shopRows().filter((i) => !haveIt(i)),
+  const rows = shopRows().filter((i) => !haveIt(i) && !isUnavailRow(i.key)),
     miss = rows.filter((i) => isMissing(i.key)),
     rest = rows.filter((i) => !isMissing(i.key));
   return [

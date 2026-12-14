@@ -72,7 +72,8 @@ function makeWeekQuota(rules, famLast) {
         rule = f ? rules[f] : null;
       let over = 0;
       if (rule && typeof rule.max === 'number' && c + w > rule.max) over = 1;
-      if (rule && rule.max === 'mois' && (c > 0 || (famLast[f] && daysBetween(famLast[f], date) < 28))) over = 1;
+      // « environ 1 fois par mois » : un seul repas, donc pas de plat cuisiné pour 2 jours (poids 2)
+      if (rule && rule.max === 'mois' && (c + w > 1 || (famLast[f] && daysBetween(famLast[f], date) < 28))) over = 1;
       const fill = rule ? Math.min(w, Math.max(0, rule.min - c)) : 0,
         blocks = wRem - w < deficit() - fill ? 1 : 0;
       return [over, blocks];

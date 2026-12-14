@@ -330,6 +330,16 @@ const PATCHES = [
       d.meta.regenPending = true;
     },
   },
+  {
+    // Banque, porc : 4 plats au filet de porc maigre, visibles par toutes (exclus si « porc » est dans le profil).
+    id: 'banque-porc',
+    run: (d) => {
+      d.meals = d.meals || {};
+      ['B8', 'B9', 'B10', 'B11'].forEach((k) => {
+        if (!d.meals[k] && DEFAULT_MEALS[k]) d.meals[k] = clone(DEFAULT_MEALS[k]);
+      });
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];
