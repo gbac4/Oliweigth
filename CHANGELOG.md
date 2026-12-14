@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.16.0 — 2026-12-14 (répéter un plat ou une journée)
+- Menus : « Répéter ce plat… » sur chaque plat et « Répéter cette journée… » sur chaque jour. On coche les jours de la semaine (les jours passés et les repas notés sont grisés), on lit le résumé, on valide. « Annuler la répétition » remet les plats d’origine.
+- Même portion chaque jour pour un plat répété (boîtes identiques) : les autres repas du jour s’ajustent. Le total prévu reste sous l’objectif de chaque jour.
+- « Ma semaine type » prévient sans bloquer ; une journée entière répétée 2 semaines de suite fait proposer de varier.
+- Conservation (Santé Canada : 3 à 4 jours au réfrigérateur) : la veille et le jour du premier repas, Aujourd’hui affiche les quantités totales à cuisiner et les portions à congeler ; la veille d’une portion congelée, un rappel pour la sortir. Les salades et plats aux œufs sont « à assembler le jour même » (docs/CONSERVATION.md).
+- Les jours répétés forment un bloc : « Pas cette semaine » les adapte d’un seul coup ; un jour changé à la main sort seul du bloc.
+
 ## Documentation — 2026-12-14
 - Adresse de l'app corrigée dans la documentation : `https://gbac4.github.io/Oliweigth/` (O majuscule, « th »). L'adresse en minuscules renvoie une erreur 404 ; elle était dans le courriel d'accueil envoyé à une nouvelle testeuse.
 - Nouveau modèle `docs/ACCUEIL-testeuse.md` (courriel d'accueil, adresse correcte), relié à la procédure « Ajouter un testeur » du RUNBOOK.
