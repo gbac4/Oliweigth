@@ -203,7 +203,12 @@ function adaptWeek(w) {
         const m = mealOf(code),
           miss = blockedBy(m, set);
         if (!miss.length) continue;
-        const days = pairedDays(plan, day, slot, code).filter((x) => !weekLocked(w, x, slot));
+        // jours répétés (fiche #59) ou cuisinés pour 2 jours : adaptés ensemble
+        const rop = typeof lastOpAt === 'function' ? lastOpAt(w, day, slot) : null,
+          days = (rop?.rep ? repDays(w, rop.rep, slot) : pairedDays(plan, day, slot, code)).filter(
+            (x) => !weekLocked(w, x, slot) && plan[x]?.[slot] === code,
+          );
+        if (!days.includes(day)) days.unshift(day);
         days.forEach((x) => done.add(x + '-' + slot));
         const r = pickReplacement(code, m, slot, set, used, fam, rules, days.length);
         if (!r) {
@@ -212,7 +217,7 @@ function adaptWeek(w) {
         }
         ensureMeal(r.code);
         days.forEach((x) => {
-          w.swaps.push({mode: 'repl', day: x, slot, code: r.code, auto: true});
+          w.swaps.push({mode: 'repl', day: x, slot, code: r.code, auto: true, ...(rop?.rep ? {rep: rop.rep} : {})});
           plan[x][slot] = r.code;
         });
         used.add(r.code);
