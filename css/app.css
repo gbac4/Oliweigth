@@ -1127,3 +1127,29 @@ details.fold[open] > summary::after {
   color: #fff;
   border-color: var(--brand);
 }
+
+/* fiche #59 : répéter un plat ou une journée */
+.rep-box {
+  margin: 6px 0;
+}
+.rep-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.rep-day {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.rep-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}

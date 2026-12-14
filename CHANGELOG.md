@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.16.0 — 2026-12-14 (répéter un plat ou une journée)
+- Menus : « Répéter ce plat… » sur chaque plat et « Répéter cette journée… » sur chaque jour. On coche les jours de la semaine (les jours passés et les repas notés sont grisés), on lit le résumé, on valide. « Annuler la répétition » remet les plats d’origine.
+- Même portion chaque jour pour un plat répété (boîtes identiques) : les autres repas du jour s’ajustent. Le total prévu reste sous l’objectif de chaque jour.
+- « Ma semaine type » prévient sans bloquer ; une journée entière répétée 2 semaines de suite fait proposer de varier.
+- Conservation (Santé Canada : 3 à 4 jours au réfrigérateur) : la veille et le jour du premier repas, Aujourd’hui affiche les quantités totales à cuisiner et les portions à congeler ; la veille d’une portion congelée, un rappel pour la sortir. Les salades et plats aux œufs sont « à assembler le jour même » (docs/CONSERVATION.md).
+- Les jours répétés forment un bloc : « Pas cette semaine » les adapte d’un seul coup ; un jour changé à la main sort seul du bloc.
+
 ## 3.15.0 — 2026-12-13 (porc)
 - 4 plats au porc dans la banque, tous au filet ou à la longe maigre (pas de côtes, de poitrine ni de charcuterie), cuits à 71 °C à cœur : filet grillé, quinoa et légumes rôtis (475 kcal) ; filet grillé, plantain vapeur et salade (450) ; porc au four sauce tomate + riz (486) ; porc au four sauce oignons + riz (490).
 - Correctif « Ma semaine type » : avec « environ 1 fois par mois », un plat cuisiné pour 2 jours comptait comme 1 seul repas et pouvait donner 2 repas de porc dans la semaine. Il compte maintenant 2. (Le défaut ne se voyait pas : il n'y avait aucun plat au porc.)
