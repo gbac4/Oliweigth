@@ -11,7 +11,7 @@
                             │ HTTPS, clé limitée à 1 repo   │ code de l'app
                             ▼                               │
             Repo PRIVÉ de la personne               GitHub Pages
-            data/oliweight.json (écrit)             gbac4.github.io/oliweigth        ← main
+            data/oliweight.json (écrit)             gbac4.github.io/Oliweigth/       ← main
             menus/cycle.json (lu)                   gbac4.github.io/oliweigth-beta   ← beta
             photos/, feedback/
 ```
@@ -22,9 +22,11 @@ Pas de serveur à nous : GitHub sert le code (Pages) et stocke les données (un 
 
 | Environnement | Source | Adresse | Données |
 |---|---|---|---|
-| Production | branche `main` | gbac4.github.io/oliweigth | réelles (repos privés) |
+| Production | branche `main` du repo `Oliweigth` | **https://gbac4.github.io/Oliweigth/** (O majuscule, « th ») | réelles (repos privés) |
 | Bêta | branche `beta` → repo `oliweigth-beta` (workflow `beta.yml`) | gbac4.github.io/oliweigth-beta | **fictives** uniquement |
 | Local / CI | branche de PR | serveur de test Playwright | fixtures `tests/fixtures/` |
+
+**Orthographe (source d'erreur, 2026-12-14)** : le repo du code s'appelle `Oliweigth` (O majuscule, « th ») et l'adresse de l'app suit ce nom ; `gbac4.github.io/oliweigth/` en minuscules renvoie une erreur 404. Les repos de données s'écrivent `oliweight-<code>` (minuscules, « ht »). Toujours copier-coller les adresses, ne jamais les retaper. Renommer le repo changerait l'adresse de l'app pour toutes les testeuses : à faire seulement au passage à la version serveur.
 
 Sur la bêta, les clés de stockage, les photos et les caches sont renommés à la construction (`oliweight-beta.*`) pour ne jamais toucher aux données de l'app normale, qui est sur le même domaine.
 
