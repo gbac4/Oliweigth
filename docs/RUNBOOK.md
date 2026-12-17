@@ -15,7 +15,7 @@ Chaque procédure doit pouvoir être suivie par quelqu'un d'autre que Bertrand. 
 1. Le testeur lit et accepte le consentement (`docs/CONSENTEMENT-modele.md`). Ranger la preuve dans le repo d'administration.
 2. Créer son repo **privé** `oliweight-<code>` (un code, pas son nom complet), avec un fichier `README.md`.
 3. Créer une clé *fine-grained* : un seul repo (le sien), « Contents : read/write », expiration 90 jours. Noter la date d'expiration dans le registre.
-4. Envoyer le message d'installation (sans la clé). Transmettre la clé **à part**, puis supprimer ce message.
+4. Envoyer le message d'installation (modèle : `docs/ACCUEIL-testeuse.md`, sans la clé), avec l'adresse **copiée-collée** `https://gbac4.github.io/Oliweigth/` (O majuscule, « th » ; en minuscules : erreur 404). Transmettre la clé **à part**, puis supprimer ce message.
 5. Vérifier dans Réglages › Synchronisation : « Connecté ». Inscrire le testeur dans le registre (code, appareil, date, version).
 
 ## 3. Incident : clé exposée, téléphone perdu, donnée publiée
