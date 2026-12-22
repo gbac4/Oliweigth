@@ -93,10 +93,22 @@ function dayGoal(date) {
 // Facteur de portion appliqué aux repas gardés pour que le jour atteigne son total (0,6 à 1,6, pas de 0,05).
 // Arrondi toujours vers le bas : le prévu ne doit jamais dépasser l'objectif du jour (bug v3.12 : 1 980 prévues
 // pour une limite de 1 940, car 0,98 était arrondi à 1).
-function portionFactor(date) {
+function basePortionFactor(date) {
   const kept = activeSlots(date).reduce((t, i) => t + mealBaseKcal(date, i), 0);
   if (!(kept > 0)) return 1;
   return clamp(Math.floor((dayGoal(date) / kept) * 20 + 1e-9) / 20, 0.6, 1.6);
+}
+// Fiche #59 : un plat répété sur plusieurs jours garde la même portion (fixedSlots, js/repeter.js) ;
+// les autres repas du jour se partagent le reste du budget. Sans créneau : facteur des repas non fixés.
+function portionFactor(date, i) {
+  const fx = typeof fixedSlots === 'function' ? fixedSlots(date) : {};
+  if (i !== undefined && i !== null && fx[i] != null) return fx[i];
+  if (!Object.keys(fx).length) return basePortionFactor(date);
+  const act = activeSlots(date),
+    fixedK = act.filter((s) => fx[s] != null).reduce((t, s) => t + mealBaseKcal(date, s) * fx[s], 0),
+    free = act.filter((s) => fx[s] == null).reduce((t, s) => t + mealBaseKcal(date, s), 0);
+  if (!(free > 0)) return basePortionFactor(date);
+  return clamp(Math.floor(((dayGoal(date) - fixedK) / free) * 20 + 1e-9) / 20, 0.6, 1.6);
 }
 function slotKcal(date, i, code) {
   const c = code || effCode(date, i),
@@ -104,8 +116,8 @@ function slotKcal(date, i, code) {
   if (isCustomCode(c))
     return altMode(date, i) !== 'fit'
       ? partsKcal(c, altParts(date, i))
-      : Math.round(plannedKcal(date, i) * portionFactor(date)) - red;
-  return Math.round(kcalOf(c) * portionFactor(date)) - red;
+      : Math.round(plannedKcal(date, i) * portionFactor(date, i)) - red;
+  return Math.round(kcalOf(c) * portionFactor(date, i)) - red;
 }
 // facteur des quantités écrites d'un repas (portion du jour et rééquilibrage)
 function mealScale(date, i, code) {
@@ -347,12 +359,12 @@ function customOptions(i) {
 function computeRebalance(date) {
   const l = logFor(date),
     act = activeSlots(date),
-    pf = portionFactor(date),
+    pf = (i) => portionFactor(date, i),
     noted = (i) => !!l.meals?.[i]?.status,
     isFull = (i) => isCustomCode(effCode(date, i)) && altMode(date, i) !== 'fit';
   let extra = act
     .filter(isFull)
-    .reduce((t, i) => t + partsKcal(effCode(date, i), altParts(date, i)) - Math.round(plannedKcal(date, i) * pf), 0);
+    .reduce((t, i) => t + partsKcal(effCode(date, i), altParts(date, i)) - Math.round(plannedKcal(date, i) * pf(i)), 0);
   // les réductions déjà faites sur des repas notés restent acquises
   const out = {};
   Object.entries(l.rebal || {}).forEach(([i, v]) => {
@@ -369,7 +381,7 @@ function computeRebalance(date) {
     act
       .filter((i) => SLOT_MOMENT[i] === 'C' && !noted(i) && !isFull(i) && !(i in out))
       .forEach((i) => {
-        const k = Math.round(mealBaseKcal(date, i) * pf),
+        const k = Math.round(mealBaseKcal(date, i) * pf(i)),
           d = deals[i];
         if (d === 'skip' || d === 'half') {
           const r = Math.min(extra, d === 'skip' ? k : Math.floor(k / 2));
@@ -382,7 +394,7 @@ function computeRebalance(date) {
   }
   if (extra > REBAL_TOL) {
     const rem = act.filter((i) => SLOT_MOMENT[i] !== 'C' && !noted(i) && !isFull(i) && !(i in out)),
-      base = rem.map((i) => Math.round(mealBaseKcal(date, i) * pf)),
+      base = rem.map((i) => Math.round(mealBaseKcal(date, i) * pf(i))),
       total = base.reduce((a, b) => a + b, 0);
     let todo = extra;
     rem.forEach((i, j) => {
@@ -441,7 +453,7 @@ function snackOfferHTML(date) {
   const l = data.logs[date],
     i = l?.snackOffer;
   if (i === undefined || i === null) return '';
-  const k = Math.round(mealBaseKcal(date, i) * portionFactor(date)),
+  const k = Math.round(mealBaseKcal(date, i) * portionFactor(date, i)),
     name = SLOTS[i].split(' · ')[0].toLowerCase();
   return `<div class="alert info" data-snack-offer>⚖️ Ton repas dépasse le prévu. Tu peux alléger ta <b>${esc(name)}</b> (≈ ${fmtK(k)} kcal) pour rester dans ta journée.${isBreastfeeding() ? ' Pendant l’allaitement, on la réduit sans la supprimer.' : ''}<div class="row wrap" style="margin-top:8px">${isBreastfeeding() ? '' : `<button type="button" data-snack="skip">La sauter (−${fmtK(k)})</button>`}<button type="button" data-snack="half">La réduire de moitié (−${fmtK(Math.floor(k / 2))})</button><button type="button" data-snack="no">Non, je la garde</button></div></div>`;
 }
