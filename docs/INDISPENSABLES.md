@@ -12,16 +12,19 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 |---|---|---|
 | Bol yaourt grec, avoine et petits fruits | Yaourt grec nature, Flocons d’avoine | Petits fruits surgelés, Miel, Œufs |
 | Bouillie de maïs au lait et arachide | Farine de maïs, Lait 1 % | Beurre d’arachide, Bananes |
+| Crêpes protéinées Flourish aux œufs | Mélange à crêpes protéiné Flourish, Œufs | Petits fruits surgelés |
 | Crêpes protéinées Flourish | Mélange à crêpes protéiné Flourish | Bananes, Petits fruits surgelés |
 | Gruau aux petits fruits | Flocons d’avoine, Lait 1 % | Petits fruits surgelés, Graines de chia, Œufs, Cannelle |
 | Gruau d’avoine aux pommes et amandes | Flocons d’avoine, Lait 1 %, Pommes | Amandes, Graines de chia |
 | Haricots à la tomate sur pain complet | Haricots rouges, Pain complet | Tomates, Oignons, Huile végétale, Œufs |
 | Omelette aux légumes | Œufs | Épinards, Poivrons, Oignons, Tomates, Pain complet, Fruits |
+| Pancakes brownie protéinés | Skyr ou fromage blanc 0 %, Flocons d’avoine, Œufs | Cacao en poudre non sucré, Levure chimique, Sirop d’érable |
 | Plantain bouilli, œufs à la tomate | Plantains, Œufs | Tomates, Oignons, Huile végétale, Avocats, Oranges |
 | Porridge protéiné aux bleuets | Flocons d’avoine, Bleuets surgelés | Fromage blanc 0 %, Lait 1 %, Poudre de protéines (whey) |
 | Salade + sardines + œuf | Laitue, Sardines, Œufs | Chou rouge, Tomates, Concombre, Carottes, Oignons, Ail, Vinaigre, Huile végétale, Pain complet |
 | Salade + œufs, avocat, fromage | Laitue, Œufs, Avocats | Chou rouge, Tomates, Concombre, Carottes, Oignons, Ail, Vinaigre, Huile végétale, Fromage, Pain complet |
 | Tartines avocat-œuf | Pain complet, Avocats, Œufs | Tomates, Lait 1 % |
+| Tartines cottage, avocat et petits fruits | Pain complet, Fromage cottage 1 % | Avocats, Petits fruits surgelés |
 | Yaourt grec, fruit, œuf | Yaourt grec nature, Œufs | Fruits, Pain complet |
 
 ## Collations
@@ -30,12 +33,16 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 |---|---|---|
 | Arachides grillées | Arachides grillées | — |
 | Boisson lattée protéinée | Boisson de soya non sucrée, Poudre de protéines (whey) | Yogourt grec 0 % |
+| Brownie fondant protéiné | Farine de blé entier, Cacao en poudre non sucré, Poudre de protéines (whey) | Œufs, Fromage cottage 1 %, Sirop d’érable |
 | Crudités, houmous et fromage | Houmous, Bâtonnets de fromage | Carottes, Concombre, Poivrons |
 | Fromage et craquelins | Fromage, Craquelins de grains entiers | Tomates |
 | Fruit + amandes | Fruits, Amandes | — |
+| Gâteau skyr et fruits rouges | Skyr ou fromage blanc 0 %, Œufs | Fécule de maïs, Petits fruits surgelés, Citrons |
 | Houmous et crudités | Houmous | Carottes, Concombre, Biscottes complètes |
 | Lait + banane | Lait 1 %, Bananes | — |
+| Mini-crêpes banane et œuf | Œufs, Bananes | Yogourt grec 0 %, Cannelle |
 | Mini-crêpes protéinées Flourish | Mélange à crêpes protéiné Flourish | Petits fruits surgelés |
+| Moelleux au cacao et fruits rouges | Poudre de protéines (whey), Cacao en poudre non sucré | Yogourt grec 0 %, Œufs, Levure chimique, Petits fruits surgelés |
 | Poivron farci au thon | Poivrons, Thon au naturel | Tomates, Oignons, Fromage râpé |
 | Poivron farci à la sardine | Poivrons, Sardines | Tomates, Oignons, Fromage râpé |
 | Pomme + beurre d’arachide | Pommes, Beurre d’arachide | — |
@@ -45,6 +52,7 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 | Whey + fruit | Whey (sans caféine), Fruits | — |
 | Yaourt grec et petits fruits | Yaourt grec nature, Petits fruits surgelés | Miel |
 | Œuf dur + fruit | Œufs, Fruits | — |
+| Œufs durs, banane et yogourt grec | Œufs, Yogourt grec 0 % | Bananes, Cannelle |
 
 ## Dîners et soupers
 
@@ -52,13 +60,17 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 |---|---|---|
 | Bol de riz au thon et légumes | Thon au naturel, Riz | Concombre, Carottes, Chou rouge, Huile de sésame, Citrons |
 | Bol méditerranéen | Poulet, Pois chiches, Couscous de blé entier | Concombre, Tomates, Huile d’olive |
+| Bœuf haché, patate douce rôtie et sauce yogourt | Bœuf haché maigre, Patates douces | Oignons, Yogourt grec 0 %, Mayonnaise, Cornichons |
 | Chili au dindon et haricots rouges | Dindon haché maigre, Haricots rouges | Tomates en dés (conserve), Poivrons, Oignons, Maïs surgelé, Cumin, Chili en poudre, Laitue |
 | Curry de lentilles | Lentilles, Riz | Oignons, Tomates, Curry en poudre |
 | Curry de lentilles + riz | Lentilles, Riz | Oignons, Tomates, Cari en poudre |
 | Filet de porc grillé, plantain vapeur et salade | Filet de porc, Plantains | Laitue, Tomates, Oignons, Moutarde, Huile d’olive |
 | Filet de porc grillé, quinoa et légumes rôtis | Filet de porc, Quinoa | Courgettes, Poivrons, Oignons, Moutarde, Huile d’olive |
+| Garba : tilapia grillé, attiéké et crudités | Tilapia, Attiéké (semoule de manioc) | Tomates, Oignons rouges, Concombre, Huile d’olive, Cube d’assaisonnement, Citrons |
+| Gésiers de poulet aux épinards, pomme de terre au four | Gésiers de poulet, Épinards | Oignons, Céleri, Ail, Huile d’olive, Pommes de terre |
 | Haricots aux légumes | Haricots | Tomates, Oignons, Carottes |
 | Haricots aux légumes + pain | Haricots, Pain complet | Tomates, Oignons, Carottes |
+| Koki et plantain mûr bouilli | Haricots niébé (cornille), Plantains | Huile de palme, Feuilles de bananier |
 | Maquereau grillé, épinards, taro | Maquereau, Taro | Épinards |
 | Maquereau ou sardines grillés | Maquereau ou sardines fraîches, Taro | Épinards |
 | Mets de pistache et bobolo | Graines de courge moulues, Bœuf maigre, Bâton de manioc | Œufs, Écrevisses séchées |
@@ -88,6 +100,8 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 | Sauce gombo au poisson + plantain | Gombo, Tilapia ou maquereau, Plantains | Épinards, Tomates, Huile de palme |
 | Sauce gombo aux crevettes + couscous de maïs | Gombo, Crevettes, Farine de maïs | Tomates, Oignons, Céleri, Poireaux, Écrevisses séchées, Huile végétale |
 | Saumon au four, quinoa et légumes | Saumon, Quinoa | Brocoli, Carottes, Oignons rouges |
+| Saumon rôti au four, pommes de terre et légumes | Saumon, Pommes de terre | Oignons rouges, Poivrons, Tomates, Huile végétale |
+| Saumon épicé, riz et légumes sautés | Saumon, Riz | Brocoli, Carottes, Haricots verts, Oignons |
 | Saumon érable-moutarde au four | Saumon, Pommes de terre | Sirop d’érable, Moutarde de Dijon, Haricots verts |
 | Sauté asiatique poulet-légumes | Poulet, Spaghetti ou nouilles | Poivrons, Brocoli |
 | Soupe aux pois maison allégée | Pois cassés jaunes | Carottes, Oignons, Céleri, Jambon maigre, Pain complet |

@@ -237,7 +237,7 @@ main {
   font-size: 0.87rem;
   font-weight: 650;
 }
-.field input,
+.field input:not([type='checkbox']):not([type='radio']),
 .field select,
 .field textarea,
 input[type='number'],
@@ -378,13 +378,49 @@ input[type='time'] {
   margin: 8px 0;
 }
 .reason-list label {
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 0.85rem;
+  font-weight: 500;
   border: 1px solid var(--line);
-  padding: 7px 9px;
+  padding: 7px 12px;
   border-radius: 20px;
+  cursor: pointer;
 }
+.reason-list label:has(input:checked) {
+  border-color: var(--brand);
+}
+/* Rond fin ; cochée, un point vert apparaît au centre (choix multiple quand même) */
 .reason-list input {
-  accent-color: var(--brand);
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+.reason-list input::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+  transform: scale(0);
+  transition: transform 0.12s ease-out;
+}
+.reason-list input:checked {
+  border-color: var(--brand);
+}
+.reason-list input:checked::before {
+  transform: scale(1);
 }
 .day-list {
   display: grid;
@@ -1126,4 +1162,30 @@ details.fold[open] > summary::after {
   background: var(--brand);
   color: #fff;
   border-color: var(--brand);
+}
+
+/* fiche #59 : répéter un plat ou une journée */
+.rep-box {
+  margin: 6px 0;
+}
+.rep-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.rep-day {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.rep-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
 }

@@ -61,3 +61,26 @@ def test_profile_edit_in_settings_and_summary(page):
     assert float(d["settings"]["startWeight"]) == 100.0  # inchangé
     assert "médecin" in page.text_content("#profileWarn")
     assert "PROFIL : Test, femme, 30 ans" in page.evaluate("summaryText()")
+
+
+def test_health_checkboxes_are_small_pills(page):
+    """Les cases « Santé » restent petites (la règle des champs de texte les étirait sur toute la puce)."""
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.wait_for_timeout(300)
+    sizes = page.evaluate(
+        "[...document.querySelectorAll('#obForm input[data-pf=sante]')].map(i => Math.round(i.getBoundingClientRect().width))"
+    )
+    assert sizes and all(s <= 24 for s in sizes), sizes
+    box = page.locator("#obForm input[data-pf=sante]").first
+    box.check()
+    page.wait_for_timeout(300)  # fin de l'animation du point
+    st = page.evaluate(
+        """() => { const i = document.querySelector('#obForm input[data-pf=sante]'), s = getComputedStyle(i);
+        return {round: s.borderRadius, dot: getComputedStyle(i, '::before').transform, pill: getComputedStyle(i.closest('label')).borderColor}; }"""
+    )
+    assert st["round"] == "50%" and st["dot"] in ("none", "matrix(1, 0, 0, 1, 0, 0)")  # rond, point vert visible
+    assert st["pill"] == "rgb(23, 107, 85)"  # contour vert de la puce cochée
+    assert page.locator("#obForm input[data-pf=sante]:checked").count() == 1
+    page.locator("#obForm input[data-pf=sante]").nth(2).check()
+    assert page.locator("#obForm input[data-pf=sante]:checked").count() == 2  # plusieurs choix possibles

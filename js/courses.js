@@ -33,6 +33,11 @@ const INDISP = {
   'arachides grillees': ['Arachides grillées'],
   'yaourt grec et petits fruits': ['Yaourt grec nature', 'Petits fruits surgelés'],
   'oeuf dur + fruit': ['Œufs', 'Fruits'],
+  'gateau skyr et fruits rouges': ['Skyr ou fromage blanc 0 %', 'Œufs'],
+  'brownie fondant proteine': ['Farine de blé entier', 'Cacao en poudre non sucré', 'Poudre de protéines (whey)'],
+  'moelleux au cacao et fruits rouges': ['Poudre de protéines (whey)', 'Cacao en poudre non sucré'],
+  'oeufs durs, banane et yogourt grec': ['Œufs', 'Yogourt grec 0 %'],
+  'mini-crepes banane et oeuf': ['Œufs', 'Bananes'],
   // Petits-déjeuners
   'salade + sardines + oeuf': ['Laitue', 'Sardines', 'Œufs'],
   'plantain bouilli, oeufs a la tomate': ['Plantains', 'Œufs'],
@@ -47,6 +52,9 @@ const INDISP = {
   'gruau d’avoine aux pommes et amandes': ['Flocons d’avoine', 'Lait 1 %', 'Pommes'],
   'bouillie de mais au lait et arachide': ['Farine de maïs', 'Lait 1 %'],
   'tartines avocat-oeuf': ['Pain complet', 'Avocats', 'Œufs'],
+  'pancakes brownie proteines': ['Skyr ou fromage blanc 0 %', 'Flocons d’avoine', 'Œufs'],
+  'tartines cottage, avocat et petits fruits': ['Pain complet', 'Fromage cottage 1 %'],
+  'crepes proteinees flourish aux oeufs': ['Mélange à crêpes protéiné Flourish', 'Œufs'],
   // Dîners et soupers
   'poulet grille, riz basmati et salade': ['Poulet', 'Riz'],
   'salade composee au poulet grille': ['Laitue', 'Poulet'],
@@ -105,6 +113,12 @@ const INDISP = {
   'filet de porc grille, plantain vapeur et salade': ['Filet de porc', 'Plantains'],
   'porc au four sauce tomate + riz': ['Filet de porc', 'Tomates en dés (conserve)', 'Riz'],
   'porc au four sauce oignons + riz': ['Filet de porc', 'Oignons', 'Riz'],
+  'koki et plantain mur bouilli': ['Haricots niébé (cornille)', 'Plantains'],
+  'garba : tilapia grille, attieke et crudites': ['Tilapia', 'Attiéké (semoule de manioc)'],
+  'saumon epice, riz et legumes sautes': ['Saumon', 'Riz'],
+  'saumon roti au four, pommes de terre et legumes': ['Saumon', 'Pommes de terre'],
+  'gesiers de poulet aux epinards, pomme de terre au four': ['Gésiers de poulet', 'Épinards'],
+  'boeuf hache, patate douce rotie et sauce yogourt': ['Bœuf haché maigre', 'Patates douces'],
 };
 function mealOfWeek(w, code) {
   return (w && w.meals && w.meals[code]) || data.meals[code] || DEFAULT_MEALS[code] || {nom: code, ing: []};
@@ -203,7 +217,12 @@ function adaptWeek(w) {
         const m = mealOf(code),
           miss = blockedBy(m, set);
         if (!miss.length) continue;
-        const days = pairedDays(plan, day, slot, code).filter((x) => !weekLocked(w, x, slot));
+        // jours répétés (fiche #59) ou cuisinés pour 2 jours : adaptés ensemble
+        const rop = typeof lastOpAt === 'function' ? lastOpAt(w, day, slot) : null,
+          days = (rop?.rep ? repDays(w, rop.rep, slot) : pairedDays(plan, day, slot, code)).filter(
+            (x) => !weekLocked(w, x, slot) && plan[x]?.[slot] === code,
+          );
+        if (!days.includes(day)) days.unshift(day);
         days.forEach((x) => done.add(x + '-' + slot));
         const r = pickReplacement(code, m, slot, set, used, fam, rules, days.length);
         if (!r) {
@@ -212,7 +231,7 @@ function adaptWeek(w) {
         }
         ensureMeal(r.code);
         days.forEach((x) => {
-          w.swaps.push({mode: 'repl', day: x, slot, code: r.code, auto: true});
+          w.swaps.push({mode: 'repl', day: x, slot, code: r.code, auto: true, ...(rop?.rep ? {rep: rop.rep} : {})});
           plan[x][slot] = r.code;
         });
         used.add(r.code);

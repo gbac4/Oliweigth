@@ -1,5 +1,7 @@
 """Banque, lot 1 : recettes de la testeuse 1 visibles par toutes, et passage aux menus de l'app."""
-from conftest import fixture, fresh_fixture, load_state, state
+import os
+
+from conftest import ROOT, fixture, fresh_fixture, load_state, state
 
 NEW = ["P13", "C13", "C14", "C15", "C16", "C17", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 
@@ -159,3 +161,79 @@ def test_pork_patch_for_existing_users(page):
     load_state(page, fixture("backup-v2.0.3.json"))
     meals = state(page)["meals"]
     assert all(k in meals for k in ["B8", "B9", "B10", "B11"])
+
+
+LOT2 = {
+    "P14": ("Pancakes brownie protéinés", 396, "P"),
+    "P15": ("Tartines cottage, avocat et petits fruits", 487, "P"),
+    "P16": ("Crêpes protéinées Flourish aux œufs", 415, "P"),
+    "C18": ("Gâteau skyr et fruits rouges", 202, "C"),
+    "C19": ("Brownie fondant protéiné", 195, "C"),
+    "C20": ("Moelleux au cacao et fruits rouges", 229, "C"),
+    "C21": ("Œufs durs, banane et yogourt grec", 248, "C"),
+    "C22": ("Mini-crêpes banane et œuf", 175, "C"),
+    "B12": ("Koki et plantain mûr bouilli", 567, "R"),
+    "B13": ("Garba : tilapia grillé, attiéké et crudités", 587, "R"),
+    "B14": ("Saumon épicé, riz et légumes sautés", 406, "R"),
+    "B15": ("Saumon rôti au four, pommes de terre et légumes", 443, "R"),
+    "B16": ("Gésiers de poulet aux épinards, pomme de terre au four", 470, "R"),
+    "B17": ("Bœuf haché, patate douce rôtie et sauce yogourt", 433, "R"),
+}
+
+
+def test_lot2_recipes_in_bank(page):
+    b = bank(page)
+    for c, (nom, kcal, mom) in LOT2.items():
+        assert b[c]["nom"] == nom and b[c]["kcal"] == kcal and b[c]["moment"] == mom, c
+    fam = page.evaluate("['B12','B13','B14','B15','B16','B17'].map(c => familyOfMeal(DEFAULT_MEALS[c]))")
+    assert fam == ["legumineuse", "poisson", "poisson", "poisson", "volaille", "boeuf"]
+    assert [b[c]["cuisine"] for c in ["B12", "B13", "B15", "B17"]] == ["cm", "mo", "ca", "ca"]
+    assert "gluten" in b["C19"]["tags"] and "sel" in b["B13"]["tags"]
+    assert "B12" not in excluded(page, {"allergies": "lait"}) and "C20" in excluded(page, {"allergies": "lait"})
+    # garba : crudités du jour → à assembler ; koki : se congèle
+    assert page.evaluate("[conservOf(DEFAULT_MEALS.B13), conservOf(DEFAULT_MEALS.B12)]") == ["assembler", "congele"]
+
+
+def test_lot2_patch_for_existing_users(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    d = state(page)
+    assert all(c in d["meals"] for c in LOT2)
+    assert "banque-lot2" in d["meta"]["patches"]
+
+
+def test_bank_photos_exist_and_match_a_recipe(page):
+    slugs = page.evaluate("[...BANK_PHOTOS]")
+    assert len(slugs) == 17
+    names = set(page.evaluate("recipeBank().map(r => slugOf(r.nom))"))
+    for sl in slugs:
+        assert sl in names, sl
+        path = os.path.join(ROOT, "data", "plats", sl + ".jpg")
+        assert os.path.exists(path), sl
+        assert os.path.getsize(path) < 80 * 1024, sl
+    # la photo des gésiers (autre marque) n'est pas reprise
+    assert page.evaluate("bankPhoto(slugOf(DEFAULT_MEALS.B16.nom))") is None
+
+
+def test_bank_photo_shown_own_photo_first(page):
+    html = page.evaluate("photoBlock(DEFAULT_MEALS.B12)")
+    assert 'src="data/plats/koki-et-plantain-mur-bouilli.jpg"' in html and 'loading="lazy"' in html
+    assert "Ma photo de ce plat" in html
+    html = page.evaluate("photoUrls['koki-et-plantain-mur-bouilli'] = 'blob:test'; photoBlock(DEFAULT_MEALS.B12)")
+    assert 'src="blob:test"' in html and "data/plats/" not in html and "Changer la photo" in html
+
+
+def test_bank_photo_loads_and_missing_one_disappears(page):
+    ok = page.evaluate(
+        """() => new Promise(res => { const d = document.createElement('div');
+        d.innerHTML = photoBlock(DEFAULT_MEALS.B13); document.body.append(d);
+        const img = d.querySelector('img'); img.loading = 'eager';
+        img.onload = () => res(img.naturalWidth > 0); img.onerror = () => res(false); })"""
+    )
+    assert ok
+    gone = page.evaluate(
+        """() => new Promise(res => { BANK_PHOTOS.add('plat-inexistant'); const d = document.createElement('div');
+        d.innerHTML = photoBlock({nom: 'Plat inexistant', ing: []}); document.body.append(d);
+        const img = d.querySelector('img'); img.loading = 'eager';
+        setTimeout(() => res(!d.querySelector('img')), 1500); })"""
+    )
+    assert gone

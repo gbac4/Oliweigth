@@ -151,7 +151,7 @@ def test_variant_of_same_dish_comes_first(page):
 def test_no_fish_warns_without_blocking(page):
     new_user(page, "oui")
     wk = next_week(page)
-    fish = ["poisson", "saumon", "truite", "maquereau", "sardines", "tilapia ou maquereau",
+    fish = ["poisson", "saumon", "truite", "maquereau", "sardines", "tilapia ou maquereau", "tilapia",
             "maquereau ou sardines fraîches", "thon au naturel"]
     res = page.evaluate(
         """([wk, fish]) => { const w = clone(data.weeks.find(x => x.startDate === wk));

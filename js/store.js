@@ -340,6 +340,16 @@ const PATCHES = [
       });
     },
   },
+  {
+    // Banque, lot 2 : 14 recettes des fiches de la testeuse 1 (les photos viennent de data/plats/, rien à copier).
+    id: 'banque-lot2',
+    run: (d) => {
+      d.meals = d.meals || {};
+      LOT2.forEach((k) => {
+        if (!d.meals[k] && DEFAULT_MEALS[k]) d.meals[k] = clone(DEFAULT_MEALS[k]);
+      });
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];

@@ -6,7 +6,7 @@ var SYNC_KEY = 'oliweight.sync',
   syncTimer = null,
   syncBusy = false,
   BLOCS = {1: [1, 2], 3: [3, 4], 5: [5, 6]};
-const APP_VERSION = '3.15.0';
+const APP_VERSION = '3.17.1';
 const KEY = 'oliweight.v2';
 const LEGACY_KEYS = ['oliweight.v1', 'zen.v1'];
 const REASONS = [
@@ -431,6 +431,145 @@ const DEFAULT_MEALS = {
     ing: ['P:Filet de porc', 'L:Oignons', 'E:Huile végétale', 'E:Bouillon', 'E:Moutarde', 'F:Riz', 'L:Haricots verts'],
     kcal: 490,
   },
+  // Banque, lot 2 (2026-12-26) : fiches de la testeuse 1 (dossier Drive Oliweight), quantités de ses fiches,
+  // calories recalculées avec data/aliments.json (attiéké : publications ivoiriennes, voir docs/REFERENCES.md).
+  // Photo du plat : data/plats/<slug>.jpg (BANK_PHOTOS dans js/photos.js).
+  P14: {
+    nom: 'Pancakes brownie protéinés',
+    details:
+      'Pâte : 1 œuf + 100 g de skyr 0 % + 40 g de farine d’avoine (flocons mixés) + 10 g de cacao non sucré + ½ c. à thé de levure chimique + sucrant sans calorie au goût. Cuire en petits pancakes dans une poêle antiadhésive.\nCrème : 100 g de skyr 0 % + 1 c. à thé de cacao + 1 c. à thé de sirop d’érable.',
+    ing: [
+      'O:Œufs',
+      'O:Skyr ou fromage blanc 0 %',
+      'F:Flocons d’avoine',
+      'E:Cacao en poudre non sucré',
+      'E:Levure chimique',
+      'E:Sirop d’érable',
+    ],
+    kcal: 396,
+  },
+  P15: {
+    nom: 'Tartines cottage, avocat et petits fruits',
+    details:
+      '2 tranches de pain de blé entier (86 g) tartinées de 250 g de fromage cottage 1 % + ¼ d’avocat (40 g) en lamelles, sel, poivre.\nAvec 50 g de petits fruits (fraises, framboises).',
+    ing: ['F:Pain complet', 'O:Fromage cottage 1 %', 'L:Avocats', 'L:Petits fruits surgelés'],
+    kcal: 487,
+  },
+  P16: {
+    nom: 'Crêpes protéinées Flourish aux œufs',
+    details:
+      '⅔ de tasse de mélange Flourish (75 g, 1 portion) + eau selon l’emballage → 3 ou 4 crêpes, poêle antiadhésive.\nAvec 1 œuf et 2 blancs d’œufs brouillés (sans matière grasse) + ½ tasse de petits fruits.',
+    ing: ['E:Mélange à crêpes protéiné Flourish', 'O:Œufs', 'L:Petits fruits surgelés'],
+    kcal: 415,
+  },
+  C18: {
+    nom: 'Gâteau skyr et fruits rouges',
+    details:
+      'Mélanger 120 g de skyr 0 % + 1 œuf + 8 g de fécule de maïs + 1 c. à thé de jus de citron + sucrant sans calorie et arôme au goût.\nVerser dans un ramequin, ajouter 60 g de fruits rouges écrasés. Four 180 °C, 25 min. Se mange tiède ou froid.',
+    ing: ['O:Skyr ou fromage blanc 0 %', 'O:Œufs', 'E:Fécule de maïs', 'L:Petits fruits surgelés', 'L:Citrons'],
+    kcal: 202,
+  },
+  C19: {
+    nom: 'Brownie fondant protéiné',
+    details:
+      '1 portion : mixer 20 g de fromage cottage 1 % + ⅓ d’œuf battu (20 g) + 2 c. à soupe de blancs d’œufs (30 ml) + 1 c. à thé de sirop d’érable + ¼ c. à thé de vanille. Ajouter 16 g de farine de blé entier + 4 g de cacao non sucré + 13 g de poudre de protéines + sucrant sans calorie + 1 pincée de sel. Ramequin, four 175 °C, 10 à 12 min.\nÀ l’avance (5 parts) : 80 g de farine, 20 g de cacao, 64 g de poudre de protéines, 150 ml de blancs, 2 gros œufs, 100 g de cottage, 30 ml de sirop d’érable, 1 c. à thé de vanille ; moule chemisé, 18 à 22 min, couper en 5 parts égales.',
+    ing: [
+      'F:Farine de blé entier',
+      'E:Cacao en poudre non sucré',
+      'O:Poudre de protéines (whey)',
+      'O:Œufs',
+      'O:Fromage cottage 1 %',
+      'E:Sirop d’érable',
+    ],
+    kcal: 195,
+  },
+  C20: {
+    nom: 'Moelleux au cacao et fruits rouges',
+    details:
+      'Mélanger 1 blanc d’œuf (33 g) + 80 g de yogourt grec 0 % + 32 g de poudre de protéines (whey) + 5 g de cacao non sucré + ½ c. à thé de levure chimique (+ 1 c. à soupe d’eau si c’est épais), sucrant au goût.\nRamequin, four 180 °C, 8 à 10 min (le dessus juste pris). Garnir de 100 g de fruits rouges frais.',
+    ing: [
+      'O:Poudre de protéines (whey)',
+      'O:Yogourt grec 0 %',
+      'O:Œufs',
+      'E:Cacao en poudre non sucré',
+      'E:Levure chimique',
+      'L:Petits fruits surgelés',
+    ],
+    kcal: 229,
+  },
+  C21: {
+    nom: 'Œufs durs, banane et yogourt grec',
+    details:
+      '2 œufs durs + ½ banane moyenne (55 g) en rondelles + 100 g de yogourt grec 0 % saupoudré de cannelle.\nManger les œufs et le yogourt avant la banane.',
+    ing: ['O:Œufs', 'L:Bananes', 'O:Yogourt grec 0 %', 'E:Cannelle'],
+    kcal: 248,
+  },
+  C22: {
+    nom: 'Mini-crêpes banane et œuf',
+    details:
+      'Écraser ½ petite banane mûre (45 g), fouetter avec 1 œuf + 1 blanc d’œuf (33 g) + 1 pincée de cannelle.\n2 ou 3 mini-crêpes dans une poêle antiadhésive chaude, 1 à 2 min par côté. Servir avec 75 g de yogourt grec 0 % (⅓ de tasse).',
+    ing: ['O:Œufs', 'L:Bananes', 'O:Yogourt grec 0 %', 'E:Cannelle'],
+    kcal: 175,
+  },
+  B12: {
+    nom: 'Koki et plantain mûr bouilli',
+    details:
+      '80 g de haricots koki (cornille) secs, environ 190 g une fois trempés : tremper, retirer la peau, mixer avec un peu d’eau tiède. Ajouter 1 c. à soupe d’huile de palme rouge (14 g), sel et piment ; cuire à la vapeur dans des feuilles de bananier (ou papier sulfurisé), 45 à 60 min.\nAvec 150 g de plantain mûr bouilli (½ plantain, 15 min dans l’eau).',
+    ing: ['F:Haricots niébé (cornille)', 'E:Huile de palme', 'F:Plantains', 'E:Feuilles de bananier'],
+    kcal: 567,
+  },
+  B13: {
+    nom: 'Garba : tilapia grillé, attiéké et crudités',
+    details:
+      '250 g de filets de tilapia (poids cru) assaisonnés à l’ail, au citron, aux épices et 1 c. à thé d’huile d’olive (5 ml), au four 12 à 15 min à 200 °C.\n150 g d’attiéké cuit, réchauffé à la vapeur ou 1 min au micro-ondes avec un filet d’eau.\nCrudités : 150 g de tomate, oignon rouge et concombre en petits dés, piment au goût. Cube d’assaisonnement : un petit morceau seulement (très salé).',
+    ing: [
+      'P:Tilapia',
+      'F:Attiéké (semoule de manioc)',
+      'L:Tomates',
+      'L:Oignons rouges',
+      'L:Concombre',
+      'E:Huile d’olive',
+      'E:Cube d’assaisonnement',
+      'L:Citrons',
+    ],
+    kcal: 587,
+  },
+  B14: {
+    nom: 'Saumon épicé, riz et légumes sautés',
+    details:
+      '120 g de pavé de saumon (poids cru) assaisonné au paprika et à l’ail, cuit à la poêle antiadhésive jusqu’à ce qu’il soit doré.\n80 g de riz blanc cuit + 150 g de légumes sautés à feu vif (brocoli, carottes, haricots verts, oignon).',
+    ing: ['P:Saumon', 'F:Riz', 'L:Brocoli', 'L:Carottes', 'L:Haricots verts', 'L:Oignons'],
+    kcal: 406,
+  },
+  B15: {
+    nom: 'Saumon rôti au four, pommes de terre et légumes',
+    details:
+      '½ grosse pomme de terre (150 g) en tranches au fond d’un plat, puis ¼ d’oignon rouge, ¼ de poivron rouge, ¼ de poivron jaune et ½ tomate coupés.\nDessus : 115 g de filet de saumon (poids cru), ½ c. à thé d’épices (paprika, ail, herbes), 1 c. à thé d’huile. Four 40 min.',
+    ing: ['P:Saumon', 'F:Pommes de terre', 'L:Oignons rouges', 'L:Poivrons', 'L:Tomates', 'E:Huile végétale'],
+    kcal: 443,
+  },
+  B16: {
+    nom: 'Gésiers de poulet aux épinards, pomme de terre au four',
+    details:
+      '150 g de gésiers de poulet déjà cuits (mijotés environ 1 h à l’avance, ou précuits), en morceaux.\n½ oignon revenu dans 1 c. à thé d’huile d’olive, puis 1 branche de céleri, 2 gousses d’ail et 2 grosses poignées d’épinards (2 à 3 min). Ajouter les gésiers, 5 min.\nAvec 1 pomme de terre moyenne cuite au four sans huile (200 °C, 40 à 50 min).',
+    ing: [
+      'P:Gésiers de poulet',
+      'L:Épinards',
+      'L:Oignons',
+      'L:Céleri',
+      'L:Ail',
+      'E:Huile d’olive',
+      'F:Pommes de terre',
+    ],
+    kcal: 470,
+  },
+  B17: {
+    nom: 'Bœuf haché, patate douce rôtie et sauce yogourt',
+    details:
+      '140 g de patate douce en dés, épices, rôtie au four.\n½ oignon émincé grillé à la poêle sans huile, puis 155 g de bœuf haché extra-maigre (poids cru) épicé (paprika, ail, poivre).\nSauce : 3 c. à soupe de yogourt grec 0 % + 1 c. à thé de mayonnaise légère + 1 c. à soupe de cornichons hachés (à préparer le jour même).',
+    ing: ['P:Bœuf haché maigre', 'F:Patates douces', 'L:Oignons', 'O:Yogourt grec 0 %', 'E:Mayonnaise', 'E:Cornichons'],
+    kcal: 433,
+  },
   'S-A': {
     nom: 'Poisson braisé sauce tomate + plantain',
     details:
@@ -469,6 +608,8 @@ const DEFAULT_MEALS = {
   },
 };
 Object.assign(DEFAULT_MEALS, NEW_MEALS);
+// lot 2 de la banque (fiches de la testeuse 1, 2026-12-26)
+const LOT2 = ['P14', 'P15', 'P16', 'C18', 'C19', 'C20', 'C21', 'C22', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17'];
 // calories estimées par portion (semaine 1 ; les semaines suivantes ont leur propre champ kcal)
 const KCAL = {
   P1: 570,

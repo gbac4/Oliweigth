@@ -2,6 +2,22 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.17.1 — 2026-12-26 (cases « Santé » plus fines)
+- Profil et premier lancement : les cases « Santé » étaient énormes (la règle des champs de texte les étirait sur toute la puce, la case au-dessus du texte). Elles deviennent des puces fines : petit rond à gauche du texte ; touché, un point vert apparaît dans le rond et le contour de la puce passe au vert. On peut toujours en cocher plusieurs. Même style pour « Pourquoi partiel ? ».
+
+## 3.17.0 — 2026-12-26 (banque, lot 2 : recettes et photos de la testeuse 1)
+- 14 nouvelles recettes tirées des fiches de la testeuse 1, visibles par toutes. Petits-déjeuners : pancakes brownie protéinés (396 kcal), tartines cottage, avocat et petits fruits (487), crêpes protéinées Flourish aux œufs (415). Collations : gâteau skyr et fruits rouges (202), brownie fondant protéiné (195, avec la version 5 parts à préparer d’avance), moelleux au cacao et fruits rouges (229), œufs durs, banane et yogourt grec (248), mini-crêpes banane et œuf (175). Dîners et soupers : koki et plantain mûr bouilli (567), garba (tilapia grillé, attiéké et crudités, 587), saumon épicé, riz et légumes sautés (406), saumon rôti au four, pommes de terre et légumes (443), gésiers de poulet aux épinards et pomme de terre au four (470), bœuf haché, patate douce rôtie et sauce yogourt (433).
+- Calories recalculées ingrédient par ingrédient (Fichier canadien sur les éléments nutritifs) à partir des quantités des fiches ; comme pour tous les plats, l’app ajuste ensuite les portions au budget de chaque personne.
+- Photos des plats : chaque nouvelle recette a sa photo (sauf les gésiers), et 4 recettes déjà dans l’app aussi (omelette aux légumes, salade + sardines + œuf, tartines avocat-œuf, yaourt grec et petits fruits). Environ 40 Ko par photo, téléchargée seulement quand on l’affiche, puis gardée pour le mode hors ligne. Une photo prise par la personne passe toujours en premier.
+- Repères : la farine de blé compte maintenant pour « Gluten » et le cube d’assaisonnement pour « Riche en sel ».
+
+## 3.16.0 — 2026-12-14 (répéter un plat ou une journée)
+- Menus : « Répéter ce plat… » sur chaque plat et « Répéter cette journée… » sur chaque jour. On coche les jours de la semaine (les jours passés et les repas notés sont grisés), on lit le résumé, on valide. « Annuler la répétition » remet les plats d’origine.
+- Même portion chaque jour pour un plat répété (boîtes identiques) : les autres repas du jour s’ajustent. Le total prévu reste sous l’objectif de chaque jour.
+- « Ma semaine type » prévient sans bloquer ; une journée entière répétée 2 semaines de suite fait proposer de varier.
+- Conservation (Santé Canada : 3 à 4 jours au réfrigérateur) : la veille et le jour du premier repas, Aujourd’hui affiche les quantités totales à cuisiner et les portions à congeler ; la veille d’une portion congelée, un rappel pour la sortir. Les salades et plats aux œufs sont « à assembler le jour même » (docs/CONSERVATION.md).
+- Les jours répétés forment un bloc : « Pas cette semaine » les adapte d’un seul coup ; un jour changé à la main sort seul du bloc.
+
 ## Documentation — 2026-12-14
 - Adresse de l'app corrigée dans la documentation : `https://gbac4.github.io/Oliweigth/` (O majuscule, « th »). L'adresse en minuscules renvoie une erreur 404 ; elle était dans le courriel d'accueil envoyé à une nouvelle testeuse.
 - Nouveau modèle `docs/ACCUEIL-testeuse.md` (courriel d'accueil, adresse correcte), relié à la procédure « Ajouter un testeur » du RUNBOOK.
