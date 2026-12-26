@@ -22,6 +22,7 @@ const ASSEMBLER = new Set([
   'oeufs brouilles aux legumes',
   'filet de porc grille, plantain vapeur et salade',
   'bol de riz au thon et legumes',
+  'garba : tilapia grille, attieke et crudites',
 ]);
 const COOKED_SLOTS = [2, 4]; // dîner, souper : cuisinés à l'avance
 const FRIDGE_DAYS = 3; // portions mangées plus de 3 jours après la cuisson : au congélateur

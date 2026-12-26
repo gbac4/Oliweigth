@@ -14,17 +14,21 @@ Les petits-déjeuners et les collations se préparent chaque jour : aucun rappel
 | Bol de riz au thon et légumes | À assembler le jour même |
 | Bol méditerranéen | À assembler le jour même |
 | Filet de porc grillé, plantain vapeur et salade | À assembler le jour même |
+| Garba : tilapia grillé, attiéké et crudités | À assembler le jour même |
 | Poulet grillé, riz basmati et salade | À assembler le jour même |
 | Salade composée au poulet grillé | À assembler le jour même |
 | Salade de lentilles et féta | À assembler le jour même |
 | Wrap au poulet et crudités | À assembler le jour même |
 | Œufs brouillés aux légumes | À assembler le jour même |
+| Bœuf haché, patate douce rôtie et sauce yogourt | Se congèle |
 | Chili au dindon et haricots rouges | Se congèle |
 | Curry de lentilles | Se congèle |
 | Curry de lentilles + riz | Se congèle |
 | Filet de porc grillé, quinoa et légumes rôtis | Se congèle |
+| Gésiers de poulet aux épinards, pomme de terre au four | Se congèle |
 | Haricots aux légumes | Se congèle |
 | Haricots aux légumes + pain | Se congèle |
+| Koki et plantain mûr bouilli | Se congèle |
 | Maquereau grillé, épinards, taro | Se congèle |
 | Maquereau ou sardines grillés | Se congèle |
 | Mets de pistache et bobolo | Se congèle |
@@ -51,6 +55,8 @@ Les petits-déjeuners et les collations se préparent chaque jour : aucun rappel
 | Sauce gombo au poisson + plantain | Se congèle |
 | Sauce gombo aux crevettes + couscous de maïs | Se congèle |
 | Saumon au four, quinoa et légumes | Se congèle |
+| Saumon rôti au four, pommes de terre et légumes | Se congèle |
+| Saumon épicé, riz et légumes sautés | Se congèle |
 | Saumon érable-moutarde au four | Se congèle |
 | Sauté asiatique poulet-légumes | Se congèle |
 | Soupe aux pois maison allégée | Se congèle |

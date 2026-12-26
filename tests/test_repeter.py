@@ -189,4 +189,4 @@ def test_conservation_labels_cover_main_dishes(page):
     r = page.evaluate(
         "() => recipeBank().filter(r => r.moment === 'R').map(r => conservOf(r))"
     )
-    assert set(r) <= {"congele", "assembler"} and r.count("assembler") == 8
+    assert set(r) <= {"congele", "assembler"} and r.count("assembler") == 9  # + garba (lot 2)

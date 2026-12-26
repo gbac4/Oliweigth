@@ -140,15 +140,49 @@ function similarPhoto(meal) {
   }
   return best;
 }
+// Photos des recettes de la banque (fiches de la testeuse 1, lot 2) : data/plats/<slug>.jpg, ~40 Ko chacune.
+// Pas dans la liste préchargée du service worker : chaque photo est mise en cache la première fois qu'on la voit.
+// La photo prise par la personne passe toujours en premier.
+const BANK_PHOTOS = new Set([
+  'pancakes-brownie-proteines',
+  'tartines-cottage-avocat-et-petits-fruits',
+  'crepes-proteinees-flourish-aux-ufs',
+  'gateau-skyr-et-fruits-rouges',
+  'brownie-fondant-proteine',
+  'moelleux-au-cacao-et-fruits-rouges',
+  'ufs-durs-banane-et-yogourt-grec',
+  'mini-crepes-banane-et-uf',
+  'koki-et-plantain-mur-bouilli',
+  'garba-tilapia-grille-attieke-et-crudites',
+  'saumon-epice-riz-et-legumes-sautes',
+  'saumon-roti-au-four-pommes-de-terre-et-legumes',
+  'b-uf-hache-patate-douce-rotie-et-sauce-yogourt',
+  'salade-sardines-uf',
+  'omelette-aux-legumes',
+  'tartines-avocat-uf',
+  'yaourt-grec-et-petits-fruits',
+]);
+function bankPhoto(sl) {
+  return BANK_PHOTOS.has(sl) ? `data/plats/${sl}.jpg` : null;
+}
 function photoBlock(meal) {
   const nom = meal?.nom,
     sl = slugOf(nom);
   if (!sl) return '';
   const own = photoUrls[sl],
-    sim = own ? null : similarPhoto(meal),
-    u = own || sim?.url;
-  return `${u ? `<img class="dish-photo" src="${u}" alt="Photo : ${esc(sim ? sim.nom : nom)}">` : ''}${sim ? `<div class="small muted">Photo d’un plat similaire : ${esc(sim.nom)}</div>` : ''}<div class="photo-row"><button type="button" data-photo-take="${esc(sl)}">📷 ${own ? 'Changer la photo' : sim ? 'Prendre la photo de ce plat' : 'Photo du plat'}</button>${own ? `<button type="button" data-photo-del="${esc(sl)}">Supprimer</button>` : ''}</div>`;
+    bank = own ? null : bankPhoto(sl),
+    sim = own || bank ? null : similarPhoto(meal),
+    u = own || bank || sim?.url;
+  // hors ligne et pas encore en cache : l'image disparaît au lieu d'afficher une icône cassée
+  return `${u ? `<img class="dish-photo" src="${u}"${bank ? ' loading="lazy" data-bank-photo' : ''} alt="Photo : ${esc(sim ? sim.nom : nom)}">` : ''}${sim ? `<div class="small muted">Photo d’un plat similaire : ${esc(sim.nom)}</div>` : ''}<div class="photo-row"><button type="button" data-photo-take="${esc(sl)}">📷 ${own ? 'Changer la photo' : bank ? 'Ma photo de ce plat' : sim ? 'Prendre la photo de ce plat' : 'Photo du plat'}</button>${own ? `<button type="button" data-photo-del="${esc(sl)}">Supprimer</button>` : ''}</div>`;
 }
+document.addEventListener(
+  'error',
+  (e) => {
+    if (e.target?.matches?.('img[data-bank-photo]')) e.target.remove();
+  },
+  true,
+);
 const photoInput = document.createElement('input');
 photoInput.type = 'file';
 photoInput.accept = 'image/*';

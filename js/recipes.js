@@ -4,15 +4,18 @@
    (moment, cuisine, temps, budget, étiquettes) sont déduites du nom et des ingrédients. */
 const CUISINES = {cm: 'Camerounaise', ca: 'Canadienne', mo: 'Du monde', base: 'Classique'};
 const CUISINE_OF = {
-  cm: 'D1 D4 D7 S-A S-C S-D S2C D2D S3B D3C S4A S5B D4C D5C DCR B3 B4 B5 B6 B7 B9 B10 B11',
-  ca: 'P4 S2A S2D S5D S3A S3C D2B D3D S5A S4D D5B B2',
-  mo: 'D3 D4A D5 D6 D5A S2B S5C S4B S4C D2C D3A D3B D4B B1 B8',
+  cm: 'D1 D4 D7 S-A S-C S-D S2C D2D S3B D3C S4A S5B D4C D5C DCR B3 B4 B5 B6 B7 B9 B10 B11 B12',
+  ca: 'P4 S2A S2D S5D S3A S3C D2B D3D S5A S4D D5B B2 B15 B17',
+  mo: 'D3 D4A D5 D6 D5A S2B S5C S4B S4C D2C D3A D3B D4B B1 B8 B13 B14',
 };
 const BUDGETS = {serre: 'Économique', moyen: 'Moyen', confortable: 'Plus cher'};
 const TEMPS = {court: 'Rapide', moyen: 'Moyen', long: 'Long'};
 const MOMENTS = {P: 'Petit-déjeuner', C: 'Collation', R: 'Repas (dîner ou souper)'};
 const TAGS = {
-  gluten: [/pain|pates|spaghetti|nouilles|couscous de ble|orge|tortilla|flourish|pita|crouton|craquelin/, 'Gluten'],
+  gluten: [
+    /pain|pates|spaghetti|nouilles|couscous de ble|farine de ble|orge|tortilla|flourish|pita|crouton|craquelin/,
+    'Gluten',
+  ],
   arachide: [/arachide/, 'Arachide'],
   poisson: [/sardine|maquereau|tilapia|saumon|truite|thon|poisson/, 'Poisson'],
   crustaces: [/crevette|ecrevisse/, 'Crustacés'],
@@ -20,7 +23,7 @@ const TAGS = {
   oeuf: [/\boeufs?\b|omelette/, 'Œuf'],
   porc: [/jambon|porc/, 'Porc'],
   noix: [/amande|noix(?! de coco)|noisette/, 'Noix'],
-  sel: [/crevettes sechees|bouillon|jambon|feta/, 'Riche en sel'],
+  sel: [/crevettes sechees|bouillon|cube d.assaisonnement|jambon|feta/, 'Riche en sel'],
   sucre: [/miel|sirop|sucre|jus de fruit|chocolat/, 'Sucres ajoutés'],
   fer: [/epinard|lentille|haricot|boeuf|pois chiche|sardine|okok/, 'Riche en fer'],
 };
@@ -55,7 +58,7 @@ function recipeMeta(code, m) {
   const temps =
     mom !== 'R'
       ? 'court'
-      : /soupe|ragout|chili|pate chinois|mijote|okok|gombo|dg|sauce/.test(name)
+      : /soupe|ragout|chili|pate chinois|mijote|okok|koki|gombo|dg|sauce/.test(name)
         ? 'long'
         : /salade|wrap|bol|oeufs|omelette|saute|grille|crevettes/.test(name)
           ? 'court'
