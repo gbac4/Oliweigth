@@ -390,15 +390,37 @@ input[type='time'] {
   cursor: pointer;
 }
 .reason-list label:has(input:checked) {
-  background: var(--brand2);
   border-color: var(--brand);
 }
+/* Rond fin ; cochée, un point vert apparaît au centre (choix multiple quand même) */
 .reason-list input {
-  width: 18px;
-  height: 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
   margin: 0;
   flex: none;
-  accent-color: var(--brand);
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+.reason-list input::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+  transform: scale(0);
+  transition: transform 0.12s ease-out;
+}
+.reason-list input:checked {
+  border-color: var(--brand);
+}
+.reason-list input:checked::before {
+  transform: scale(1);
 }
 .day-list {
   display: grid;

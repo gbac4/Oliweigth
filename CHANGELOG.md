@@ -3,7 +3,7 @@
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
 ## 3.17.1 — 2026-12-26 (cases « Santé » plus fines)
-- Profil et premier lancement : les cases « Santé » étaient énormes (la règle des champs de texte les étirait sur toute la puce, la case au-dessus du texte). Elles redeviennent des puces fines : petite case à gauche du texte, puce colorée quand elle est cochée. Même style pour « Pourquoi partiel ? ».
+- Profil et premier lancement : les cases « Santé » étaient énormes (la règle des champs de texte les étirait sur toute la puce, la case au-dessus du texte). Elles deviennent des puces fines : petit rond à gauche du texte ; touché, un point vert apparaît dans le rond et le contour de la puce passe au vert. On peut toujours en cocher plusieurs. Même style pour « Pourquoi partiel ? ».
 
 ## 3.17.0 — 2026-12-26 (banque, lot 2 : recettes et photos de la testeuse 1)
 - 14 nouvelles recettes tirées des fiches de la testeuse 1, visibles par toutes. Petits-déjeuners : pancakes brownie protéinés (396 kcal), tartines cottage, avocat et petits fruits (487), crêpes protéinées Flourish aux œufs (415). Collations : gâteau skyr et fruits rouges (202), brownie fondant protéiné (195, avec la version 5 parts à préparer d’avance), moelleux au cacao et fruits rouges (229), œufs durs, banane et yogourt grec (248), mini-crêpes banane et œuf (175). Dîners et soupers : koki et plantain mûr bouilli (567), garba (tilapia grillé, attiéké et crudités, 587), saumon épicé, riz et légumes sautés (406), saumon rôti au four, pommes de terre et légumes (443), gésiers de poulet aux épinards et pomme de terre au four (470), bœuf haché, patate douce rôtie et sauce yogourt (433).

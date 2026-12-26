@@ -74,5 +74,13 @@ def test_health_checkboxes_are_small_pills(page):
     assert sizes and all(s <= 24 for s in sizes), sizes
     box = page.locator("#obForm input[data-pf=sante]").first
     box.check()
-    bg = page.evaluate("getComputedStyle(document.querySelector('#obForm input[data-pf=sante]').closest('label')).backgroundColor")
-    assert bg not in ("rgba(0, 0, 0, 0)", "transparent")  # puce cochée mise en évidence
+    page.wait_for_timeout(300)  # fin de l'animation du point
+    st = page.evaluate(
+        """() => { const i = document.querySelector('#obForm input[data-pf=sante]'), s = getComputedStyle(i);
+        return {round: s.borderRadius, dot: getComputedStyle(i, '::before').transform, pill: getComputedStyle(i.closest('label')).borderColor}; }"""
+    )
+    assert st["round"] == "50%" and st["dot"] in ("none", "matrix(1, 0, 0, 1, 0, 0)")  # rond, point vert visible
+    assert st["pill"] == "rgb(23, 107, 85)"  # contour vert de la puce cochée
+    assert page.locator("#obForm input[data-pf=sante]:checked").count() == 1
+    page.locator("#obForm input[data-pf=sante]").nth(2).check()
+    assert page.locator("#obForm input[data-pf=sante]:checked").count() == 2  # plusieurs choix possibles
