@@ -61,3 +61,18 @@ def test_profile_edit_in_settings_and_summary(page):
     assert float(d["settings"]["startWeight"]) == 100.0  # inchangé
     assert "médecin" in page.text_content("#profileWarn")
     assert "PROFIL : Test, femme, 30 ans" in page.evaluate("summaryText()")
+
+
+def test_health_checkboxes_are_small_pills(page):
+    """Les cases « Santé » restent petites (la règle des champs de texte les étirait sur toute la puce)."""
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    page.wait_for_timeout(300)
+    sizes = page.evaluate(
+        "[...document.querySelectorAll('#obForm input[data-pf=sante]')].map(i => Math.round(i.getBoundingClientRect().width))"
+    )
+    assert sizes and all(s <= 24 for s in sizes), sizes
+    box = page.locator("#obForm input[data-pf=sante]").first
+    box.check()
+    bg = page.evaluate("getComputedStyle(document.querySelector('#obForm input[data-pf=sante]').closest('label')).backgroundColor")
+    assert bg not in ("rgba(0, 0, 0, 0)", "transparent")  # puce cochée mise en évidence

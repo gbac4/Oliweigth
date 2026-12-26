@@ -237,7 +237,7 @@ main {
   font-size: 0.87rem;
   font-weight: 650;
 }
-.field input,
+.field input:not([type='checkbox']):not([type='radio']),
 .field select,
 .field textarea,
 input[type='number'],
@@ -378,12 +378,26 @@ input[type='time'] {
   margin: 8px 0;
 }
 .reason-list label {
-  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  font-size: 0.85rem;
+  font-weight: 500;
   border: 1px solid var(--line);
-  padding: 7px 9px;
+  padding: 7px 12px;
   border-radius: 20px;
+  cursor: pointer;
+}
+.reason-list label:has(input:checked) {
+  background: var(--brand2);
+  border-color: var(--brand);
 }
 .reason-list input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
   accent-color: var(--brand);
 }
 .day-list {
