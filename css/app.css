@@ -1831,3 +1831,65 @@ main {
     animation: none;
   }
 }
+/* ---------- v3.23.1 : petits téléphones et zones à toucher ---------- */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--brand);
+}
+.mini-in {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 9px 12px;
+}
+.mini-in.num {
+  flex: 0 0 112px;
+}
+#creator select {
+  min-height: 44px;
+  padding: 0 10px;
+}
+#calcSec summary.muted {
+  padding: 12px 0;
+}
+#progress details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* « +3 » : la pastille reste petite, la zone à toucher est plus grande */
+.uses-more {
+  position: relative;
+}
+.uses-more::after {
+  content: '';
+  position: absolute;
+  inset: -12px -10px;
+}
+@media (max-width: 359px) {
+  .statuses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tl-item {
+    grid-template-columns: 40px 40px minmax(0, 1fr);
+  }
+  .tl-open {
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  .tl-open .thumb {
+    width: 40px;
+    height: 40px;
+  }
+  .tl-name {
+    -webkit-line-clamp: 3;
+  }
+  .tl-slot {
+    white-space: normal;
+  }
+}

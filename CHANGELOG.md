@@ -2,6 +2,12 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.23.1 — 2026-12-27 (revue sur petit téléphone, 320 px)
+- Aujourd’hui : le bouton « Sauté » dépassait de la carte et ne pouvait pas être touché ; les 4 boutons passent sur 2 lignes. Le nom du plat et les calories ne sont plus coupés.
+- « Extras » et « Aliment absent ? » : le champ des calories ne faisait que 26 px de large, impossible d’y écrire.
+- Progrès : sans poids cible, l’app comptait 0 kg comme objectif (« objectif 0,0 kg », date probable et étapes fausses jusqu’à −40 kg). Elle demande maintenant d’indiquer le poids cible.
+- Créer ma recette : menus déroulants plus hauts. Cases à cocher au vert de l’app. Zones à toucher plus grandes (« +3 » dans Courses, volets). « Limite manuelle ci-dessus » (elle est au-dessus du message, pas en dessous).
+
 ## 3.23.0 — 2026-12-27 (nouveau style, étape 5 : glisser entre les écrans)
 - Glisser le doigt vers la gauche ou la droite passe à l’écran suivant ou précédent, dans l’ordre de la barre du bas. L’écran change quand on lève le doigt, avec une courte animation (aucune si le téléphone demande de réduire les mouvements).
 - Dans une page de Réglages, glisser vers la droite ramène à la liste.

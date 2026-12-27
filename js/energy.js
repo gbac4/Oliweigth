@@ -57,7 +57,7 @@ function kcalTarget() {
 function energyText() {
   const e = energyBreakdown();
   if (!e)
-    return 'Complète sexe, âge, taille et poids dans ton profil pour un budget calculé pour toi. En attendant, la limite manuelle ci-dessous s’applique.';
+    return 'Complète sexe, âge, taille et poids dans ton profil pour un budget calculé pour toi. En attendant, la limite manuelle ci-dessus s’applique.';
   const parts = [
     `repos ${fmtK(e.bmr)} × activité ${fr(e.act, 3)} = ${fmtK(e.tdee)}`,
     e.lact ? `+ allaitement ${fmtK(e.lact)}` : '',

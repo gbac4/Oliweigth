@@ -32,9 +32,10 @@ function goalStats() {
     target = num(s.targetWeight),
     cur = ws.length ? num(ws[ws.length - 1].kg) : start,
     lastDate = ws.length ? ws[ws.length - 1].date : todayISO();
-  const total = start - target,
+  // poids cible vide ou absurde : pas d'objectif (avant, il comptait pour 0 kg : dates et étapes fausses)
+  const total = target >= 30 ? start - target : 0,
     lost = start - cur,
-    left = Math.max(0, cur - target),
+    left = target >= 30 ? Math.max(0, cur - target) : 0,
     pct = total > 0 ? Math.min(100, Math.max(0, (lost / total) * 100)) : 0;
   const rate = weeklyLoss(),
     planDate = rate > 0 && left > 0 ? addWeeks(lastDate, left / rate) : null;
@@ -143,6 +144,7 @@ function renderWeights() {
 function renderGoal() {
   const g = goalStats();
   if (!(g.total > 0)) {
+    $('goalTarget').textContent = '';
     $('goal').innerHTML = '<div class="empty">Indique le poids cible dans Réglages.</div>';
     return;
   }
