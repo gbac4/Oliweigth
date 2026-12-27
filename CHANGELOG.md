@@ -2,6 +2,14 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.18.0 — 2026-12-27 (nouveau style, étape 1 : Aujourd’hui, Menus, Recettes)
+- Nouvelles couleurs : fond ivoire, cartes blanches, vert sauge pour l’information, vert forêt pour les actions, sable pour ce qui demande ton attention. Police du téléphone, grands titres plus légers, titres de section en petites étiquettes vertes. Le mode sombre suit.
+- Icônes au trait dans la barre du bas et dans les bandeaux d’Aujourd’hui (plus d’émojis). La Pesée garde sa balance, dessinée au trait. Boutons arrondis.
+- Aujourd’hui : chaque repas a sa vignette (ta photo, sinon celle de la banque, sinon une icône neutre). Le rond à gauche se coche d’un point vert. « Puis-je manger ça ? », « Extras », « Eau, pas et sommeil »… forment une seule liste.
+- Menus : chaque jour s’affiche en une ligne (vignette, jour et date, plat du souper, calories). Dans un jour ouvert, chaque plat a son nom en clair, sans code ; la grande photo reste dans Aujourd’hui et Recettes, pour une liste plus légère.
+- Recettes : recherche arrondie, filtres en pastilles (Moment, Cuisine, Budget, Préparation), petite case fine pour « compatibles avec mon profil », vignette sur chaque recette. Le titre de l’écran suit l’onglet (Menus, Courses, Recettes).
+- Sur tablette ou ordinateur, l’app reste une colonne centrée de la largeur d’un téléphone.
+
 ## 3.17.1 — 2026-12-26 (cases « Santé » plus fines)
 - Profil et premier lancement : les cases « Santé » étaient énormes (la règle des champs de texte les étirait sur toute la puce, la case au-dessus du texte). Elles deviennent des puces fines : petit rond à gauche du texte ; touché, un point vert apparaît dans le rond et le contour de la puce passe au vert. On peut toujours en cocher plusieurs. Même style pour « Pourquoi partiel ? ».
 

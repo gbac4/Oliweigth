@@ -196,8 +196,11 @@ function setMenuTab(t) {
   $('menuShop').classList.toggle('hidden', t !== 'shop');
   $('menuRecipes').classList.toggle('hidden', t !== 'recipes');
   $('weekChips').classList.toggle('hidden', t === 'recipes');
-  if (t === 'recipes') renderRecipes();
-  else renderMenus();
+  $('menuTitle').textContent = {week: 'Menus', shop: 'Courses', recipes: 'Recettes'}[t] || 'Menus';
+  if (t === 'recipes') {
+    $('menuLabel').textContent = 'Toutes les recettes d’OliWeight';
+    renderRecipes();
+  } else renderMenus();
 }
 function renderChips() {
   const opts = [['cur', 'Cette semaine']].concat(
@@ -248,12 +251,12 @@ function renderMenus() {
   $('menuDays').innerHTML = Array.from({length: 7}, (_, i) => {
     const day = String(i + 1),
       arr = plan[day] || [];
-    return `<details class="day-panel" ${!w && day === today ? 'open' : ''}><summary>${DAYS[day]} <span class="muted small">· ${esc(vMeal(arr[4]).nom)} · ≈ ${fmtK(arr.reduce((t, c) => t + kcalOf(c, vMeal(c)), 0))} kcal</span></summary><div class="day-content">${repeatDayHTML(day)}${SLOTS.map(
+    return `<details class="day-panel" ${!w && day === today ? 'open' : ''}><summary>${mealThumb(vMeal(arr[4]))}<span class="dp-txt"><b>${DAYS[day]} ${fmtDate(shiftDate(st, i), {day: 'numeric'})}</b><span class="dp-meta">${esc(vMeal(arr[4]).nom)} · ≈ ${fmtK(arr.reduce((t, c) => t + kcalOf(c, vMeal(c)), 0))} kcal</span></span></summary><div class="day-content">${repeatDayHTML(day)}${SLOTS.map(
       (slot, j) => {
         const code = arr[j] || '';
         const m = vMeal(code);
         const others = usedOn(code).filter((d) => d !== DAYS[day]);
-        return `<div class="meal-edit"><div class="small muted">${esc(slot)} · ${esc(code)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div>${photoBlock(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="small"><summary class="muted">Modifier le texte (les calories ne changent pas)</summary><div class="field"><label>Nom du repas</label><input data-menu-name="${day}-${j}" value="${esc(m.nom)}" maxlength="100"></div><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
+        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(m.nom)}</div></div></div>${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="small me-text"><summary class="muted">${ico('pencil', 16)}Modifier le texte (les calories ne changent pas)</summary><div class="field"><label>Nom du repas</label><input data-menu-name="${day}-${j}" value="${esc(m.nom)}" maxlength="100"></div><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
       },
     ).join('')}</div></details>`;
   }).join('');

@@ -80,7 +80,7 @@ def test_health_checkboxes_are_small_pills(page):
         return {round: s.borderRadius, dot: getComputedStyle(i, '::before').transform, pill: getComputedStyle(i.closest('label')).borderColor}; }"""
     )
     assert st["round"] == "50%" and st["dot"] in ("none", "matrix(1, 0, 0, 1, 0, 0)")  # rond, point vert visible
-    assert st["pill"] == "rgb(23, 107, 85)"  # contour vert de la puce cochée
+    assert st["pill"] == "rgb(37, 61, 52)"  # contour vert forêt de la puce cochée (v3.18)
     assert page.locator("#obForm input[data-pf=sante]:checked").count() == 1
     page.locator("#obForm input[data-pf=sante]").nth(2).check()
     assert page.locator("#obForm input[data-pf=sante]:checked").count() == 2  # plusieurs choix possibles

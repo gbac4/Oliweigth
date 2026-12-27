@@ -396,28 +396,28 @@ function filteredRecipes() {
       (!f.compat || isCompatible(r, ex)),
   );
 }
+// Filtre en pastille : sans choix, la pastille affiche son nom (« Moment ») ; avec un choix, elle se colore.
 function selectHTML(id, label, opts, val) {
-  return `<div class="field grow"><label for="${id}">${label}</label><select id="${id}" data-rf="${id.slice(3)}"><option value="">Tous</option>${Object.entries(
+  return `<label class="sr-only" for="${id}">${label}</label><select class="pill-select" id="${id}" data-rf="${id.slice(3)}"><option value="">${label}</option>${Object.entries(
     opts,
   )
     .map(([k, l]) => `<option value="${k}" ${val === k ? 'selected' : ''}>${esc(l)}</option>`)
-    .join('')}</select></div>`;
+    .join('')}</select>`;
 }
 function renderRecipes() {
   if (!$('menuRecipes')) return;
   const f = recipeFilter;
   if (!$('rf-moment'))
     $('recipeFilters').innerHTML =
-      `<div class="field"><label for="rf-q">Chercher</label><input id="rf-q" data-rf="q" type="search" placeholder="Ex. poulet, plantain, soupe"></div>
-    <div class="row wrap">${selectHTML('rf-moment', 'Moment', MOMENTS, f.moment)}${selectHTML('rf-cuisine', 'Cuisine', CUISINES, f.cuisine)}</div>
-    <div class="row wrap">${selectHTML('rf-budget', 'Budget', BUDGETS, f.budget)}${selectHTML('rf-temps', 'Préparation', TEMPS, f.temps)}</div>
-    <label class="small"><input type="checkbox" id="rf-compat" data-rf="compat" ${f.compat ? 'checked' : ''}> Seulement les recettes compatibles avec mon profil</label>`;
+      `<label class="search-pill" for="rf-q">${ico('search', 18)}<span class="sr-only">Chercher une recette</span><input id="rf-q" data-rf="q" type="search" placeholder="Chercher : poulet, plantain, soupe…"></label>
+    <div class="filter-pills">${selectHTML('rf-moment', 'Moment', MOMENTS, f.moment)}${selectHTML('rf-cuisine', 'Cuisine', CUISINES, f.cuisine)}${selectHTML('rf-budget', 'Budget', BUDGETS, f.budget)}${selectHTML('rf-temps', 'Préparation', TEMPS, f.temps)}</div>
+    <label class="ck-row"><input class="ck" type="checkbox" id="rf-compat" data-rf="compat" ${f.compat ? 'checked' : ''}> Seulement les recettes compatibles avec mon profil</label>`;
   if (!$('creator'))
     $('recipeFilters')
       .closest('.card')
       .insertAdjacentHTML(
         'afterend',
-        '<div class="row wrap"><button class="primary grow" id="crNew">+ Créer ma recette</button></div><div id="creator"></div>',
+        '<div class="row wrap"><button class="outline grow" id="crNew">+ Créer ma recette</button></div><div id="creator"></div>',
       );
   const list = filteredRecipes();
   $('recipeCount').textContent = `${list.length} recette${list.length > 1 ? 's' : ''}`;
@@ -426,7 +426,7 @@ function renderRecipes() {
       .map(
         (
           r,
-        ) => `<details class="day-panel"><summary>${esc(r.nom)} <span class="muted small">· ≈ ${fmtK(r.kcal)} kcal</span></summary><div class="day-content">
+        ) => `<details class="day-panel rec-panel"><summary>${mealThumb(r)}<span class="dp-txt"><b>${esc(r.nom)}</b><span class="dp-meta">≈ ${fmtK(r.kcal)} kcal · ${esc(MOMENTS[r.moment])}</span></span></summary><div class="day-content">
         <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="pill">${esc(MOMENTS[r.moment])}</span><span class="pill">${esc(CUISINES[r.cuisine])}</span><span class="pill">${esc(BUDGETS[r.budget])}</span><span class="pill">${esc(TEMPS[r.temps])}</span></div>
         ${r.tags.length ? `<div class="small muted">Contient / repère : ${esc(r.tags.map((t) => TAGS[t][1]).join(', '))}</div>` : ''}
         ${photoBlock(r)}<div class="meal-detail">${esc(r.details || '')}</div>${r.custom ? portionCalcHTML(r.code) : ''}</div></details>`,

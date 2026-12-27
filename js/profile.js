@@ -276,9 +276,14 @@ function profileBanners() {
     p = data.profile;
   if (!p || !p.done)
     b.push(
-      '<div class="alert info">👤 Complète ton profil pour des menus adaptés. <button data-goto="settings" style="margin-top:8px;width:100%">Ouvrir mon profil</button></div>',
+      banner(
+        'info',
+        'user',
+        'Complète ton profil pour des menus adaptés.',
+        '<button data-goto="settings">Ouvrir mon profil</button>',
+      ),
     );
-  if (p) profileWarnings(p).forEach((x) => b.push(`<div class="alert">${esc(x)}</div>`));
+  if (p) profileWarnings(p).forEach((x) => b.push(banner('', 'info', esc(x))));
   return b;
 }
 function profileSummary() {

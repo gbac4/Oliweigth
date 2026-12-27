@@ -328,7 +328,7 @@ function shopBannerWeek() {
 function shopBanner() {
   const w = shopBannerWeek();
   return w
-    ? `<div class="alert info">🛒 Prépare tes courses de la semaine prochaine : coche ce que tu as déjà, et touche « Pas cette semaine » pour ce que tu n’auras pas. Le menu s’adapte.<div class="row" style="gap:8px;margin-top:8px"><button type="button" data-shopgo="${esc(w.startDate)}">Ouvrir la liste</button><button type="button" data-shopgo-later="${esc(w.startDate)}">Plus tard</button></div></div>`
+    ? `<div class="alert info banner">${ico('calendar')}<div class="banner-body">Prépare tes courses de la semaine prochaine : coche ce que tu as déjà, et touche « Pas cette semaine » pour ce que tu n’auras pas. Le menu s’adapte.<div class="row" style="gap:8px;margin-top:8px"><button type="button" data-shopgo="${esc(w.startDate)}">Ouvrir la liste</button><button type="button" data-shopgo-later="${esc(w.startDate)}">Plus tard</button></div></div></div>`
     : '';
 }
 document.addEventListener('click', (e) => {

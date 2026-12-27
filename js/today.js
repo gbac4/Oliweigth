@@ -121,7 +121,7 @@ function renderToday() {
         const [slotName, slotTime] = SLOTS[i].split(' · '),
           isNext = i === nextIdx,
           open = openMeals.has(i);
-        return `<article class="tl-item meal-card st-${v.status || 'todo'} ${isNext ? 'is-next' : ''}" data-meal="${i}"><div class="tl-time">${esc(slotTime || '')}</div><div class="tl-rail" aria-hidden="true"></div><div class="tl-card"><div class="tl-head"><button type="button" class="tl-check ${v.status === 'done' ? 'on' : ''}" data-quick="done" aria-pressed="${v.status === 'done'}" aria-label="${v.status === 'done' ? 'Annuler : ' : 'Marquer comme respecté : '}${esc(m.nom)}">${v.status === 'done' ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>' : ''}</button><button type="button" class="tl-open" data-open aria-expanded="${open}"><span class="tl-slot"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(slotName)} · ${fmtK(mealKcal(code, v, selectedDate, i))} kcal</span><span class="tl-tag">${esc(v.status ? STATUS_LABEL[v.status] : isNext ? 'Maintenant' : '')}</span></span><span class="tl-name">${esc(m.nom)}</span></button></div><div class="tl-body ${open ? '' : 'hidden'}">${photoBlock(m)}${!isMine && scale !== 1 ? `<div class="small muted">Quantités ajustées pour ton budget du jour (≈ ${fmtK(dayGoal(selectedDate))} kcal)${red ? ` · −${fmtK(red)} kcal de rééquilibrage` : ''}.</div>` : ''}<div class="meal-detail">${esc(detail)}</div>${l.snackDeal?.[i] === 'skip' && red ? '<div class="small muted">Collation sautée pour rééquilibrer ta journée.</div>' : l.snackDeal?.[i] === 'half' && red ? '<div class="small muted">Collation réduite de moitié pour rééquilibrer ta journée.</div>' : ''}${isMine && mode !== 'fit' ? snackOfferHTML(selectedDate) + (uncompensated(selectedDate) ? `<div class="small muted">${fmtK(uncompensated(selectedDate))} kcal non compensés aujourd’hui : ce n’est pas grave une fois.</div>` : '') : ''}${!isMine && scale !== 1 && detail !== m.details ? `<div class="small muted">Menu d’origine : ${esc(m.details)}</div>` : ''}${ingredientBlock(code, m, i, base[i])}${
+        return `<article class="tl-item meal-card st-${v.status || 'todo'} ${isNext ? 'is-next' : ''}" data-meal="${i}"><div class="tl-time">${esc(slotTime || '')}</div><button type="button" class="tl-check ${v.status === 'done' ? 'on' : ''}" data-quick="done" aria-pressed="${v.status === 'done'}" aria-label="${v.status === 'done' ? 'Annuler : ' : 'Marquer comme respecté : '}${esc(m.nom)}"></button><div class="tl-card"><div class="tl-head"><button type="button" class="tl-open" data-open aria-expanded="${open}">${mealThumb(m)}<span class="tl-txt"><span class="tl-slot">${esc(slotName)} · ${fmtK(mealKcal(code, v, selectedDate, i))} kcal</span><span class="tl-name">${esc(m.nom)}</span>${v.status || isNext ? `<span class="tl-tag">${esc(v.status ? STATUS_LABEL[v.status] : 'Maintenant')}</span>` : ''}</span></button></div><div class="tl-body ${open ? '' : 'hidden'}">${photoBlock(m)}${!isMine && scale !== 1 ? `<div class="small muted">Quantités ajustées pour ton budget du jour (≈ ${fmtK(dayGoal(selectedDate))} kcal)${red ? ` · −${fmtK(red)} kcal de rééquilibrage` : ''}.</div>` : ''}<div class="meal-detail">${esc(detail)}</div>${l.snackDeal?.[i] === 'skip' && red ? '<div class="small muted">Collation sautée pour rééquilibrer ta journée.</div>' : l.snackDeal?.[i] === 'half' && red ? '<div class="small muted">Collation réduite de moitié pour rééquilibrer ta journée.</div>' : ''}${isMine && mode !== 'fit' ? snackOfferHTML(selectedDate) + (uncompensated(selectedDate) ? `<div class="small muted">${fmtK(uncompensated(selectedDate))} kcal non compensés aujourd’hui : ce n’est pas grave une fois.</div>` : '') : ''}${!isMine && scale !== 1 && detail !== m.details ? `<div class="small muted">Menu d’origine : ${esc(m.details)}</div>` : ''}${ingredientBlock(code, m, i, base[i])}${
           opts.length > 1 || mine.length
             ? `<div class="field" style="margin-top:-4px"><label class="small muted">Changer de plat</label><select data-alt><optgroup label="Plats équivalents (calories proches)">${opts
                 .filter((c) => !isCustomCode(c))
@@ -141,10 +141,10 @@ function renderToday() {
               }</select></div>`
             : ''
         }${v.status ? '' : laterHTML(selectedDate, i)}<div class="statuses">${[
-          ['done', '✅ Fait'],
-          ['partial', '🟡 Partiel'],
-          ['replaced', '🔄 Remplacé'],
-          ['skipped', '❌ Sauté'],
+          ['done', 'Fait'],
+          ['partial', 'Partiel'],
+          ['replaced', 'Remplacé'],
+          ['skipped', 'Sauté'],
         ]
           .map(
             ([st, label]) =>
@@ -155,7 +155,7 @@ function renderToday() {
           )}</div><div class="${v.status === 'partial' ? '' : 'hidden'}"><div class="small muted" style="margin-top:10px">Pourquoi partiel ?</div><div class="reason-list">${REASONS.map((r) => `<label><input type="checkbox" data-reason="${esc(r)}" ${(v.reasons || []).includes(r) ? 'checked' : ''}> ${esc(r)}</label>`).join('')}</div></div><div class="${v.status === 'replaced' ? '' : 'hidden'} field"><label>Par quoi as-tu remplacé ce repas ?</label><input data-replacement type="text" maxlength="160" value="${esc(v.replacement || '')}" placeholder="Ex. 2 beignets + bouillie"><label class="small muted" style="margin-top:6px">Calories estimées (facultatif)</label><input data-repl-kcal type="number" min="0" max="3000" step="10" inputmode="numeric" value="${v.kcal || ''}" placeholder="Ex. 450"></div><div class="adds">${ADDS.map(([lab, k], j) => `<button type="button" data-add="${j}">+ ${esc(lab.split(' +')[0])} <span class="muted">${k}</span></button>`).join('')}</div>${(v.adds || []).length ? `<div class="adds-info">Ajouts · +${fmtK(addsKcal(v))} kcal <span class="muted">(touche un ajout pour le retirer)</span><div class="adds-list">${v.adds.map((a, j) => `<button type="button" data-add-del="${j}" aria-label="Retirer ${esc(a.label)}">${esc(a.label.split(' +')[0])} <span class="muted">${a.kcal}</span> ✕</button>`).join('')}</div></div>` : ''}</div></div></article>`;
       })
       .join('') +
-    `<article class="tl-item is-stop"><div class="tl-time">${esc(s.cutoffTime || '21:00').replace(':00', ' h')}</div><div class="tl-rail" aria-hidden="true"></div><div class="tl-card tl-stop"><b>Cuisine fermée</b><div class="small muted">Eau ou tisane sans sucre.</div></div></article>`;
+    `<article class="tl-item is-stop"><div class="tl-time">${esc(s.cutoffTime || '21:00').replace(':00', ' h')}</div><div class="tl-rail" aria-hidden="true"></div><div class="tl-stop"><b>Cuisine fermée</b><div class="small muted">Eau ou tisane sans sucre.</div></div></article>`;
   ['energy', 'hunger'].forEach((k) => {
     $(k + 'Scale').innerHTML = [1, 2, 3, 4, 5]
       .map(
@@ -176,20 +176,35 @@ function renderToday() {
     !isComplete(l, t) &&
     (now.getHours() > hh || (now.getHours() === hh && now.getMinutes() >= mm))
   )
-    b.push('<div class="alert">⏰ C’est l’heure de noter ta journée : il reste des repas sans statut.</div>');
+    b.push(banner('', 'clock', 'C’est l’heure de noter ta journée : il reste des repas sans statut.'));
   if (selectedDate === t && dateObj(t).getDay() === num(s.weighDay) && !data.weights.some((w) => w.date === t))
     b.push(
-      '<div class="alert info">⚖️ C’est le jour de la pesée : le matin, à jeun, avant de manger. <button data-goto="weigh" style="margin-top:8px;width:100%">Aller à la pesée</button></div>',
+      banner(
+        'info',
+        'scale',
+        'C’est le jour de la pesée : le matin, à jeun, avant de manger.',
+        '<button data-goto="weigh">Aller à la pesée</button>',
+      ),
     );
   if (selectedDate === t && dateObj(t).getDay() === 0)
     b.push(
-      '<div class="alert info">📋 Dimanche : pense à envoyer ton résumé de la semaine à Bertrand. <button data-copy-summary style="margin-top:8px;width:100%">Copier le résumé</button></div>',
+      banner(
+        'info',
+        'copy',
+        'Dimanche : pense à envoyer ton résumé de la semaine à Bertrand.',
+        '<button data-copy-summary>Copier le résumé</button>',
+      ),
     );
   const daysLogged = Object.keys(data.logs).length,
     lb = data.meta.lastBackup;
   if (daysLogged >= 7 && (!lb || Date.now() - new Date(lb).getTime() > 7 * 864e5))
     b.push(
-      '<div class="alert">💾 Pas de sauvegarde depuis plus de 7 jours. <button data-backup style="margin-top:8px;width:100%">Sauvegarder maintenant</button></div>',
+      banner(
+        '',
+        'save',
+        'Pas de sauvegarde depuis plus de 7 jours.',
+        '<button data-backup>Sauvegarder maintenant</button>',
+      ),
     );
   {
     const [ch, cm] = String(s.cutoffTime || '21:00')
@@ -197,16 +212,29 @@ function renderToday() {
       .map(Number);
     if (selectedDate === t && (now.getHours() > ch || (now.getHours() === ch && now.getMinutes() >= cm)))
       b.push(
-        `<div class="alert info">🌙 Cuisine fermée depuis ${esc(s.cutoffTime || '21:00')} : eau ou tisane sans sucre. Si vraie faim pendant les tétées de nuit, un verre de lait.</div>`,
+        banner(
+          'info',
+          'moon',
+          `Cuisine fermée depuis ${esc(s.cutoffTime || '21:00')} : eau ou tisane sans sucre. Si vraie faim pendant les tétées de nuit, un verre de lait.`,
+        ),
       );
   }
   if (selectedDate === t && data.weeks?.length && dayIndex(t) >= 4)
     b.push(
-      `<div class="alert info">⏭️ Les menus de la semaine prochaine sont prêts (début le ${esc(fmtDate(data.weeks[0].startDate, {weekday: 'long', day: 'numeric'}))}). <button data-goto="menus" data-week="${esc(data.weeks[0].startDate)}" style="margin-top:8px;width:100%">Voir les menus et la liste de courses</button></div>`,
+      banner(
+        'info',
+        'calendar',
+        `Les menus de la semaine prochaine sont prêts (début le ${esc(fmtDate(data.weeks[0].startDate, {weekday: 'long', day: 'numeric'}))}).`,
+        `<button data-goto="menus" data-week="${esc(data.weeks[0].startDate)}">Voir les menus et la liste de courses</button>`,
+      ),
     );
   if (memoryOnly)
     b.push(
-      '<div class="alert danger">Le stockage du téléphone est indisponible : tes saisies risquent d’être perdues. Sauvegarde tes données.</div>',
+      banner(
+        'danger',
+        'alert',
+        'Le stockage du téléphone est indisponible : tes saisies risquent d’être perdues. Sauvegarde tes données.',
+      ),
     );
   if (selectedDate === todayISO()) b.unshift(...profileBanners(), ...ruleBanners());
   applyRulesToUI();

@@ -55,7 +55,7 @@ function ruleBanners() {
   if (fl) b.push(fl);
   if (isPaused())
     b.push(
-      `<div class="alert info">⏸️ Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. En cas de maladie, suis les conseils de ton médecin.</div>`,
+      `<div class="alert info banner">${ico('pause')}<div class="banner-body">Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. En cas de maladie, suis les conseils de ton médecin.</div></div>`,
     );
   if (typeof stabBanner === 'function') {
     const sb = stabBanner();
@@ -65,8 +65,8 @@ function ruleBanners() {
   if (rl !== null && !isPaused())
     b.push(
       rl > 0
-        ? `<div class="alert">🐢 Ton objectif de perte est trop rapide pour ton profil. En mangeant au minimum sûr (${fmtK(kcalMin())} kcal), le rythme réaliste est d’environ <b>${fr(rl, 2)} kg par semaine</b>. Tu peux baisser l’objectif dans Réglages : ce n’est pas un échec, c’est ton rythme.</div>`
-        : `<div class="alert">🐢 Ton corps dépense environ ${fmtK(energyBreakdown().maint)} kcal par jour, moins que le minimum sûr (${fmtK(kcalMin())}). On ne descend pas plus bas : la perte viendra surtout de l’activité (marche quotidienne). Parles-en à ton médecin ou à une diététiste si tu veux aller plus loin.</div>`,
+        ? `<div class="alert banner">${ico('info')}<div class="banner-body">Ton objectif de perte est trop rapide pour ton profil. En mangeant au minimum sûr (${fmtK(kcalMin())} kcal), le rythme réaliste est d’environ <b>${fr(rl, 2)} kg par semaine</b>. Tu peux baisser l’objectif dans Réglages : ce n’est pas un échec, c’est ton rythme.</div></div>`
+        : `<div class="alert banner">${ico('info')}<div class="banner-body">Ton corps dépense environ ${fmtK(energyBreakdown().maint)} kcal par jour, moins que le minimum sûr (${fmtK(kcalMin())}). On ne descend pas plus bas : la perte viendra surtout de l’activité (marche quotidienne). Parles-en à ton médecin ou à une diététiste si tu veux aller plus loin.</div></div>`,
     );
   if (typeof repReminders === 'function') b.push(...repReminders());
   if (typeof shopBanner === 'function') {
@@ -76,8 +76,10 @@ function ruleBanners() {
   if (menusToReview())
     b.push(
       canRegenerateMenus()
-        ? `<div class="alert">📝 Profil modifié : tes menus peuvent être refaits selon tes nouvelles réponses.${regenButtonHTML()}</div>`
-        : '<div class="alert">📝 Profil modifié : les menus des prochaines semaines vont être révisés. En attendant, utilise « Changer pour un plat équivalent » si un plat ne te convient plus.</div>',
+        ? `<div class="alert banner">${ico('info')}<div class="banner-body">Profil modifié : tes menus peuvent être refaits selon tes nouvelles réponses.${regenButtonHTML()}</div></div>`
+        : '<div class="alert banner">' +
+            ico('info') +
+            '<div class="banner-body">Profil modifié : les menus des prochaines semaines vont être révisés. En attendant, utilise « Changer pour un plat équivalent » si un plat ne te convient plus.</div></div>',
     );
   return b;
 }
