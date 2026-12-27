@@ -2,6 +2,12 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.19.2 — 2026-12-27 (Alarmes du soir sur Android)
+- Réglages › Alarmes du soir : sur Android, les boutons ne faisaient rien d’utile (ils téléchargeaient un fichier agenda que l’app Google Agenda ne sait pas ouvrir). Ils ouvrent maintenant Google Agenda sur un nouvel événement déjà rempli : titre, heure choisie dans OliWeight, 10 minutes, tous les jours. Il reste à choisir la notification « Au début de l’événement » et à toucher « Enregistrer » ; la page le dit en 3 étapes. Sur iPhone, rien ne change : le fichier s’ouvre dans le Calendrier d’Apple.
+- Lien de secours « Télécharger le fichier » pour les autres agendas (Samsung Calendrier, Outlook).
+- Les boutons affichent l’heure (« · 20 h ») ; la page rappelle de ne pas recréer un rappel déjà fait, et de le recréer si l’heure change dans OliWeight.
+- Textes neutres dans l’agenda (« OliWeight — cuisine fermée · eau ou tisane sans sucre ») : un agenda peut être partagé, donc plus rien sur l’allaitement ni la faim.
+
 ## 3.19.1 — 2026-12-27 (nouveau style, étape 2 : Réglages et Synchronisation ; mises à jour fiables)
 - Correctif des mises à jour : à la première ouverture après une mise à jour, le téléphone prenait la nouvelle page avec les anciens scripts gardés en cache (dans la bêta 3.19.0, les lignes de Réglages ne répondaient plus jusqu’à la 2e ouverture). Si deux versions sortaient à moins de 10 minutes d’intervalle, il pouvait même rester sur les anciens scripts. Maintenant, la page et ses scripts viennent toujours de la même version ; la nouvelle version s’installe en arrière-plan avec des fichiers pris sur le serveur, puis l’app se recharge une seule fois (jamais pendant une saisie), revient sur le même écran et affiche « OliWeight est à jour (version …) ». Les mises à jour sont aussi cherchées quand on revient dans l’app depuis les apps récentes (au plus toutes les 30 minutes).
 - Réglages devient une liste en 4 groupes : Mon profil, Objectifs et rappels, Suivi et avis, Mes données. Sous chaque ligne, l’essentiel (« Frida · 32 ans · Viser 60 kg », « Pesée le jeudi · cuisine fermée à 21 h · eau 2 000 ml », « Connectée · dernier envoi aujourd’hui à 9 h 12 »). Toucher une ligne ouvre sa page ; « ‹ Réglages » ou le bouton Retour du téléphone ramène à la liste.

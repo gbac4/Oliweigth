@@ -1727,3 +1727,8 @@ details.fold[open] > summary::after {
 #syncLinks {
   margin-top: 6px;
 }
+#agendaFile .link-btn {
+  display: block;
+  min-height: 40px;
+  text-align: left;
+}
