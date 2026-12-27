@@ -65,6 +65,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 |---|---|---|---|
 | Table des aliments pour 100 g | ✅ | Fichier canadien sur les éléments nutritifs (Santé Canada) ; table FAO/INFOODS d'Afrique de l'Ouest 2019 (`data/aliments.json`, 6 922 aliments, construction : `tools/foods/`) | `aliments.js`, `foods.js` `FOODS` |
 | Attiéké cuit | ⚠️ | 180 kcal/100 g, valeur retenue au milieu des analyses d'attiéké vendu en Côte d'Ivoire (130 à 205 kcal/100 g selon l'humidité : Yéboué et al., *J. Appl. Biosci.* 2017 ; études de l'attiéké et du garba). Absent du Fichier canadien et de la table FAO d'Afrique de l'Ouest | `config.js` (B13) |
+| Water fufu cuit, fufu de tapioca cuit | ⚠️ | 142 kcal/100 g. Water fufu : valeur nigériane « Cassava, white, fermented, sieved, cooked » (70 % d’eau), reprise par fitnigerian.com ; la FAO donne 165 pour la pâte non cuite. Tapioca : 40 g de tapioca sec (FCÉN, 358 kcal/100 g) pour 100 g de pâte cuite = 143 | `config.js` (B18, B19) |
 | Calories des plats de la banque | ⚠️ | **Estimations par plat**, pas encore calculées ingrédient par ingrédient (prévu : phase 1, étape 2) | `config.js`, `pantry.js` |
 | Ajouts rapides et extras | ⚠️ | Valeurs fixes arrondies ; l'auto-surveillance compte plus que la précision (Burke et al., 2011) | `config.js` `ADDS` |
 

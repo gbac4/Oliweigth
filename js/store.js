@@ -350,6 +350,16 @@ const PATCHES = [
       });
     },
   },
+  {
+    // Banque, lot 3 : eru (2 versions) et taro sauce jaune
+    id: 'banque-lot3',
+    run: (d) => {
+      d.meals = d.meals || {};
+      LOT3.forEach((k) => {
+        if (!d.meals[k] && DEFAULT_MEALS[k]) d.meals[k] = clone(DEFAULT_MEALS[k]);
+      });
+    },
+  },
 ];
 function applyPatches(d) {
   d.meta.patches = d.meta.patches || [];

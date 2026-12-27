@@ -2,6 +2,10 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.22.0 — 2026-12-27 (banque, lot 3 : eru et taro sauce jaune)
+- 3 nouveaux plats camerounais tirés des fiches, avec leur photo : eru au bœuf et water fufu (732 kcal), eru au bœuf et fufu de tapioca (732), taro et sauce jaune au bœuf (646). Calories recalculées ingrédient par ingrédient (les fiches affichent 600) ; l’app ajuste ensuite les portions au budget de chaque personne.
+- Le kanwa compte maintenant pour « Riche en sel ».
+
 ## 3.21.0 — 2026-12-27 (nouveau style, étape 4 : message de la pesée)
 - Pesée : un message apparaît juste sous la pesée, seulement quand le poids monte. Une hausse simple : « +0,5 kg en une semaine. Ça arrive (eau, sel, cycle) : regarde la tendance sur 3 à 4 semaines. » Trois hausses de suite, sur au moins 2 semaines : « 3 pesées en hausse. On regarde ensemble ? » avec un bouton pour copier le suivi. Deux kilos ou plus en 8 jours au plus : l’app ne rassure pas, elle demande de se repeser et dit quand appeler un médecin.
 - Aucun message quand le poids baisse ou reste stable, pendant une grossesse ou une pause, ni si la dernière pesée a plus de 7 jours.

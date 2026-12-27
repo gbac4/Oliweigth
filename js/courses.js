@@ -119,6 +119,9 @@ const INDISP = {
   'saumon roti au four, pommes de terre et legumes': ['Saumon', 'Pommes de terre'],
   'gesiers de poulet aux epinards, pomme de terre au four': ['Gésiers de poulet', 'Épinards'],
   'boeuf hache, patate douce rotie et sauce yogourt': ['Bœuf haché maigre', 'Patates douces'],
+  'eru au boeuf et water fufu': ['Feuilles d’okok', 'Bœuf maigre', 'Water fufu (manioc fermenté)'],
+  'eru au boeuf et fufu de tapioca': ['Feuilles d’okok', 'Bœuf maigre', 'Farine de tapioca'],
+  'taro et sauce jaune au boeuf': ['Taro', 'Bœuf maigre'],
 };
 function mealOfWeek(w, code) {
   return (w && w.meals && w.meals[code]) || data.meals[code] || DEFAULT_MEALS[code] || {nom: code, ing: []};

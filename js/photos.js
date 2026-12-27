@@ -144,6 +144,9 @@ function similarPhoto(meal) {
 // Pas dans la liste préchargée du service worker : chaque photo est mise en cache la première fois qu'on la voit.
 // La photo prise par la personne passe toujours en premier.
 const BANK_PHOTOS = new Set([
+  'eru-au-b-uf-et-water-fufu',
+  'eru-au-b-uf-et-fufu-de-tapioca',
+  'taro-et-sauce-jaune-au-b-uf',
   'pancakes-brownie-proteines',
   'tartines-cottage-avocat-et-petits-fruits',
   'crepes-proteinees-flourish-aux-ufs',
