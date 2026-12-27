@@ -4,7 +4,7 @@
    (moment, cuisine, temps, budget, étiquettes) sont déduites du nom et des ingrédients. */
 const CUISINES = {cm: 'Camerounaise', ca: 'Canadienne', mo: 'Du monde', base: 'Classique'};
 const CUISINE_OF = {
-  cm: 'D1 D4 D7 S-A S-C S-D S2C D2D S3B D3C S4A S5B D4C D5C DCR B3 B4 B5 B6 B7 B9 B10 B11 B12',
+  cm: 'D1 D4 D7 S-A S-C S-D S2C D2D S3B D3C S4A S5B D4C D5C DCR B3 B4 B5 B6 B7 B9 B10 B11 B12 B18 B19 B20',
   ca: 'P4 S2A S2D S5D S3A S3C D2B D3D S5A S4D D5B B2 B15 B17',
   mo: 'D3 D4A D5 D6 D5A S2B S5C S4B S4C D2C D3A D3B D4B B1 B8 B13 B14',
 };
@@ -23,7 +23,7 @@ const TAGS = {
   oeuf: [/\boeufs?\b|omelette/, 'Œuf'],
   porc: [/jambon|porc/, 'Porc'],
   noix: [/amande|noix(?! de coco)|noisette/, 'Noix'],
-  sel: [/crevettes sechees|bouillon|cube d.assaisonnement|jambon|feta/, 'Riche en sel'],
+  sel: [/crevettes sechees|bouillon|cube d.assaisonnement|kanwa|jambon|feta/, 'Riche en sel'],
   sucre: [/miel|sirop|sucre|jus de fruit|chocolat/, 'Sucres ajoutés'],
   fer: [/epinard|lentille|haricot|boeuf|pois chiche|sardine|okok/, 'Riche en fer'],
 };
@@ -58,7 +58,7 @@ function recipeMeta(code, m) {
   const temps =
     mom !== 'R'
       ? 'court'
-      : /soupe|ragout|chili|pate chinois|mijote|okok|koki|gombo|dg|sauce/.test(name)
+      : /soupe|ragout|chili|pate chinois|mijote|okok|\beru\b|koki|gombo|dg|sauce/.test(name)
         ? 'long'
         : /salade|wrap|bol|oeufs|omelette|saute|grille|crevettes/.test(name)
           ? 'court'
@@ -392,7 +392,7 @@ function filteredRecipes() {
       (!f.cuisine || r.cuisine === f.cuisine) &&
       (!f.budget || r.budget === f.budget) &&
       (!f.temps || r.temps === f.temps) &&
-      (!q || r.text.includes(q)) &&
+      (!q || r.text.includes(q) || nrm(surnomOf(r.nom)).includes(q)) &&
       (!f.compat || isCompatible(r, ex)),
   );
 }
@@ -426,9 +426,9 @@ function renderRecipes() {
       .map(
         (
           r,
-        ) => `<details class="day-panel rec-panel"><summary>${mealThumb(r)}<span class="dp-txt"><b>${esc(r.nom)}</b><span class="dp-meta">≈ ${fmtK(r.kcal)} kcal · ${esc(MOMENTS[r.moment])}</span></span></summary><div class="day-content">
+        ) => `<details class="day-panel rec-panel"><summary>${mealThumb(r)}<span class="dp-txt"><b>${esc(mealName(r))}</b><span class="dp-meta">≈ ${fmtK(r.kcal)} kcal · ${esc(MOMENTS[r.moment])}</span></span></summary><div class="day-content">
         <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="pill">${esc(MOMENTS[r.moment])}</span><span class="pill">${esc(CUISINES[r.cuisine])}</span><span class="pill">${esc(BUDGETS[r.budget])}</span><span class="pill">${esc(TEMPS[r.temps])}</span></div>
-        ${r.tags.length ? `<div class="small muted">Contient / repère : ${esc(r.tags.map((t) => TAGS[t][1]).join(', '))}</div>` : ''}
+        ${renameHTML(r)}${r.tags.length ? `<div class="small muted">Contient / repère : ${esc(r.tags.map((t) => TAGS[t][1]).join(', '))}</div>` : ''}
         ${photoBlock(r)}<div class="meal-detail">${esc(r.details || '')}</div>${r.custom ? portionCalcHTML(r.code) : ''}</div></details>`,
       )
       .join('') || '<div class="empty">Aucune recette ne correspond à ces filtres.</div>';

@@ -119,6 +119,9 @@ const INDISP = {
   'saumon roti au four, pommes de terre et legumes': ['Saumon', 'Pommes de terre'],
   'gesiers de poulet aux epinards, pomme de terre au four': ['Gésiers de poulet', 'Épinards'],
   'boeuf hache, patate douce rotie et sauce yogourt': ['Bœuf haché maigre', 'Patates douces'],
+  'eru au boeuf et water fufu': ['Feuilles d’okok', 'Bœuf maigre', 'Water fufu (manioc fermenté)'],
+  'eru au boeuf et fufu de tapioca': ['Feuilles d’okok', 'Bœuf maigre', 'Farine de tapioca'],
+  'taro et sauce jaune au boeuf': ['Taro', 'Bœuf maigre'],
 };
 function mealOfWeek(w, code) {
   return (w && w.meals && w.meals[code]) || data.meals[code] || DEFAULT_MEALS[code] || {nom: code, ing: []};
@@ -226,7 +229,7 @@ function adaptWeek(w) {
         days.forEach((x) => done.add(x + '-' + slot));
         const r = pickReplacement(code, m, slot, set, used, fam, rules, days.length);
         if (!r) {
-          kept.push({days, slot, nom: m.nom, miss});
+          kept.push({days, slot, nom: mealName(m), miss});
           continue;
         }
         ensureMeal(r.code);
@@ -241,7 +244,7 @@ function adaptWeek(w) {
           if (f1) fam[f1] = (fam[f1] || 0) - days.length;
           if (f2) fam[f2] = (fam[f2] || 0) + days.length;
         }
-        changes.push({days, slot, from: m.nom, to: r.nom, miss});
+        changes.push({days, slot, from: mealName(m), to: mealName(r), miss});
       }
   if (w === data.current) data.plan = effPlan(data.current);
   // « Ma semaine type » : prévenir (sans bloquer) d'un minimum qui n'est plus atteint à cause de l'adaptation

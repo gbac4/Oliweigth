@@ -186,7 +186,7 @@ def test_shopping_list_buttons_end_to_end(page):
     btn.click()
     page.wait_for_timeout(150)
     assert page.locator('#shopList [data-reavail="poulet"]').count() == 1
-    assert "Pas cette semaine (1)" in page.inner_text("#shopList")
+    assert "Pas cette semaine (1)" in page.text_content("#shopList")
     assert eff_plan(page, wk) != before
     page.locator('#shopList [data-reavail="poulet"]').click()
     page.wait_for_timeout(150)

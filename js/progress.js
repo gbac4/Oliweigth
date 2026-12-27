@@ -254,6 +254,9 @@ function summaryText() {
       `   ≈ ${fmtK(eatenKcal(d).k)} kcal mangées / ${fmtK(dayKcal(d))} prévues · eau ${num(l.water)} ml · pas ${l.steps || '—'} · sommeil ${l.sleep || '—'} h · tétées ${num(l.feedsDay)}+${num(l.feedsNight)} · énergie ${l.energy || '—'}/5 · faim ${l.hunger || '—'}/5${l.note ? ` · note : ${l.note.replace(/\s+/g, ' ')}` : ''}`,
     );
   });
+  // surnoms : Bertrand sait de quel plat elle parle
+  const sn = Object.values(data.surnoms || {});
+  if (sn.length) L.push('', 'Surnoms des plats : ' + sn.map((x) => `${x.s} (${x.o})`).join(' · '));
   return L.join('\n');
 }
 async function copySummary() {

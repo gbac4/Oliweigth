@@ -203,7 +203,7 @@ def test_lot2_patch_for_existing_users(page):
 
 def test_bank_photos_exist_and_match_a_recipe(page):
     slugs = page.evaluate("[...BANK_PHOTOS]")
-    assert len(slugs) == 17
+    assert len(slugs) == 20
     names = set(page.evaluate("recipeBank().map(r => slugOf(r.nom))"))
     for sl in slugs:
         assert sl in names, sl
@@ -237,3 +237,23 @@ def test_bank_photo_loads_and_missing_one_disappears(page):
         setTimeout(() => res(!d.querySelector('img')), 1500); })"""
     )
     assert gone
+
+
+def test_lot3_eru_and_taro(page):
+    load_state(page, fixture("backup-v2.0.3.json"))
+    d = state(page)
+    assert all(c in d["meals"] for c in ["B18", "B19", "B20"]) and "banque-lot3" in d["meta"]["patches"]
+    b = bank(page)
+    for c, nom, kcal in [
+        ("B18", "Eru au bœuf et water fufu", 732),
+        ("B19", "Eru au bœuf et fufu de tapioca", 732),
+        ("B20", "Taro et sauce jaune au bœuf", 646),
+    ]:
+        assert b[c]["nom"] == nom and b[c]["kcal"] == kcal and b[c]["moment"] == "R" and b[c]["cuisine"] == "cm", c
+        assert page.evaluate(f"familyOfMeal(DEFAULT_MEALS.{c})") == "boeuf"
+        assert page.evaluate(f"!!bankPhoto(slugOf(DEFAULT_MEALS.{c}.nom))"), c
+    assert "sel" in b["B20"]["tags"] and "crustaces" in b["B18"]["tags"]
+    out = excluded(page, {"allergies": "crevettes"})
+    assert "B18" in out and "B19" in out and "B20" not in out
+    # une variante remplace l'autre : même socle
+    assert page.evaluate("DEFAULT_MEALS.B18.socle === DEFAULT_MEALS.B19.socle")

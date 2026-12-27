@@ -6,7 +6,7 @@ var SYNC_KEY = 'oliweight.sync',
   syncTimer = null,
   syncBusy = false,
   BLOCS = {1: [1, 2], 3: [3, 4], 5: [5, 6]};
-const APP_VERSION = '3.19.1';
+const APP_VERSION = '3.22.0';
 const KEY = 'oliweight.v2';
 const LEGACY_KEYS = ['oliweight.v1', 'zen.v1'];
 const REASONS = [
@@ -570,6 +570,55 @@ const DEFAULT_MEALS = {
     ing: ['P:Bœuf haché maigre', 'F:Patates douces', 'L:Oignons', 'O:Yogourt grec 0 %', 'E:Mayonnaise', 'E:Cornichons'],
     kcal: 433,
   },
+  // Banque, lot 3 (2026-12-27) : eru et taro sauce jaune, quantités des fiches, calories recalculées (docs/DECISIONS.md)
+  B18: {
+    nom: 'Eru au bœuf et water fufu',
+    socle: 'eru',
+    details:
+      '100 g de bœuf maigre cuit et kanda (peau de bœuf), mijotés dans un fond d’eau. Ajouter 150 g de feuilles finement ciselées : moitié okok (eru), moitié waterleaf (ou épinards).\n1 c. à soupe d’écrevisses séchées moulues (10 g), 1 c. à soupe d’huile de palme rouge (15 g), piment et sel au goût ; réduire à feu doux 10 min.\nAvec 180 g de water fufu (pâte de manioc fermenté) bien cuit, en boule.',
+    ing: [
+      'P:Bœuf maigre',
+      'P:Kanda (peau de bœuf)',
+      'L:Feuilles d’okok',
+      'L:Waterleaf ou épinards',
+      'P:Écrevisses séchées',
+      'E:Huile de palme',
+      'F:Water fufu (manioc fermenté)',
+    ],
+    kcal: 732,
+  },
+  B19: {
+    nom: 'Eru au bœuf et fufu de tapioca',
+    socle: 'eru',
+    details:
+      '100 g de bœuf maigre cuit et kanda (peau de bœuf), mijotés dans un fond d’eau. Ajouter 150 g de feuilles finement ciselées : moitié okok (eru), moitié waterleaf (ou épinards).\n1 c. à soupe d’écrevisses séchées moulues (10 g), 1 c. à soupe d’huile de palme rouge (15 g), piment et sel au goût ; réduire à feu doux 10 min.\nAvec 180 g de fufu de tapioca cuit, en boule (environ 70 g de tapioca sec, tourné dans l’eau bouillante).',
+    ing: [
+      'P:Bœuf maigre',
+      'P:Kanda (peau de bœuf)',
+      'L:Feuilles d’okok',
+      'L:Waterleaf ou épinards',
+      'P:Écrevisses séchées',
+      'E:Huile de palme',
+      'F:Farine de tapioca',
+    ],
+    kcal: 732,
+  },
+  B20: {
+    nom: 'Taro et sauce jaune au bœuf',
+    details:
+      '200 g de taro cuit à l’eau dans sa peau, pelé chaud puis pilé en pâte lisse.\nSauce : 1 c. à soupe d’huile de palme rouge (15 g) fouettée dans du bouillon tiède filtré avec une petite pincée de kanwa (très riche en sodium), épices à achu.\nAvec 110 g de bœuf maigre cuit et tripes, et 80 g d’épinards frais (ou morelle) revenus à la poêle avec un filet d’eau, sans gras.',
+    ing: [
+      'F:Taro',
+      'P:Bœuf maigre',
+      'P:Tripes de bœuf',
+      'L:Épinards',
+      'E:Huile de palme',
+      'E:Bouillon',
+      'E:Kanwa',
+      'E:Épices à achu',
+    ],
+    kcal: 646,
+  },
   'S-A': {
     nom: 'Poisson braisé sauce tomate + plantain',
     details:
@@ -610,6 +659,8 @@ const DEFAULT_MEALS = {
 Object.assign(DEFAULT_MEALS, NEW_MEALS);
 // lot 2 de la banque (fiches de la testeuse 1, 2026-12-26)
 const LOT2 = ['P14', 'P15', 'P16', 'C18', 'C19', 'C20', 'C21', 'C22', 'B12', 'B13', 'B14', 'B15', 'B16', 'B17'];
+// lot 3 (2026-12-27)
+const LOT3 = ['B18', 'B19', 'B20'];
 // calories estimées par portion (semaine 1 ; les semaines suivantes ont leur propre champ kcal)
 const KCAL = {
   P1: 570,

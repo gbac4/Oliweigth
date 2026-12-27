@@ -2,6 +2,25 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.22.0 — 2026-12-27 (banque, lot 3 : eru et taro sauce jaune)
+- 3 nouveaux plats camerounais tirés des fiches, avec leur photo : eru au bœuf et water fufu (732 kcal), eru au bœuf et fufu de tapioca (732), taro et sauce jaune au bœuf (646). Calories recalculées ingrédient par ingrédient (les fiches affichent 600) ; l’app ajuste ensuite les portions au budget de chaque personne.
+- Le kanwa compte maintenant pour « Riche en sel ».
+
+## 3.21.0 — 2026-12-27 (nouveau style, étape 4 : message de la pesée)
+- Pesée : un message apparaît juste sous la pesée, seulement quand le poids monte. Une hausse simple : « +0,5 kg en une semaine. Ça arrive (eau, sel, cycle) : regarde la tendance sur 3 à 4 semaines. » Trois hausses de suite, sur au moins 2 semaines : « 3 pesées en hausse. On regarde ensemble ? » avec un bouton pour copier le suivi. Deux kilos ou plus en 8 jours au plus : l’app ne rassure pas, elle demande de se repeser et dit quand appeler un médecin.
+- Aucun message quand le poids baisse ou reste stable, pendant une grossesse ou une pause, ni si la dernière pesée a plus de 7 jours.
+
+## 3.20.0 — 2026-12-27 (nouveau style, étape 3 : noms des plats et Courses)
+- Renommer un plat : « Renommer ce plat » (crayon) dans un repas ouvert d’Aujourd’hui, dans Menus et dans la fiche d’une recette. Le nouveau nom s’affiche partout (Aujourd’hui, Menus, Courses, Recettes, rappels) et reste d’une semaine à l’autre, même avec de nouveaux menus. Le nom d’origine reste écrit en petit dessous, avec « Remettre le nom d’origine ». Seul le nom change : la recette, les portions et les calories restent les mêmes, et l’app reconnaît toujours le plat (indispensables, plats à assembler, cuissons longues, photo). La recherche des recettes trouve aussi le surnom. Le résumé envoyé à Bertrand liste les surnoms avec leur nom d’origine.
+- Menus : « Modifier le texte » devient « Modifier les détails » (le nom se change avec « Renommer ce plat », qui vaut pour toutes les semaines).
+- Courses : sous chaque article, le nom des plats qui l’utilisent au lieu des codes (P1, D2…) ; au-delà de 2 plats, « +3 » montre la liste complète sans cocher l’article. Une carte par rayon, un rond à cocher comme dans Aujourd’hui, et « Pas cette semaine » en petit lien à droite (toujours facile à toucher).
+
+## 3.19.2 — 2026-12-27 (Alarmes du soir sur Android)
+- Réglages › Alarmes du soir : sur Android, les boutons ne faisaient rien d’utile (ils téléchargeaient un fichier agenda que l’app Google Agenda ne sait pas ouvrir). Ils ouvrent maintenant Google Agenda sur un nouvel événement déjà rempli : titre, heure choisie dans OliWeight, 10 minutes, tous les jours. Il reste à choisir la notification « Au début de l’événement » et à toucher « Enregistrer » ; la page le dit en 3 étapes. Sur iPhone, rien ne change : le fichier s’ouvre dans le Calendrier d’Apple.
+- Lien de secours « Télécharger le fichier » pour les autres agendas (Samsung Calendrier, Outlook).
+- Les boutons affichent l’heure (« · 20 h ») ; la page rappelle de ne pas recréer un rappel déjà fait, et de le recréer si l’heure change dans OliWeight.
+- Textes neutres dans l’agenda (« OliWeight — cuisine fermée · eau ou tisane sans sucre ») : un agenda peut être partagé, donc plus rien sur l’allaitement ni la faim.
+
 ## 3.19.1 — 2026-12-27 (nouveau style, étape 2 : Réglages et Synchronisation ; mises à jour fiables)
 - Correctif des mises à jour : à la première ouverture après une mise à jour, le téléphone prenait la nouvelle page avec les anciens scripts gardés en cache (dans la bêta 3.19.0, les lignes de Réglages ne répondaient plus jusqu’à la 2e ouverture). Si deux versions sortaient à moins de 10 minutes d’intervalle, il pouvait même rester sur les anciens scripts. Maintenant, la page et ses scripts viennent toujours de la même version ; la nouvelle version s’installe en arrière-plan avec des fichiers pris sur le serveur, puis l’app se recharge une seule fois (jamais pendant une saisie), revient sur le même écran et affiche « OliWeight est à jour (version …) ». Les mises à jour sont aussi cherchées quand on revient dans l’app depuis les apps récentes (au plus toutes les 30 minutes).
 - Réglages devient une liste en 4 groupes : Mon profil, Objectifs et rappels, Suivi et avis, Mes données. Sous chaque ligne, l’essentiel (« Frida · 32 ans · Viser 60 kg », « Pesée le jeudi · cuisine fermée à 21 h · eau 2 000 ml », « Connectée · dernier envoi aujourd’hui à 9 h 12 »). Toucher une ligne ouvre sa page ; « ‹ Réglages » ou le bouton Retour du téléphone ramène à la liste.

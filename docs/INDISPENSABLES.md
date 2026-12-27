@@ -70,6 +70,9 @@ Un plat est remplacé seulement si un ingrédient **indispensable** manque. Les 
 | Gésiers de poulet aux épinards, pomme de terre au four | Gésiers de poulet, Épinards | Oignons, Céleri, Ail, Huile d’olive, Pommes de terre |
 | Haricots aux légumes | Haricots | Tomates, Oignons, Carottes |
 | Haricots aux légumes + pain | Haricots, Pain complet | Tomates, Oignons, Carottes |
+| Eru au bœuf et water fufu | Feuilles d’okok, Bœuf maigre, Water fufu | Kanda, Waterleaf ou épinards, Écrevisses séchées, Huile de palme |
+| Eru au bœuf et fufu de tapioca | Feuilles d’okok, Bœuf maigre, Farine de tapioca | Kanda, Waterleaf ou épinards, Écrevisses séchées, Huile de palme |
+| Taro et sauce jaune au bœuf | Taro, Bœuf maigre | Tripes, Épinards, Huile de palme, Bouillon, Kanwa, Épices à achu |
 | Koki et plantain mûr bouilli | Haricots niébé (cornille), Plantains | Huile de palme, Feuilles de bananier |
 | Maquereau grillé, épinards, taro | Maquereau, Taro | Épinards |
 | Maquereau ou sardines grillés | Maquereau ou sardines fraîches, Taro | Épinards |

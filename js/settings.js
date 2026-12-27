@@ -101,6 +101,7 @@ function openSettingsPage(sub, push = true) {
   $('setTitle').textContent = SET_TITLES[sub];
   $('setSub').classList.add('hidden');
   if (sub === 'synchro' && typeof renderSync === 'function') renderSync();
+  if (sub === 'alarmes' && typeof renderAgenda === 'function') renderAgenda();
   window.scrollTo(0, 0);
   // bouton Retour d'Android : revient à la liste au lieu de fermer l'app
   if (push) {

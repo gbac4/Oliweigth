@@ -237,6 +237,18 @@ function renderSwapSelects() {
   $('swapDo').disabled = opts.length < 2;
   $('swapUndo').disabled = !((viewObj() || data.current)?.swaps || []).length;
 }
+// « Renommer » : un surnom affiché partout (store.js : setSurnom), le nom d'origine reste visible en petit
+function renameHTML(m) {
+  if (!m?.nom) return '';
+  const s = surnomOf(m.nom);
+  return `<div class="rename" data-rename="${esc(m.nom)}"><button type="button" class="link-btn rename-open" data-rename-open>${ico('pencil', 16)}Renommer ce plat</button>${s ? `<span class="small muted rename-orig">Nom d’origine : ${esc(m.nom)}</span>` : ''}</div>`;
+}
+function renameFormHTML(nom) {
+  const s = surnomOf(nom);
+  return `<div class="field"><label>Nom affiché partout dans l’app</label><input data-rename-in aria-label="Nom affiché partout dans l’app" maxlength="${SURNOM_MAX}" value="${esc(s || nom)}" autocomplete="off"></div>
+    <p class="small muted">Seul le nom change : la recette, les portions et les calories restent les mêmes.${s ? ` Nom d’origine : ${esc(nom)}.` : ''}</p>
+    <div class="row wrap"><button type="button" class="primary" data-rename-save>Enregistrer</button><button type="button" data-rename-cancel>Annuler</button>${s ? '<button type="button" class="link-btn" data-rename-reset>Remettre le nom d’origine</button>' : ''}</div>`;
+}
 function renderMenus() {
   renderChips();
   const w = viewObj(),
@@ -251,12 +263,12 @@ function renderMenus() {
   $('menuDays').innerHTML = Array.from({length: 7}, (_, i) => {
     const day = String(i + 1),
       arr = plan[day] || [];
-    return `<details class="day-panel" ${!w && day === today ? 'open' : ''}><summary>${mealThumb(vMeal(arr[4]))}<span class="dp-txt"><b>${DAYS[day]} ${fmtDate(shiftDate(st, i), {day: 'numeric'})}</b><span class="dp-meta">${esc(vMeal(arr[4]).nom)} · ≈ ${fmtK(arr.reduce((t, c) => t + kcalOf(c, vMeal(c)), 0))} kcal</span></span></summary><div class="day-content">${repeatDayHTML(day)}${SLOTS.map(
+    return `<details class="day-panel" ${!w && day === today ? 'open' : ''}><summary>${mealThumb(vMeal(arr[4]))}<span class="dp-txt"><b>${DAYS[day]} ${fmtDate(shiftDate(st, i), {day: 'numeric'})}</b><span class="dp-meta">${esc(mealName(vMeal(arr[4])))} · ≈ ${fmtK(arr.reduce((t, c) => t + kcalOf(c, vMeal(c)), 0))} kcal</span></span></summary><div class="day-content">${repeatDayHTML(day)}${SLOTS.map(
       (slot, j) => {
         const code = arr[j] || '';
         const m = vMeal(code);
         const others = usedOn(code).filter((d) => d !== DAYS[day]);
-        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(m.nom)}</div></div></div>${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="small me-text"><summary class="muted">${ico('pencil', 16)}Modifier le texte (les calories ne changent pas)</summary><div class="field"><label>Nom du repas</label><input data-menu-name="${day}-${j}" value="${esc(m.nom)}" maxlength="100"></div><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
+        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(mealName(m))}</div></div></div>${renameHTML(m)}${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="small me-text"><summary class="muted">${ico('pencil', 16)}Modifier les détails (les calories ne changent pas)</summary><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
       },
     ).join('')}</div></details>`;
   }).join('');

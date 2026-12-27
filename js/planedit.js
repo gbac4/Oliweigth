@@ -24,7 +24,7 @@ function replSelectHTML(start, day, slot, code) {
   const o = opts
     .map(
       (c) =>
-        `<option value="${esc(c)}" ${c === code ? 'selected' : ''}>${c === code ? 'Prévu : ' : ''}${esc(vMeal(c).nom)} · ≈ ${fmtK(kcalOf(c, vMeal(c)))} kcal</option>`,
+        `<option value="${esc(c)}" ${c === code ? 'selected' : ''}>${c === code ? 'Prévu : ' : ''}${esc(mealName(vMeal(c)))} · ≈ ${fmtK(kcalOf(c, vMeal(c)))} kcal</option>`,
     )
     .join('');
   const m = mine.length
@@ -62,7 +62,7 @@ document.addEventListener('change', (e) => {
   save();
   renderMenus();
   renderToday();
-  toast(`${vMeal(code).nom} : ${days.map((d) => DAYS[d]).join(' et ')}. La liste de courses suit.`);
+  toast(`${mealName(vMeal(code))} : ${days.map((d) => DAYS[d]).join(' et ')}. La liste de courses suit.`);
 });
 /* ---------- « Pas aujourd'hui » (écran Aujourd'hui) ---------- */
 function laterOptions(date, slot) {

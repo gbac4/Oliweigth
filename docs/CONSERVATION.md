@@ -24,6 +24,8 @@ Les petits-déjeuners et les collations se préparent chaque jour : aucun rappel
 | Chili au dindon et haricots rouges | Se congèle |
 | Curry de lentilles | Se congèle |
 | Curry de lentilles + riz | Se congèle |
+| Eru au bœuf et fufu de tapioca | Se congèle |
+| Eru au bœuf et water fufu | Se congèle |
 | Filet de porc grillé, quinoa et légumes rôtis | Se congèle |
 | Gésiers de poulet aux épinards, pomme de terre au four | Se congèle |
 | Haricots aux légumes | Se congèle |
@@ -64,3 +66,4 @@ Les petits-déjeuners et les collations se préparent chaque jour : aucun rappel
 | Soupe-repas poulet et orge | Se congèle |
 | Truite au four, riz et légumes | Se congèle |
 | Épinards sautés aux crevettes | Se congèle |
+| Taro et sauce jaune au bœuf | Se congèle |

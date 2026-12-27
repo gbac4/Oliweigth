@@ -846,64 +846,104 @@ input[type='search'] {
 .sync-err {
   color: var(--danger);
 }
+/* Courses (v3.20) : une carte par rayon, rond à cocher, plats en clair, « Pas cette semaine » en petit lien */
 .shop-cat {
-  margin: 14px 0 6px;
-  font-weight: 750;
-  font-size: 0.92rem;
+  margin: 20px 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--label);
 }
-.shop-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 2px;
-  border-bottom: 1px solid var(--line);
+.shop-cat.miss-cat {
+  color: var(--sand-text);
 }
-.shop-item input {
-  width: 22px;
-  height: 22px;
-  accent-color: var(--brand);
+.shop-grp {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
 }
-.shop-item.done span {
-  text-decoration: line-through;
-  color: var(--muted);
-}
-.shop-item small {
-  color: var(--muted);
-  margin-left: auto;
-  font-size: 0.75rem;
-}
-/* fiche #57 : « Pas cette semaine » à droite de chaque ligne, sur 2 lignes pour laisser la place au nom */
 .shop-line {
   display: flex;
   align-items: center;
   gap: 6px;
-  border-bottom: 1px solid var(--line);
+  padding-right: 12px;
 }
-.shop-line .shop-item {
+.shop-line + .shop-line {
+  border-top: 1px solid var(--line2);
+}
+.shop-item {
   flex: 1 1 auto;
-  border-bottom: 0;
   min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 4px 8px 14px;
+  cursor: pointer;
 }
-.shop-line .shop-item span {
-  flex: 1 1 auto;
-  min-width: 4.5em;
-}
-.shop-line .shop-item input {
-  flex: none;
-}
-.shop-line .shop-item small {
-  flex: 0 1 auto;
+.shop-txt {
+  flex: 1;
   min-width: 0;
-  text-align: right;
+  display: flex;
+  flex-direction: column;
 }
-.shop-line .small-btn {
+.shop-nm {
+  font-size: 15px;
+}
+.shop-item.done .shop-nm {
+  color: var(--muted);
+}
+.shop-uses {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.shop-uses .uses-all,
+.shop-uses.all .uses-short {
+  display: none;
+}
+.shop-uses.all .uses-all {
+  display: inline;
+}
+.uses-more {
+  min-height: 0;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--track);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+/* rond à cocher, comme dans Aujourd'hui : point vert quand c'est coché */
+.dot-ck {
+  appearance: none;
+  -webkit-appearance: none;
   flex: none;
-  max-width: 6.5em;
-  min-height: 34px;
-  padding: 2px 8px;
-  font-size: 0.72rem;
-  line-height: 1.15;
-  white-space: normal;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #8a958c;
+  border-radius: 50%;
+  background: var(--surface);
+  cursor: pointer;
+}
+.dot-ck:checked {
+  border-color: var(--brand);
+  background: radial-gradient(circle, var(--brand) 0 5px, var(--surface) 5.5px);
+}
+.shop-line .shop-away {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0 0 4px;
+  font-size: 12.5px;
+  color: var(--label);
+  white-space: nowrap;
 }
 .slot-row {
   display: grid;
@@ -1726,4 +1766,36 @@ details.fold[open] > summary::after {
 }
 #syncLinks {
   margin-top: 6px;
+}
+#agendaFile .link-btn {
+  display: block;
+  min-height: 40px;
+  text-align: left;
+}
+/* Renommer un plat (surnom) */
+.rename {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 6px 0 2px;
+}
+.rename .rename-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 13.5px;
+}
+.rename .rename-open .ico {
+  margin: 0;
+}
+.rename-orig {
+  margin-top: -4px;
+  font-size: 12.5px;
+}
+.rename.open {
+  align-items: stretch;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
 }
