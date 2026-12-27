@@ -2,6 +2,11 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.23.0 — 2026-12-27 (nouveau style, étape 5 : glisser entre les écrans)
+- Glisser le doigt vers la gauche ou la droite passe à l’écran suivant ou précédent, dans l’ordre de la barre du bas. L’écran change quand on lève le doigt, avec une courte animation (aucune si le téléphone demande de réduire les mouvements).
+- Dans une page de Réglages, glisser vers la droite ramène à la liste.
+- Le geste est ignoré près des bords de l’écran, dans les zones qui défilent de côté et quand le clavier est ouvert. Le jour se change toujours avec ‹ ›, et Menus / Courses / Recettes au toucher.
+
 ## 3.22.0 — 2026-12-27 (banque, lot 3 : eru et taro sauce jaune)
 - 3 nouveaux plats camerounais tirés des fiches, avec leur photo : eru au bœuf et water fufu (732 kcal), eru au bœuf et fufu de tapioca (732), taro et sauce jaune au bœuf (646). Calories recalculées ingrédient par ingrédient (les fiches affichent 600) ; l’app ajuste ensuite les portions au budget de chaque personne.
 - Le kanwa compte maintenant pour « Riche en sel ».
