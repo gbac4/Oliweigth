@@ -6,7 +6,8 @@ const $ = (id) => document.getElementById(id);
 // Icônes au trait (v3.18) : même style partout, couleur du texte autour
 const ICONS = {
   calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
-  scale: '<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="M2 16l3-8 3 8a5 5 0 0 1-6 0z"/><path d="M16 16l3-8 3 8a5 5 0 0 1-6 0z"/>',
+  scale:
+    '<path d="M12 3v18M7 21h10M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="M2 16l3-8 3 8a5 5 0 0 1-6 0z"/><path d="M16 16l3-8 3 8a5 5 0 0 1-6 0z"/>',
   copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
   save: '<path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
