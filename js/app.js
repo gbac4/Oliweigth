@@ -596,19 +596,49 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('focus', checkDay);
 setInterval(checkDay, 60000);
+/* ---------- Mises à jour ----------
+   La nouvelle version s'installe en arrière-plan ; quand elle prend la main, l'app se recharge UNE fois pour
+   que la page et ses scripts soient de la même version. Jamais pendant une saisie : on attend la fin. */
+const RELOAD_KEY = 'oliweight.reload';
+function typing() {
+  const a = document.activeElement;
+  return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'button';
+}
+function reloadForUpdate() {
+  if (typing() && !document.hidden) {
+    setTimeout(reloadForUpdate, 3000);
+    return;
+  }
+  try {
+    // l'écran ouvert est gardé : la testeuse retrouve sa page après le rechargement
+    sessionStorage.setItem(RELOAD_KEY, document.querySelector('.screen.active')?.id || 'today');
+  } catch (e) {}
+  location.reload();
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  let reg = null,
+    lastCheck = Date.now();
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('./sw.js')
-      .then((r) => r.update())
+      .then((r) => {
+        reg = r;
+        return r.update();
+      })
       .catch((e) => console.warn('SW non enregistré', e));
   });
-  let reloaded = false;
+  // l'app reprise depuis les apps récentes n'est pas « rouverte » : on vérifie aussi au retour (au plus toutes les 30 min)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !reg || Date.now() - lastCheck < 30 * 60e3) return;
+    lastCheck = Date.now();
+    reg.update().catch(() => {});
+  });
+  let reloading = false;
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded || !hadController) return;
-    reloaded = true;
-    toast('OliWeight a été mis à jour.');
+    if (reloading || !hadController) return; // premier lancement : rien à recharger
+    reloading = true;
+    reloadForUpdate();
   });
 }
 /* ---------- Démarrage ---------- */
@@ -636,6 +666,18 @@ $('profileSave').addEventListener('click', () => {
 });
 renderAll();
 if (isNewUser()) showOnboarding();
+else {
+  // retour après une mise à jour : même écran qu'avant, et on le dit
+  let back = null;
+  try {
+    back = sessionStorage.getItem(RELOAD_KEY);
+    sessionStorage.removeItem(RELOAD_KEY);
+  } catch (e) {}
+  if (back) {
+    if ($(back)?.classList.contains('screen')) goto(back);
+    setTimeout(() => toast(`OliWeight est à jour (version ${APP_VERSION}).`), 400);
+  }
+}
 loadPhotos();
 if (syncOn()) setTimeout(() => syncAll(false), 1500);
 function counterMsg(k, before, l, d) {

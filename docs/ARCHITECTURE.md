@@ -51,7 +51,7 @@ Scripts classiques chargés dans l'ordre de `index.html`, sans bundler : chaque 
 | `js/settings.js` · `js/profile.js` · `js/feedback.js` | réglages, profil, avis |
 | `js/sync.js` | synchronisation GitHub |
 | `js/app.js` | événements et démarrage |
-| `sw.js` | cache hors ligne et mises à jour |
+| `sw.js` | cache hors ligne et mises à jour : la page et ses scripts viennent du même cache (même version) ; une nouvelle version s'installe en arrière-plan avec des fichiers pris sur le serveur, puis l'app se recharge une fois (`reloadForUpdate`, jamais pendant une saisie) |
 
 ## Principes
 
