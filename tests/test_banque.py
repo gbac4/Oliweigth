@@ -1,7 +1,7 @@
 """Banque, lot 1 : recettes de la testeuse 1 visibles par toutes, et passage aux menus de l'app."""
 import os
 
-from conftest import ROOT, fixture, fresh_fixture, load_state, state
+from conftest import ROOT, fixture, fresh_fixture, load_state, state, open_settings
 
 NEW = ["P13", "C13", "C14", "C15", "C16", "C17", "B1", "B2", "B3", "B4", "B5", "B6", "B7"]
 
@@ -78,7 +78,7 @@ def test_switch_published_cycle_to_bank(page):
     load_state(page, fixture("backup-v2.0.3.json"))
     before = state(page)
     assert before["meta"].get("menusFrom") != "banque"
-    page.click("[data-screen=settings]")
+    open_settings(page, "profil")
     assert page.locator("[data-regen]").count() == 0
     page.once("dialog", lambda dlg: dlg.accept())
     page.click("#profileWarn [data-tobank]")

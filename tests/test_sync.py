@@ -1,6 +1,6 @@
 """Synchronisation GitHub simulée : envoi du suivi, réception des menus, refus d'un repo public, clé jamais exportée."""
 import base64, json
-from conftest import fixture, load_state, state
+from conftest import fixture, load_state, state, open_settings
 
 H = {"access-control-allow-origin": "*"}
 
@@ -25,7 +25,7 @@ def github_mock(private=True, cycle=None):
 
 
 def connect(page):
-    page.click("[data-screen=settings]")
+    open_settings(page, "synchro")
     page.fill("#syncOwner", "gbac4")
     page.fill("#syncRepo", "oliweight-data")
     page.fill("#syncToken", "github_pat_TEST")
@@ -41,7 +41,7 @@ def test_push_and_pull(page):
     handler, puts = github_mock(cycle=cyc)
     page.route("https://api.github.com/**", handler)
     connect(page)
-    assert "Connectée" in page.text_content("#syncStatus")
+    assert "Connectée" in page.text_content("#syncPanel")
     assert len(puts) == 1
     assert "github_pat" not in json.dumps(puts[0])  # la clé n'est jamais envoyée avec les données
     assert state(page)["weeks"][0]["label"] == "Semaine 2 (repo)"

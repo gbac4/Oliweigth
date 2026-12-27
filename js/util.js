@@ -67,13 +67,28 @@ function isDate(s) {
   return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 }
 
-function toast(t) {
+// Message en bas de l'écran. Avec undo : bouton « Annuler » pendant 4 s (seul le dernier geste est annulé).
+function toast(t, undo) {
   const el = $('toast');
   el.textContent = t;
-  el.style.display = 'block';
+  el.classList.toggle('has-undo', !!undo);
+  if (undo) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'toast-undo';
+    b.textContent = 'Annuler';
+    b.addEventListener('click', () => {
+      el.style.display = 'none';
+      undo();
+    });
+    el.append(b);
+  }
+  el.style.display = undo ? 'flex' : 'block';
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => (el.style.display = 'none'), 2600);
+  toast.timer = setTimeout(() => (el.style.display = 'none'), undo ? 4000 : 2600);
 }
+// Litres pour l'eau : 0,75 L (2 décimales au plus), le même chiffre partout
+const litres = (ml) => (num(ml) / 1000).toLocaleString('fr-FR', {maximumFractionDigits: 2});
 function download(name, content, type) {
   const a = document.createElement('a'),
     url = URL.createObjectURL(new Blob([content], {type}));

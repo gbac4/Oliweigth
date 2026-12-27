@@ -1,5 +1,5 @@
 """Fiche #23 : refaire ses menus à partir de lundi prochain."""
-from conftest import fixture, load_state, state
+from conftest import fixture, load_state, state, open_settings
 
 
 def new_user(page, deux_jours):
@@ -23,7 +23,7 @@ def test_regenerate_keeps_current_week(page):
     d = state(page)
     cur = d["current"]["basePlan"]
     assert len(set(suppers(d["weeks"][0]))) == 4  # cuisine pour 2 jours
-    page.click("[data-screen=settings]")
+    open_settings(page, "profil")
     page.select_option("#pf-deuxJours", "non")
     page.click("#profileSave")
     page.once("dialog", lambda dlg: dlg.accept())

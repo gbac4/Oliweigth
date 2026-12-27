@@ -94,3 +94,9 @@ def open_meal(pg, i):
         card.locator("[data-open]").click()
     return pg.locator(".meal-card").nth(i)
 
+
+def open_settings(page, sub):
+    """Réglages › une sous-page (v3.19 : les réglages sont une liste, chaque ligne ouvre sa page)."""
+    page.click("[data-screen=settings]")
+    page.click(f"#setList [data-sub={sub}]")
+

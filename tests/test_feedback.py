@@ -1,6 +1,6 @@
 """Fiche #6 : bouton « Donner mon avis »."""
 import base64, json
-from conftest import fixture, load_state, state
+from conftest import fixture, load_state, state, open_settings
 
 H = {"access-control-allow-origin": "*"}
 SYNC = {"owner": "gbac4", "repo": "oliweight-data", "token": "t", "lastPull": 9e15, "lastPhotoPull": 9e15}
@@ -24,7 +24,7 @@ def mock(page, ok=True):
 
 def test_requires_note_or_text(page):
     load_state(page, fixture("backup-v2.0.3.json"))
-    page.click("[data-screen=settings]")
+    open_settings(page, "avis")
     page.click("#fbSend")
     assert page.is_visible("#fbErr")
     assert not state(page).get("feedback")
@@ -33,7 +33,7 @@ def test_requires_note_or_text(page):
 def test_feedback_sent_to_private_repo(page):
     sent = mock(page)
     load_state(page, fixture("backup-v2.0.3.json"), SYNC)
-    page.click("[data-screen=settings]")
+    open_settings(page, "avis")
     page.click("[data-fbnote='4']")
     page.select_option("#fbScreen", "menus")
     page.fill("#fbText", "Bouton photo difficile à trouver")
@@ -50,7 +50,7 @@ def test_feedback_sent_to_private_repo(page):
 def test_feedback_kept_when_offline(page):
     mock(page, ok=False)
     load_state(page, fixture("backup-v2.0.3.json"), SYNC)
-    page.click("[data-screen=settings]")
+    open_settings(page, "avis")
     page.fill("#fbText", "idée")
     page.click("#fbSend")
     page.wait_for_timeout(500)

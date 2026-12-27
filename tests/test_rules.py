@@ -1,9 +1,9 @@
 """Fiche #5 : règles automatiques selon la situation."""
-from conftest import fixture, load_state, state
+from conftest import fixture, load_state, state, open_settings
 
 
 def set_profile(page, **p):
-    page.click("[data-screen=settings]")
+    open_settings(page, "profil")
     page.fill("#pf-prenom", "Test")
     page.fill("#pf-age", "30")
     for k, v in p.items():

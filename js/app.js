@@ -147,15 +147,20 @@ $('today').addEventListener('click', (e) => {
   const ct = e.target.closest('[data-counter]');
   if (ct) {
     const k = ct.dataset.counter,
-      l = logFor(selectedDate);
-    l[k] = Math.max(0, num(l[k]) + num(ct.dataset.delta));
+      d = selectedDate,
+      l = logFor(d),
+      before = num(l[k]);
+    l[k] = Math.max(0, before + num(ct.dataset.delta));
     save();
     renderToday();
+    // boutons du haut (+ Eau, + Tétée) : on montre ce qui a changé, et on peut annuler un appui de trop
+    if (ct.closest('.quick-row')) toast(counterMsg(k, before, l, d), () => undoCounter(d, k, before));
     return;
   }
   if (e.target.closest('[data-goto]')) {
     const g = e.target.closest('[data-goto]');
     goto(g.dataset.goto);
+    if (g.dataset.sub) openSettingsPage(g.dataset.sub);
     if (g.dataset.week) {
       viewWeek = g.dataset.week;
       renderMenus();
@@ -633,3 +638,33 @@ renderAll();
 if (isNewUser()) showOnboarding();
 loadPhotos();
 if (syncOn()) setTimeout(() => syncAll(false), 1500);
+function counterMsg(k, before, l, d) {
+  const after = num(l[k]),
+    jour = d === todayISO() ? 'aujourd’hui' : 'ce jour-là';
+  if (k === 'water') {
+    const goal = num(data.settings.waterGoal);
+    if (goal && before < goal && after >= goal) return `Objectif d’eau atteint : ${litres(goal)} L`;
+    return goal ? `${litres(after)} L sur ${litres(goal)} L ${jour}` : `${litres(after)} L d’eau ${jour}`;
+  }
+  if (k.startsWith('feeds')) return `Tétée notée · ${num(l.feedsDay) + num(l.feedsNight)} ${jour}`;
+  return 'Ajouté.';
+}
+function undoCounter(d, k, before) {
+  logFor(d)[k] = before;
+  save();
+  renderToday();
+}
+// Réglages : une ligne ouvre sa page ; « ‹ Réglages » ou le bouton Retour du téléphone ramène à la liste
+$('settings').addEventListener('click', (e) => {
+  const r = e.target.closest('[data-sub]');
+  if (r && r.closest('#setList')) openSettingsPage(r.dataset.sub);
+  if (e.target.closest('#setBack')) {
+    if (history.state?.set) history.back();
+    else closeSettingsPage();
+  }
+  if (e.target.closest('[data-diag-copy]')) $('diagCopy').click();
+});
+window.addEventListener('popstate', (e) => {
+  if (e.state?.set && $('settings').classList.contains('active')) openSettingsPage(e.state.set, false);
+  else closeSettingsPage();
+});

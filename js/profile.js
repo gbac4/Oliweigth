@@ -280,7 +280,7 @@ function profileBanners() {
         'info',
         'user',
         'Complète ton profil pour des menus adaptés.',
-        '<button data-goto="settings">Ouvrir mon profil</button>',
+        '<button data-goto="settings" data-sub="profil">Ouvrir mon profil</button>',
       ),
     );
   if (p) profileWarnings(p).forEach((x) => b.push(banner('', 'info', esc(x))));
