@@ -46,6 +46,15 @@ async function gh(path, opts = {}) {
   );
   return res;
 }
+// Erreur GitHub avec sa nature : cle (401/403), repo (404), github (autre)
+function ghFail(res) {
+  return Object.assign(Error(ghError(res)), {
+    kind: res.status === 401 || res.status === 403 ? 'cle' : res.status === 404 ? 'repo' : 'github',
+  });
+}
+function failKind(e) {
+  return e.message === 'Failed to fetch' ? 'reseau' : e.kind || 'autre';
+}
 function ghError(res) {
   if (res.status === 401) return 'Clé refusée : elle est invalide ou expirée.';
   if (res.status === 403)
@@ -73,6 +82,15 @@ function syncStamp() {
     c.lastError ? false : true,
   );
   if (c.lastError) syncStatus('⚠️ ' + c.lastError, false);
+  syncRefresh();
+}
+// L'état change (panne réparée, clé expirée…) : le résumé des Réglages et le bandeau d'Aujourd'hui suivent
+let syncLastState = '';
+function syncRefresh() {
+  const st = syncHealth().state;
+  if (typeof renderSettingsList === 'function' && $('setList')) renderSettingsList();
+  if (syncLastState && st !== syncLastState && typeof renderToday === 'function') renderToday();
+  syncLastState = st;
 }
 function markDirty() {
   if (!syncOn()) return;
@@ -105,12 +123,12 @@ async function pushData(keepalive) {
       const sha = g.ok ? (await g.json()).sha : undefined;
       res = await put(sha);
     }
-    if (!res.ok) throw Error(ghError(res));
+    if (!res.ok) throw ghFail(res);
     const j = await res.json(),
       n = syncCfg();
     n.dataSha = j.content?.sha;
     n.dirty = false;
-    n.lastPush = Date.now();
+    n.lastPush = n.lastOk = Date.now();
     n.lastError = '';
     setSyncCfg(n);
     syncStamp();
@@ -118,6 +136,7 @@ async function pushData(keepalive) {
   } catch (e) {
     const n = syncCfg();
     n.lastError = e.message === 'Failed to fetch' ? 'Pas de connexion internet : nouvel essai plus tard.' : e.message;
+    n.lastErrorKind = failKind(e);
     setSyncCfg(n);
     syncStamp();
     return false;
@@ -135,14 +154,16 @@ async function pullMenus(force) {
     n.lastPull = Date.now();
     if (res.status === 404) {
       n.lastError = '';
+      n.lastOk = Date.now();
       setSyncCfg(n);
       syncStamp();
       return false;
     }
-    if (!res.ok) throw Error(ghError(res));
+    if (!res.ok) throw ghFail(res);
     const j = await res.json();
     if (j.sha === c.menuSha) {
       n.lastError = '';
+      n.lastOk = Date.now();
       setSyncCfg(n);
       syncStamp();
       return false;
@@ -153,6 +174,8 @@ async function pullMenus(force) {
     applyDueWeeks();
     n.menuSha = j.sha;
     n.lastError = '';
+    n.lastOk = Date.now();
+    n.lastMenus = Date.now();
     setSyncCfg(n);
     if (changed) {
       data.meta.menusReviewedAt = new Date().toISOString();
@@ -165,6 +188,7 @@ async function pullMenus(force) {
   } catch (e) {
     const n = syncCfg();
     n.lastError = e.message === 'Failed to fetch' ? 'Pas de connexion internet : nouvel essai plus tard.' : e.message;
+    n.lastErrorKind = failKind(e);
     setSyncCfg(n);
     syncStamp();
     return false;
@@ -275,13 +299,100 @@ async function syncAll(force) {
   }
   await pushData();
 }
+/* État de la synchronisation, pour la page Réglages › Synchronisation et le bandeau d'Aujourd'hui.
+   off : pas configurée · ok : marche · souci : erreur récente (moins de 3 jours) · panne : rien n'est passé depuis 3 jours ou plus */
+const SYNC_PANNE_DAYS = 3;
+function syncHealth(c = syncCfg()) {
+  if (!syncOn()) return {state: 'off'};
+  const ok = c.lastOk || c.lastPush || c.setupAt || 0;
+  if (!c.lastError) return {state: 'ok', ok};
+  const days = ok ? Math.floor((Date.now() - ok) / 864e5) : 0,
+    kind =
+      c.lastErrorKind ||
+      (/Clé refusée|Accès refusé/.test(c.lastError)
+        ? 'cle'
+        : /internet/.test(c.lastError)
+          ? 'reseau'
+          : /introuvable/.test(c.lastError)
+            ? 'repo'
+            : 'autre');
+  return {state: days >= SYNC_PANNE_DAYS ? 'panne' : 'souci', ok, days, kind};
+}
+function syncWhen(t) {
+  if (!t) return 'jamais';
+  const d = new Date(t),
+    h = `${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`,
+    iso = localDate(d);
+  if (iso === todayISO()) return 'aujourd’hui à ' + h;
+  if (iso === shiftDate(todayISO(), -1)) return 'hier à ' + h;
+  return 'le ' + d.toLocaleDateString('fr-FR', {day: 'numeric', month: 'short'}) + ' à ' + h;
+}
+function syncSummary(h = syncHealth()) {
+  if (h.state === 'off') return 'Pas configurée';
+  if (h.state === 'panne') return `En panne depuis ${h.days} jours`;
+  return 'Connectée · dernier envoi ' + syncWhen(syncCfg().lastPush);
+}
+const PANNE_TEXT = {
+  cle: [
+    'Ta clé a probablement expiré.',
+    ['Demande une nouvelle clé à Bertrand.', 'Colle-la ci-dessous, puis touche « Enregistrer et tester ».'],
+  ],
+  reseau: [
+    'Ton téléphone n’arrive pas à joindre ton espace privé.',
+    ['Vérifie le Wi-Fi ou les données mobiles.', 'Puis touche « Synchroniser maintenant ».'],
+  ],
+  repo: [
+    'Ton espace privé est introuvable.',
+    ['Copie le diagnostic ci-dessous.', 'Envoie-le à Bertrand : il vérifiera le nom et l’accès.'],
+  ],
+  autre: [
+    'GitHub refuse l’envoi.',
+    ['Touche « Synchroniser maintenant ».', 'Si ça ne passe toujours pas, copie le diagnostic pour Bertrand.'],
+  ],
+};
+let syncEditing = false;
 function renderSync() {
-  const c = syncCfg();
+  const c = syncCfg(),
+    h = syncHealth(c),
+    ask = h.state === 'off' || syncEditing || (h.state === 'panne' && h.kind === 'cle');
   $('syncOwner').value = c.owner || '';
   $('syncRepo').value = c.repo || 'oliweight-data';
   $('syncToken').value = c.token ? '••••••••••' : '';
+  if (h.state === 'panne' && h.kind === 'cle' && !syncEditing) $('syncToken').value = '';
+  let panel = '';
+  if (h.state === 'panne') {
+    const [why, steps] = PANNE_TEXT[h.kind] || PANNE_TEXT.autre;
+    panel = `${banner('', 'alert', `<b>Plus d’envoi depuis ${h.days} jours</b><br>${esc(why)} Tes données sont en sécurité sur ce téléphone, rien n’est perdu.`)}<ol class="sync-steps">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
+  } else if (h.state !== 'off') {
+    panel = `<div class="sync-card"><div class="sync-on"><span class="sync-dot" aria-hidden="true"></span><b>Connectée</b></div><div class="small muted">Espace privé : ${esc(c.repo)}</div>
+      <dl class="sync-dl"><dt>Dernier envoi</dt><dd>${esc(syncWhen(c.lastPush))}</dd><dt>Menus vérifiés</dt><dd>${esc(syncWhen(c.lastPull))}</dd></dl></div>
+      <p class="small muted">Rien à faire de ton côté : chaque changement est envoyé, et les nouveaux menus arrivent tout seuls.${syncEditing ? '' : ' Les champs de connexion réapparaissent seulement si tu changes la clé.'}</p>`;
+  }
+  $('syncPanel').innerHTML = panel;
+  $('syncForm').classList.toggle('hidden', !ask);
+  // en panne de clé : seul le champ de la clé ; le compte et le repo ne changent pas
+  const keyOnly = h.state === 'panne' && h.kind === 'cle' && !syncEditing;
+  $('syncOwnerF').classList.toggle('hidden', keyOnly);
+  $('syncRepoF').classList.toggle('hidden', keyOnly);
+  $('syncIntro').classList.toggle('hidden', h.state !== 'off');
+  $('syncCancel').classList.toggle('hidden', !syncEditing);
+  $('syncActions').classList.toggle('hidden', h.state === 'off' || keyOnly || syncEditing);
+  $('syncChange').classList.toggle('hidden', syncEditing || h.state === 'panne');
+  $('syncLinks').classList.toggle('hidden', h.state === 'off');
   syncStamp();
+  if (h.state === 'panne') syncStatus(`Espace privé : ${c.repo} · dernier envoi réussi ${syncWhen(h.ok)}`);
+  else if (h.state === 'ok') syncStatus(c.dirty ? 'Envoi en attente…' : '');
 }
+$('syncChange').addEventListener('click', () => {
+  syncEditing = true;
+  renderSync();
+  $('syncToken').value = '';
+  $('syncToken').focus();
+});
+$('syncCancel').addEventListener('click', () => {
+  syncEditing = false;
+  renderSync();
+});
 $('syncSave').addEventListener('click', async () => {
   const c = syncCfg(),
     owner = $('syncOwner').value.trim(),
@@ -305,11 +416,13 @@ $('syncSave').addEventListener('click', async () => {
     menuSha: undefined,
     dirty: true,
     lastError: '',
+    lastErrorKind: '',
+    setupAt: c.setupAt || Date.now(),
   });
   syncStatus('Test de la connexion…');
   try {
     const r = await gh('');
-    if (!r.ok) throw Error(ghError(r));
+    if (!r.ok) throw ghFail(r);
     const info = await r.json();
     if (!info.private) {
       const n = syncCfg();
@@ -322,9 +435,15 @@ $('syncSave').addEventListener('click', async () => {
       );
       return;
     }
+    const ok = syncCfg();
+    ok.lastOk = Date.now();
+    setSyncCfg(ok);
     syncStatus('Connexion réussie, premier envoi…');
     await syncAll(true);
+    syncEditing = false;
     renderSync();
+    renderSettingsList();
+    renderToday();
     toast('Synchronisation activée.');
   } catch (e) {
     syncStatus('⚠️ ' + (e.message === 'Failed to fetch' ? 'Pas de connexion internet.' : e.message), false);
@@ -337,6 +456,8 @@ $('syncNow').addEventListener('click', async () => {
   }
   syncStatus('Synchronisation…');
   await syncAll(true);
+  renderSync();
+  renderToday();
   toast(syncCfg().lastError ? 'Échec de la synchronisation.' : 'Synchronisé.');
 });
 $('syncOff').addEventListener('click', () => {
@@ -344,7 +465,10 @@ $('syncOff').addEventListener('click', () => {
   try {
     localStorage.removeItem(SYNC_KEY);
   } catch (e) {}
+  syncEditing = false;
   renderSync();
+  renderSettingsList();
+  renderToday();
   toast('Synchronisation désactivée.');
 });
 document.addEventListener('visibilitychange', () => {

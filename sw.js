@@ -1,8 +1,12 @@
 // OliWeight — service worker
 // Change VERSION à chaque mise en ligne : les téléphones récupèrent alors la nouvelle version.
 // Seulement nos propres caches : une autre app du même domaine (la bêta) garde les siens.
+// Règle (v3.19.1) : la page et ses scripts viennent toujours du MÊME cache, donc de la même version.
+// Avant, la page venait du réseau et les scripts du cache : à la 1re ouverture après une mise à jour,
+// nouvelle page + anciens scripts (Réglages ne répondait plus). La nouvelle version s'installe en
+// arrière-plan, puis l'app se recharge une fois (js/app.js, « controllerchange »).
 const CACHE_PREFIX = 'oliweight-v';
-const VERSION = 'oliweight-v3.18.0';
+const VERSION = 'oliweight-v3.19.1';
 const CORE = [
   './',
   './index.html',
@@ -42,7 +46,11 @@ const CORE = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(CORE)));
+  // cache: 'reload' : fichiers pris sur le serveur, jamais dans le cache HTTP du navigateur
+  // (GitHub Pages autorise 10 minutes de cache : deux mises en ligne rapprochées donnaient d'anciens fichiers)
+  event.waitUntil(
+    caches.open(VERSION).then((cache) => cache.addAll(CORE.map((u) => new Request(u, {cache: 'reload'})))),
+  );
   self.skipWaiting();
 });
 
@@ -61,32 +69,28 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
-  // Pages : réseau d'abord (pour recevoir les mises à jour), cache si hors ligne
+  // Page : celle de CETTE version, comme les scripts. Les mises à jour arrivent par un nouveau service worker.
   if (req.mode === 'navigate' || req.destination === 'document') {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(VERSION).then((c) => c.put('./index.html', copy));
-          return res;
-        })
-        .catch(() => caches.match('./index.html')),
+      caches
+        .open(VERSION)
+        .then((c) => c.match('./index.html'))
+        .then((cached) => cached || fetch(req)),
     );
     return;
   }
 
-  // Autres fichiers : cache d'abord, puis réseau
+  // Autres fichiers : cache de cette version d'abord, puis réseau (photos de la banque, base d'aliments)
   event.respondWith(
-    caches.match(req).then(
-      (cached) =>
-        cached ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
+    caches.open(VERSION).then((c) =>
+      c.match(req).then(
+        (cached) =>
+          cached ||
+          fetch(req).then((res) => {
+            if (res.ok) c.put(req, res.clone());
+            return res;
+          }),
+      ),
     ),
   );
 });

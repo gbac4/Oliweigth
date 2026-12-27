@@ -1,5 +1,5 @@
 """Semaines de menus, échanges de jours, bascule du lundi, liste de courses."""
-from conftest import fixture, load_state, state
+from conftest import fixture, load_state, state, open_settings
 
 
 def test_week_chips_and_shopping(page):
@@ -45,7 +45,7 @@ def test_import_cycle_file_respects_rev(page, tmp_path):
     cyc["weeks"][0]["meals"]["S2A"]["nom"] = "Poulet révisé"
     f = tmp_path / "cycle.json"
     f.write_text(__import__("json").dumps(cyc), encoding="utf-8")
-    page.click("[data-screen=settings]")
+    open_settings(page, "menus")
     page.set_input_files("#menuImport", str(f))
     page.click("#importMenu")
     page.wait_for_timeout(300)

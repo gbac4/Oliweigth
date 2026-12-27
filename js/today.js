@@ -55,7 +55,7 @@ function renderRing() {
     [x2, y2] = ang(Math.min(minFrac, 1));
   $('kcalRing').innerHTML =
     `<div class="ring-wrap"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="16"/><circle cx="100" cy="100" r="${R}" fill="none" stroke="${over ? 'var(--warn)' : 'var(--brand)'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - frac)}" style="transition:stroke-dashoffset .6s ease"/>${minFrac < 1 ? `<line x1="${100 + (R - 12) * Math.cos(minFrac * 2 * Math.PI)}" y1="${100 + (R - 12) * Math.sin(minFrac * 2 * Math.PI)}" x2="${100 + (R + 12) * Math.cos(minFrac * 2 * Math.PI)}" y2="${100 + (R + 12) * Math.sin(minFrac * 2 * Math.PI)}" stroke="var(--text)" stroke-width="2.5" stroke-linecap="round"/>` : ''}</svg><div class="ring-center"><strong>${fmtK(k)}</strong><span>/ ${fmtK(lim)} kcal</span><span>mangées</span></div></div>
- <div class="ring-side"><div class="ring-state" style="color:${cls}">${esc(state)}</div><div class="row wrap" style="gap:6px"><span class="chip">${mealsDone(data.logs[d] || {})}/${activeSlots(d).length} repas</span><span class="chip">${fr(num(data.logs[d]?.water) / 1000)} L d’eau</span></div>
+ <div class="ring-side"><div class="ring-state" style="color:${cls}">${esc(state)}</div><div class="row wrap" style="gap:6px"><span class="chip">${mealsDone(data.logs[d] || {})}/${activeSlots(d).length} repas</span><span class="chip">${litres(data.logs[d]?.water)} L d’eau</span></div>
  <div class="small muted">Minimum ${fmtK(kcalMin())} · prévu ≈ ${fmtK(plan)}</div>${unknown ? `<div class="small muted" style="margin-top:6px">${unknown} repas remplacé${unknown > 1 ? 's' : ''} sans calories : ajoute une estimation pour un total juste.</div>` : ''}</div>`;
   $('kcalRing').setAttribute('aria-label', `${fmtK(k)} calories mangées sur une limite de ${fmtK(lim)}. ${state}`);
 }
@@ -82,7 +82,7 @@ function renderToday() {
         ? `Bonjour ${pr.prenom}`
         : 'Aujourd’hui'
       : fmtDate(selectedDate, {weekday: 'long', day: 'numeric'});
-  $('waterSum').textContent = `${fr(num(l.water) / 1000)} L · ${num(l.steps).toLocaleString('fr-FR')} pas`;
+  $('waterSum').textContent = `${litres(l.water)} L · ${num(l.steps).toLocaleString('fr-FR')} pas`;
   $('feedsSum').textContent = `${num(l.feedsDay) + num(l.feedsNight)} tétées`;
   $('moodSum').textContent = l.energy ? `énergie ${l.energy}/5` : '';
   $('extrasSum').textContent = (l.extras || []).length ? `${l.extras.length} · ≈ ${fmtK(extrasKcal(l))} kcal` : '';
@@ -196,8 +196,20 @@ function renderToday() {
       ),
     );
   const daysLogged = Object.keys(data.logs).length,
-    lb = data.meta.lastBackup;
-  if (daysLogged >= 7 && (!lb || Date.now() - new Date(lb).getTime() > 7 * 864e5))
+    lb = data.meta.lastBackup,
+    sh = typeof syncHealth === 'function' ? syncHealth() : {state: 'off'};
+  // synchronisation en panne depuis 3 jours : un bandeau pour réparer, à la place du rappel de sauvegarde
+  if (sh.state === 'panne')
+    b.push(
+      banner(
+        '',
+        'alert',
+        `La synchronisation ne marche plus depuis ${sh.days} jours. Rien n’est perdu : tes données sont sur ce téléphone.`,
+        '<button data-goto="settings" data-sub="synchro">Réparer</button>',
+      ),
+    );
+  // avec la synchronisation, le suivi part tout seul : le rappel de sauvegarde ne sert plus
+  else if (sh.state === 'off' && daysLogged >= 7 && (!lb || Date.now() - new Date(lb).getTime() > 7 * 864e5))
     b.push(
       banner(
         '',

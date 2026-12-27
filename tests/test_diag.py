@@ -33,7 +33,7 @@ def test_repeated_error_is_counted_and_capped(page):
 
 def test_settings_card_and_clear(page):
     load_state(page, base(allaitement=False))
-    page.evaluate("diagLog('x', 'a.js:1:1'); goto('settings'); renderSettings()")
+    page.evaluate("diagLog('x', 'a.js:1:1'); goto('settings'); renderSettings(); openSettingsPage('probleme')")
     assert "1 erreur" in page.inner_text("#diagInfo")
     page.click("#diagClear")
     assert "Aucune erreur" in page.inner_text("#diagInfo")

@@ -2,6 +2,15 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.19.1 — 2026-12-27 (nouveau style, étape 2 : Réglages et Synchronisation ; mises à jour fiables)
+- Correctif des mises à jour : à la première ouverture après une mise à jour, le téléphone prenait la nouvelle page avec les anciens scripts gardés en cache (dans la bêta 3.19.0, les lignes de Réglages ne répondaient plus jusqu’à la 2e ouverture). Si deux versions sortaient à moins de 10 minutes d’intervalle, il pouvait même rester sur les anciens scripts. Maintenant, la page et ses scripts viennent toujours de la même version ; la nouvelle version s’installe en arrière-plan avec des fichiers pris sur le serveur, puis l’app se recharge une seule fois (jamais pendant une saisie), revient sur le même écran et affiche « OliWeight est à jour (version …) ». Les mises à jour sont aussi cherchées quand on revient dans l’app depuis les apps récentes (au plus toutes les 30 minutes).
+- Réglages devient une liste en 4 groupes : Mon profil, Objectifs et rappels, Suivi et avis, Mes données. Sous chaque ligne, l’essentiel (« Frida · 32 ans · Viser 60 kg », « Pesée le jeudi · cuisine fermée à 21 h · eau 2 000 ml », « Connectée · dernier envoi aujourd’hui à 9 h 12 »). Toucher une ligne ouvre sa page ; « ‹ Réglages » ou le bouton Retour du téléphone ramène à la liste.
+- Synchronisation connectée : plus de champs à l’écran. On voit « Connectée », l’espace privé, le dernier envoi et la dernière vérification des menus, avec « Synchroniser maintenant » et « Changer la clé » (les champs reviennent seulement à ce moment-là).
+- Synchronisation en panne (rien n’est passé depuis 3 jours) : une alerte dit ce qui se passe et quoi faire. Clé expirée : demander une nouvelle clé à Bertrand, la coller, « Enregistrer et tester » (seul le champ de la clé s’affiche). Sans connexion, espace introuvable : les étapes changent selon le cas. Un bandeau « Réparer » apparaît aussi sur Aujourd’hui.
+- Le rappel « Pas de sauvegarde depuis plus de 7 jours » ne s’affiche plus quand la synchronisation est active : le suivi part déjà tout seul. Le texte en bas de Réglages le dit aussi.
+- Aujourd’hui : après « + Eau », un message montre le total (« 0,5 L sur 2 L aujourd’hui », « Objectif d’eau atteint ») avec « Annuler » pour un appui de trop. Même chose pour « + Tétée ». L’eau s’affiche au centilitre près (0,75 L au lieu de 0,8 L), le même chiffre dans le cercle, le volet et le message.
+- Plus d’émojis dans les pages de Réglages.
+
 ## 3.18.0 — 2026-12-27 (nouveau style, étape 1 : Aujourd’hui, Menus, Recettes)
 - Nouvelles couleurs : fond ivoire, cartes blanches, vert sauge pour l’information, vert forêt pour les actions, sable pour ce qui demande ton attention. Police du téléphone, grands titres plus légers, titres de section en petites étiquettes vertes. Le mode sombre suit.
 - Icônes au trait dans la barre du bas et dans les bandeaux d’Aujourd’hui (plus d’émojis). La Pesée garde sa balance, dessinée au trait. Boutons arrondis.

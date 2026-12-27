@@ -1,5 +1,5 @@
 """Fiche #2 : profil modifiable et écran de premier lancement."""
-from conftest import fixture, load_state, state
+from conftest import fixture, load_state, state, open_settings
 
 
 def new_phone(page):
@@ -51,7 +51,7 @@ def test_existing_user_gets_partial_profile_and_banner(page):
 
 def test_profile_edit_in_settings_and_summary(page):
     load_state(page, fixture("backup-v2.0.3.json"))
-    page.click("[data-screen=settings]")
+    open_settings(page, "profil")
     page.fill("#pf-prenom", "Test")
     page.fill("#pf-age", "30")
     page.check("[data-pf=sante][value=anemie]")

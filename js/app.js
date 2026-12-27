@@ -147,15 +147,20 @@ $('today').addEventListener('click', (e) => {
   const ct = e.target.closest('[data-counter]');
   if (ct) {
     const k = ct.dataset.counter,
-      l = logFor(selectedDate);
-    l[k] = Math.max(0, num(l[k]) + num(ct.dataset.delta));
+      d = selectedDate,
+      l = logFor(d),
+      before = num(l[k]);
+    l[k] = Math.max(0, before + num(ct.dataset.delta));
     save();
     renderToday();
+    // boutons du haut (+ Eau, + Tétée) : on montre ce qui a changé, et on peut annuler un appui de trop
+    if (ct.closest('.quick-row')) toast(counterMsg(k, before, l, d), () => undoCounter(d, k, before));
     return;
   }
   if (e.target.closest('[data-goto]')) {
     const g = e.target.closest('[data-goto]');
     goto(g.dataset.goto);
+    if (g.dataset.sub) openSettingsPage(g.dataset.sub);
     if (g.dataset.week) {
       viewWeek = g.dataset.week;
       renderMenus();
@@ -591,19 +596,49 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('focus', checkDay);
 setInterval(checkDay, 60000);
+/* ---------- Mises à jour ----------
+   La nouvelle version s'installe en arrière-plan ; quand elle prend la main, l'app se recharge UNE fois pour
+   que la page et ses scripts soient de la même version. Jamais pendant une saisie : on attend la fin. */
+const RELOAD_KEY = 'oliweight.reload';
+function typing() {
+  const a = document.activeElement;
+  return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'button';
+}
+function reloadForUpdate() {
+  if (typing() && !document.hidden) {
+    setTimeout(reloadForUpdate, 3000);
+    return;
+  }
+  try {
+    // l'écran ouvert est gardé : la testeuse retrouve sa page après le rechargement
+    sessionStorage.setItem(RELOAD_KEY, document.querySelector('.screen.active')?.id || 'today');
+  } catch (e) {}
+  location.reload();
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  let reg = null,
+    lastCheck = Date.now();
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('./sw.js')
-      .then((r) => r.update())
+      .then((r) => {
+        reg = r;
+        return r.update();
+      })
       .catch((e) => console.warn('SW non enregistré', e));
   });
-  let reloaded = false;
+  // l'app reprise depuis les apps récentes n'est pas « rouverte » : on vérifie aussi au retour (au plus toutes les 30 min)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !reg || Date.now() - lastCheck < 30 * 60e3) return;
+    lastCheck = Date.now();
+    reg.update().catch(() => {});
+  });
+  let reloading = false;
   const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloaded || !hadController) return;
-    reloaded = true;
-    toast('OliWeight a été mis à jour.');
+    if (reloading || !hadController) return; // premier lancement : rien à recharger
+    reloading = true;
+    reloadForUpdate();
   });
 }
 /* ---------- Démarrage ---------- */
@@ -631,5 +666,47 @@ $('profileSave').addEventListener('click', () => {
 });
 renderAll();
 if (isNewUser()) showOnboarding();
+else {
+  // retour après une mise à jour : même écran qu'avant, et on le dit
+  let back = null;
+  try {
+    back = sessionStorage.getItem(RELOAD_KEY);
+    sessionStorage.removeItem(RELOAD_KEY);
+  } catch (e) {}
+  if (back) {
+    if ($(back)?.classList.contains('screen')) goto(back);
+    setTimeout(() => toast(`OliWeight est à jour (version ${APP_VERSION}).`), 400);
+  }
+}
 loadPhotos();
 if (syncOn()) setTimeout(() => syncAll(false), 1500);
+function counterMsg(k, before, l, d) {
+  const after = num(l[k]),
+    jour = d === todayISO() ? 'aujourd’hui' : 'ce jour-là';
+  if (k === 'water') {
+    const goal = num(data.settings.waterGoal);
+    if (goal && before < goal && after >= goal) return `Objectif d’eau atteint : ${litres(goal)} L`;
+    return goal ? `${litres(after)} L sur ${litres(goal)} L ${jour}` : `${litres(after)} L d’eau ${jour}`;
+  }
+  if (k.startsWith('feeds')) return `Tétée notée · ${num(l.feedsDay) + num(l.feedsNight)} ${jour}`;
+  return 'Ajouté.';
+}
+function undoCounter(d, k, before) {
+  logFor(d)[k] = before;
+  save();
+  renderToday();
+}
+// Réglages : une ligne ouvre sa page ; « ‹ Réglages » ou le bouton Retour du téléphone ramène à la liste
+$('settings').addEventListener('click', (e) => {
+  const r = e.target.closest('[data-sub]');
+  if (r && r.closest('#setList')) openSettingsPage(r.dataset.sub);
+  if (e.target.closest('#setBack')) {
+    if (history.state?.set) history.back();
+    else closeSettingsPage();
+  }
+  if (e.target.closest('[data-diag-copy]')) $('diagCopy').click();
+});
+window.addEventListener('popstate', (e) => {
+  if (e.state?.set && $('settings').classList.contains('active')) openSettingsPage(e.state.set, false);
+  else closeSettingsPage();
+});
