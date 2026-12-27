@@ -1799,3 +1799,35 @@ details.fold[open] > summary::after {
   border-radius: 12px;
   background: var(--bg);
 }
+/* ---------- v3.23 : glisser entre les écrans ---------- */
+html,
+body {
+  overscroll-behavior-x: none;
+}
+main {
+  overflow-x: clip;
+}
+.slide-next {
+  animation: slide-next 0.2s ease-out;
+}
+.slide-prev {
+  animation: slide-prev 0.2s ease-out;
+}
+@keyframes slide-next {
+  from {
+    transform: translateX(72px);
+    opacity: 0.2;
+  }
+}
+@keyframes slide-prev {
+  from {
+    transform: translateX(-72px);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-next,
+  .slide-prev {
+    animation: none;
+  }
+}
