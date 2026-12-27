@@ -368,6 +368,32 @@ function applyPatches(d) {
   });
   return changed;
 }
+/* ---------- Surnoms des plats (v3.20) ----------
+   La personne renomme un plat pour l'affichage (« Pâté chinois » → « Hachis parmentier ») : le surnom vaut partout
+   et pour toujours (nouvelles semaines, menus reçus), mais le nom d'origine reste la clé de tout le reste
+   (indispensables, plats à assembler, cuissons longues, photos, familles de « Ma semaine type »). */
+const SURNOM_MAX = 60;
+// data.surnoms : { clé du nom d'origine : {s: surnom, o: nom d'origine tel qu'écrit} }
+function surnomOf(nom) {
+  const k = nrm(nom);
+  return (k && data?.surnoms?.[k]?.s) || '';
+}
+function mealName(m) {
+  return m ? surnomOf(m.nom) || m.nom || '' : '';
+}
+function setSurnom(nom, value) {
+  const k = nrm(nom),
+    v = String(value || '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, SURNOM_MAX);
+  if (!k) return false;
+  data.surnoms = data.surnoms || {};
+  if (!v || nrm(v) === k) delete data.surnoms[k];
+  else data.surnoms[k] = {s: v, o: String(nom).trim()};
+  if (!Object.keys(data.surnoms).length) delete data.surnoms;
+  return true;
+}
 function load() {
   try {
     const raw = localStorage.getItem(KEY);

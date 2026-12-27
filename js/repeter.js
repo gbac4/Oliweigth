@@ -136,7 +136,7 @@ function repSummary(res, kind) {
   else
     res.done.forEach((x) =>
       lines.push(
-        `${mealOfWeek(res.target, x.code).nom} (${SLOT_LABEL[x.slot]}) : ${names(x.days)}, ${x.days.length} jours.`,
+        `${mealName(mealOfWeek(res.target, x.code))} (${SLOT_LABEL[x.slot]}) : ${names(x.days)}, ${x.days.length} jours.`,
       ),
     );
   res.done
@@ -146,8 +146,8 @@ function repSummary(res, kind) {
         late = x.days.slice(FRIDGE_DAYS);
       lines.push(
         conservOf(m) === 'congele'
-          ? `🧊 ${m.nom} : les portions de ${names(late)} iront au congélateur, partie cuite seulement (au-delà de ${FRIDGE_DAYS} jours au frigo). L'app te le rappellera.`
-          : `🥗 ${m.nom} : prépare la base cuite d'avance et ajoute la salade ou les crudités le jour même. L'app te le rappellera.`,
+          ? `🧊 ${mealName(m)} : les portions de ${names(late)} iront au congélateur, partie cuite seulement (au-delà de ${FRIDGE_DAYS} jours au frigo). L'app te le rappellera.`
+          : `🥗 ${mealName(m)} : prépare la base cuite d'avance et ajoute la salade ou les crudités le jour même. L'app te le rappellera.`,
       );
     });
   if (res.issues.length) lines.push(`⚠️ « Ma semaine type » : ${res.issues.join(', ')}.`);
@@ -256,7 +256,7 @@ function repReminders(today = todayISO()) {
                   ? `<br>🧊 Congèle dès qu’elles ont refroidi les portions de ${listFr(late.map((d) => fmtDate(d, {weekday: 'long'})))} (la partie cuite ; crudités et pain le jour même).`
                   : `<br>🥗 Garde au frigo la base des ${FRIDGE_DAYS} premiers jours, congèle le reste. Ajoute la salade ou les crudités le jour même.`;
           out.push(
-            `<div class="alert info banner">${ico('bowl')}<div class="banner-body"><b>${esc(m.nom)}</b> : ${days.length} jours (${dates.map((d) => fmtDate(d, {weekday: 'short'})).join(', ')}). Pour ${days.length} jours, prépare : ${esc(total)} Partage en ${days.length} portions égales.${keep}<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(cookKey)}">C’est noté</button></div></div></div>`,
+            `<div class="alert info banner">${ico('bowl')}<div class="banner-body"><b>${esc(mealName(m))}</b> : ${days.length} jours (${dates.map((d) => fmtDate(d, {weekday: 'short'})).join(', ')}). Pour ${days.length} jours, prépare : ${esc(total)} Partage en ${days.length} portions égales.${keep}<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(cookKey)}">C’est noté</button></div></div></div>`,
           );
         }
         // la veille d'une portion congelée : la sortir
@@ -264,7 +264,7 @@ function repReminders(today = todayISO()) {
           const k = `${id}-${slot}-${d}-thaw`;
           if (today === shiftDate(d, -1) && !seen[k])
             out.push(
-              `<div class="alert info banner">${ico('info')}<div class="banner-body">Sors du congélateur la portion de demain (${esc(m.nom)}) et mets-la au frigo.<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(k)}">C’est fait</button></div></div></div>`,
+              `<div class="alert info banner">${ico('info')}<div class="banner-body">Sors du congélateur la portion de demain (${esc(mealName(m))}) et mets-la au frigo.<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(k)}">C’est fait</button></div></div></div>`,
             );
         });
       }),

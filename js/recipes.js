@@ -392,7 +392,7 @@ function filteredRecipes() {
       (!f.cuisine || r.cuisine === f.cuisine) &&
       (!f.budget || r.budget === f.budget) &&
       (!f.temps || r.temps === f.temps) &&
-      (!q || r.text.includes(q)) &&
+      (!q || r.text.includes(q) || nrm(surnomOf(r.nom)).includes(q)) &&
       (!f.compat || isCompatible(r, ex)),
   );
 }
@@ -426,9 +426,9 @@ function renderRecipes() {
       .map(
         (
           r,
-        ) => `<details class="day-panel rec-panel"><summary>${mealThumb(r)}<span class="dp-txt"><b>${esc(r.nom)}</b><span class="dp-meta">≈ ${fmtK(r.kcal)} kcal · ${esc(MOMENTS[r.moment])}</span></span></summary><div class="day-content">
+        ) => `<details class="day-panel rec-panel"><summary>${mealThumb(r)}<span class="dp-txt"><b>${esc(mealName(r))}</b><span class="dp-meta">≈ ${fmtK(r.kcal)} kcal · ${esc(MOMENTS[r.moment])}</span></span></summary><div class="day-content">
         <div class="row wrap" style="gap:6px;margin-bottom:6px"><span class="pill">${esc(MOMENTS[r.moment])}</span><span class="pill">${esc(CUISINES[r.cuisine])}</span><span class="pill">${esc(BUDGETS[r.budget])}</span><span class="pill">${esc(TEMPS[r.temps])}</span></div>
-        ${r.tags.length ? `<div class="small muted">Contient / repère : ${esc(r.tags.map((t) => TAGS[t][1]).join(', '))}</div>` : ''}
+        ${renameHTML(r)}${r.tags.length ? `<div class="small muted">Contient / repère : ${esc(r.tags.map((t) => TAGS[t][1]).join(', '))}</div>` : ''}
         ${photoBlock(r)}<div class="meal-detail">${esc(r.details || '')}</div>${r.custom ? portionCalcHTML(r.code) : ''}</div></details>`,
       )
       .join('') || '<div class="empty">Aucune recette ne correspond à ces filtres.</div>';

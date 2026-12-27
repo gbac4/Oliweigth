@@ -268,7 +268,7 @@ $('weekChips').addEventListener('click', (e) => {
   renderMenus();
 });
 $('menuDays').addEventListener('change', (e) => {
-  const key = e.target.dataset.menuName || e.target.dataset.menuDetails;
+  const key = e.target.dataset.menuDetails;
   if (!key) return;
   const [day, slot] = key.split('-'),
     code = (vPlan()[day] || [])[Number(slot)];
@@ -276,8 +276,7 @@ $('menuDays').addEventListener('change', (e) => {
   const w = viewObj(),
     store = w ? w.meals : data.meals;
   store[code] = {...vMeal(code), ...(store[code] || {})};
-  if (e.target.dataset.menuName) store[code].nom = e.target.value;
-  else store[code].details = e.target.value;
+  store[code].details = e.target.value;
   save();
   toast('Repas ' + code + ' modifié.');
 });
@@ -766,4 +765,43 @@ $('settings').addEventListener('click', (e) => {
 window.addEventListener('popstate', (e) => {
   if (e.state?.set && $('settings').classList.contains('active')) openSettingsPage(e.state.set, false);
   else closeSettingsPage();
+});
+// Surnom d'un plat : ouvrir, enregistrer, annuler, remettre le nom d'origine (Aujourd'hui, Menus, Recettes)
+document.addEventListener('click', (e) => {
+  const box = e.target.closest('[data-rename]');
+  if (!box) return;
+  const nom = box.dataset.rename;
+  if (e.target.closest('[data-rename-open]')) {
+    e.preventDefault();
+    box.innerHTML = renameFormHTML(nom);
+    box.classList.add('open');
+    const inp = box.querySelector('[data-rename-in]');
+    inp.focus();
+    inp.select();
+    return;
+  }
+  if (e.target.closest('[data-rename-cancel]')) {
+    box.outerHTML = renameHTML({nom});
+    return;
+  }
+  const reset = e.target.closest('[data-rename-reset]');
+  if (reset || e.target.closest('[data-rename-save]')) {
+    setSurnom(nom, reset ? '' : box.querySelector('[data-rename-in]').value);
+    save();
+    renderAll();
+    if ($('menuRecipes') && !$('menuRecipes').classList.contains('hidden')) renderRecipes();
+    toast(reset ? 'Nom d’origine remis.' : 'Nom changé partout. La recette et les calories ne changent pas.');
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (!e.target.matches?.('[data-rename-in]')) return;
+  if (e.key === 'Enter') e.target.closest('[data-rename]').querySelector('[data-rename-save]').click();
+  if (e.key === 'Escape') e.target.closest('[data-rename]').querySelector('[data-rename-cancel]').click();
+});
+// Courses : « +3 » déplie la liste complète des plats (sans cocher l'article)
+$('shopList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-uses-more]');
+  if (!b) return;
+  e.preventDefault();
+  b.closest('.shop-uses').classList.add('all');
 });

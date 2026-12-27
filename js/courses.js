@@ -226,7 +226,7 @@ function adaptWeek(w) {
         days.forEach((x) => done.add(x + '-' + slot));
         const r = pickReplacement(code, m, slot, set, used, fam, rules, days.length);
         if (!r) {
-          kept.push({days, slot, nom: m.nom, miss});
+          kept.push({days, slot, nom: mealName(m), miss});
           continue;
         }
         ensureMeal(r.code);
@@ -241,7 +241,7 @@ function adaptWeek(w) {
           if (f1) fam[f1] = (fam[f1] || 0) - days.length;
           if (f2) fam[f2] = (fam[f2] || 0) + days.length;
         }
-        changes.push({days, slot, from: m.nom, to: r.nom, miss});
+        changes.push({days, slot, from: mealName(m), to: mealName(r), miss});
       }
   if (w === data.current) data.plan = effPlan(data.current);
   // « Ma semaine type » : prévenir (sans bloquer) d'un minimum qui n'est plus atteint à cause de l'adaptation

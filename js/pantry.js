@@ -206,7 +206,7 @@ function ingredientBlock(code, m, slot, baseCode) {
     anySw
       ? `<div class="small" style="margin-top:8px">Calories du repas ajustées : ${swapDelta(v) >= 0 ? '+' : '−'}${fmtK(Math.abs(swapDelta(v)))} kcal. Les ingrédients absents sont ajoutés à tes courses.</div>${
           subs.length
-            ? `<details class="fold" style="margin-top:6px"><summary class="small">Ou changer de plat entier</summary>${subs.map((r) => `<button type="button" class="small-btn" data-take="${esc(r.code)}" style="margin:6px 6px 0 0">${esc(r.nom)} · ${fmtK(r.kcal)} kcal</button>`).join('')}</details>`
+            ? `<details class="fold" style="margin-top:6px"><summary class="small">Ou changer de plat entier</summary>${subs.map((r) => `<button type="button" class="small-btn" data-take="${esc(r.code)}" style="margin:6px 6px 0 0">${esc(mealName(r))} · ${fmtK(r.kcal)} kcal</button>`).join('')}</details>`
             : ''
         }`
       : ''
@@ -222,6 +222,15 @@ function shopRows() {
     });
   return items;
 }
+// Sous chaque article : les plats qui l'utilisent, par leur nom (surnom compris) ; au-delà de 2, « +3 » montre le reste
+function shopUses(i) {
+  const names = [...new Set([...(i.codes || [])].map((c) => mealName(vMeal(c))).filter(Boolean))];
+  if (!names.length) return '';
+  const more = names.length - 2;
+  return more > 0
+    ? `<span class="shop-uses"><span class="uses-short">${esc(names.slice(0, 2).join(' · '))} <button type="button" class="uses-more" data-uses-more aria-label="Voir les ${names.length} plats">+${more}</button></span><span class="uses-all">${esc(names.join(' · '))}</span></span>`
+    : `<span class="shop-uses">${esc(names.join(' · '))}</span>`;
+}
 function renderShop() {
   const rows = shopRows(),
     st = vStart(),
@@ -235,21 +244,19 @@ function renderShop() {
   $('shopCount').textContent = `${toBuy} à acheter`;
   const row = (i) => {
     const on = haveIt(i);
-    return `<div class="shop-line"><label class="shop-item ${on ? 'done' : ''}"><input type="checkbox" data-shop="${esc(i.key)}" data-shop-name="${esc(i.name)}" data-shop-cat="${i.cat}" ${on ? 'checked' : ''}><span>${esc(i.name)}</span>${isStaple(i) ? '<em class="base-tag">base</em>' : ''}<small>${esc([...i.codes].join(' '))}</small></label>${on ? '' : `<button type="button" class="small-btn shop-away" data-unavail="${esc(i.key)}" data-unavail-name="${esc(i.name)}">Pas cette semaine</button>`}</div>`;
+    return `<div class="shop-line"><label class="shop-item ${on ? 'done' : ''}"><input type="checkbox" class="dot-ck" data-shop="${esc(i.key)}" data-shop-name="${esc(i.name)}" data-shop-cat="${i.cat}" ${on ? 'checked' : ''}><span class="shop-txt"><span class="shop-nm">${esc(i.name)}${isStaple(i) ? ' <em class="base-tag">base</em>' : ''}</span>${shopUses(i)}</span></label>${on ? '' : `<button type="button" class="link-btn shop-away" data-unavail="${esc(i.key)}" data-unavail-name="${esc(i.name)}">Pas cette semaine</button>`}</div>`;
   };
   const awayRow = (i) =>
-    `<div class="shop-line"><span class="shop-item done"><s>${esc(i.name)}</s></span><button type="button" class="small-btn" data-reavail="${esc(i.key)}">Je l’aurai finalement</button></div>`;
+    `<div class="shop-line"><span class="shop-item done"><span class="shop-txt"><s class="shop-nm">${esc(i.name)}</s></span></span><button type="button" class="link-btn shop-away" data-reavail="${esc(i.key)}">Je l’aurai finalement</button></div>`;
+  const group = (title, list, cls = '') =>
+    list.length ? `<div class="shop-cat ${cls}">${title}</div><div class="shop-grp">${list.join('')}</div>` : '';
   $('shopList').innerHTML =
-    (miss.length ? `<div class="shop-cat miss-cat">Manquants (${miss.length})</div>${miss.map(row).join('')}` : '') +
+    group(`Manquants (${miss.length})`, miss.map(row), 'miss-cat') +
       Object.entries(CATS)
-        .map(([c, label]) => {
-          const list = rest.filter((i) => i.cat === c);
-          return list.length ? `<div class="shop-cat">${esc(label)}</div>` + list.map(row).join('') : '';
-        })
+        .map(([c, label]) => group(esc(label), rest.filter((i) => i.cat === c).map(row)))
         .join('') +
-      (away.length
-        ? `<div class="shop-cat">Pas cette semaine (${away.length}) : menu adapté</div>${away.map(awayRow).join('')}`
-        : '') || '<div class="empty">Ajoute des ingrédients aux menus pour générer la liste.</div>';
+      group(`Pas cette semaine (${away.length}) : menu adapté`, away.map(awayRow)) ||
+    '<div class="empty">Ajoute des ingrédients aux menus pour générer la liste.</div>';
 }
 function shopText() {
   const rows = shopRows().filter((i) => !haveIt(i) && !isUnavailRow(i.key)),

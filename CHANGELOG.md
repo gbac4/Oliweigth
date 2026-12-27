@@ -2,6 +2,11 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.20.0 — 2026-12-27 (nouveau style, étape 3 : noms des plats et Courses)
+- Renommer un plat : « Renommer ce plat » (crayon) dans un repas ouvert d’Aujourd’hui, dans Menus et dans la fiche d’une recette. Le nouveau nom s’affiche partout (Aujourd’hui, Menus, Courses, Recettes, rappels) et reste d’une semaine à l’autre, même avec de nouveaux menus. Le nom d’origine reste écrit en petit dessous, avec « Remettre le nom d’origine ». Seul le nom change : la recette, les portions et les calories restent les mêmes, et l’app reconnaît toujours le plat (indispensables, plats à assembler, cuissons longues, photo). La recherche des recettes trouve aussi le surnom. Le résumé envoyé à Bertrand liste les surnoms avec leur nom d’origine.
+- Menus : « Modifier le texte » devient « Modifier les détails » (le nom se change avec « Renommer ce plat », qui vaut pour toutes les semaines).
+- Courses : sous chaque article, le nom des plats qui l’utilisent au lieu des codes (P1, D2…) ; au-delà de 2 plats, « +3 » montre la liste complète sans cocher l’article. Une carte par rayon, un rond à cocher comme dans Aujourd’hui, et « Pas cette semaine » en petit lien à droite (toujours facile à toucher).
+
 ## 3.19.2 — 2026-12-27 (Alarmes du soir sur Android)
 - Réglages › Alarmes du soir : sur Android, les boutons ne faisaient rien d’utile (ils téléchargeaient un fichier agenda que l’app Google Agenda ne sait pas ouvrir). Ils ouvrent maintenant Google Agenda sur un nouvel événement déjà rempli : titre, heure choisie dans OliWeight, 10 minutes, tous les jours. Il reste à choisir la notification « Au début de l’événement » et à toucher « Enregistrer » ; la page le dit en 3 étapes. Sur iPhone, rien ne change : le fichier s’ouvre dans le Calendrier d’Apple.
 - Lien de secours « Télécharger le fichier » pour les autres agendas (Samsung Calendrier, Outlook).
