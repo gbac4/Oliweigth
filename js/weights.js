@@ -81,7 +81,51 @@ function goalStats() {
   };
 }
 
+/* ---------- Message après la pesée (v3.21) ----------
+   Seulement quand le poids monte, juste sous la pesée. Une baisse ou un poids stable : rien à dire.
+   hausse  : on rassure (eau, sel, cycle) ;
+   suite   : 3 hausses de suite sur 2 semaines ou plus, ce n'est plus une variation : on regarde ensemble ;
+   rapide  : 2 kg ou plus en 8 jours au plus : ne pas rassurer à tort, repeser et consulter si signes. */
+const RISE_FAST_KG = 2;
+function weighMessage(today = todayISO()) {
+  if (isPaused()) return null; // grossesse ou maladie : aucun poids visé
+  const ws = weightsWithStart(),
+    n = ws.length,
+    last = ws[n - 1];
+  if (n < 2 || last.start || daysBetween(last.date, today) > 7) return null;
+  const rise = (i) => Math.round((num(ws[i].kg) - num(ws[i - 1].kg)) * 10) / 10,
+    diff = rise(n - 1),
+    days = daysBetween(ws[n - 2].date, last.date);
+  if (diff <= 0) return null;
+  const since =
+    days >= 6 && days <= 8 ? 'en une semaine' : `depuis le ${fmtDate(ws[n - 2].date, {day: 'numeric', month: 'long'})}`;
+  if (diff >= RISE_FAST_KG && days <= 8) return {kind: 'rapide', diff, since};
+  if (n >= 4 && rise(n - 2) > 0 && rise(n - 3) > 0 && daysBetween(ws[n - 4].date, last.date) >= 14)
+    return {kind: 'suite', diff, since};
+  return {kind: 'hausse', diff, since};
+}
+function weighMessageHTML() {
+  const m = weighMessage();
+  if (!m) return '';
+  const head = `<b>+${fr(m.diff)} kg ${esc(m.since)}.</b> `;
+  if (m.kind === 'rapide')
+    return banner(
+      '',
+      'alert',
+      `${head}C’est beaucoup en peu de temps. Vérifie le chiffre et repèse-toi demain matin, à jeun. Si tu as aussi les jambes ou le visage gonflés, du mal à respirer ou un fort mal de tête, appelle un médecin sans attendre (811 pour un conseil, 911 si tu respires mal).`,
+    );
+  if (m.kind === 'suite')
+    return banner(
+      '',
+      'info',
+      `<b>3 pesées en hausse.</b> On regarde ensemble ? Envoie ton suivi à Bertrand.`,
+      '<button type="button" data-copy-summary>Copier mon suivi</button>',
+    );
+  return banner('info', 'info', `${head}Ça arrive (eau, sel, cycle) : regarde la tendance sur 3 à 4 semaines.`);
+}
+
 function renderWeights() {
+  $('weighMsg').innerHTML = weighMessageHTML();
   const arr = weightsWithStart();
   $('weightHistory').innerHTML = arr.length
     ? arr

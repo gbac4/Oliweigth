@@ -2,6 +2,10 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.21.0 — 2026-12-27 (nouveau style, étape 4 : message de la pesée)
+- Pesée : un message apparaît juste sous la pesée, seulement quand le poids monte. Une hausse simple : « +0,5 kg en une semaine. Ça arrive (eau, sel, cycle) : regarde la tendance sur 3 à 4 semaines. » Trois hausses de suite, sur au moins 2 semaines : « 3 pesées en hausse. On regarde ensemble ? » avec un bouton pour copier le suivi. Deux kilos ou plus en 8 jours au plus : l’app ne rassure pas, elle demande de se repeser et dit quand appeler un médecin.
+- Aucun message quand le poids baisse ou reste stable, pendant une grossesse ou une pause, ni si la dernière pesée a plus de 7 jours.
+
 ## 3.20.0 — 2026-12-27 (nouveau style, étape 3 : noms des plats et Courses)
 - Renommer un plat : « Renommer ce plat » (crayon) dans un repas ouvert d’Aujourd’hui, dans Menus et dans la fiche d’une recette. Le nouveau nom s’affiche partout (Aujourd’hui, Menus, Courses, Recettes, rappels) et reste d’une semaine à l’autre, même avec de nouveaux menus. Le nom d’origine reste écrit en petit dessous, avec « Remettre le nom d’origine ». Seul le nom change : la recette, les portions et les calories restent les mêmes, et l’app reconnaît toujours le plat (indispensables, plats à assembler, cuissons longues, photo). La recherche des recettes trouve aussi le surnom. Le résumé envoyé à Bertrand liste les surnoms avec leur nom d’origine.
 - Menus : « Modifier le texte » devient « Modifier les détails » (le nom se change avec « Renommer ce plat », qui vaut pour toutes les semaines).

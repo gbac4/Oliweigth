@@ -343,6 +343,9 @@ $('addWeight').addEventListener('click', () => {
   toast('Pesée enregistrée.');
   renderToday();
 });
+$('weighMsg').addEventListener('click', (e) => {
+  if (e.target.closest('[data-copy-summary]')) copySummary();
+});
 $('weightHistory').addEventListener('click', (e) => {
   const b = e.target.closest('[data-delweight]');
   if (!b) return;
