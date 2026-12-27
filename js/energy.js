@@ -284,14 +284,14 @@ function stabBanner() {
   if (goal() === 'perdre') {
     const tw = num(s.targetWeight);
     if (!(tw >= 30) || !(cur > 0) || cur > tw || s.stabOfferDismissed === tw) return '';
-    return `<div class="alert">🎉 Tu as atteint ton poids visé (${fr(tw)} kg) ! On passe à l’objectif <b>stabiliser</b> : tu manges selon tes besoins et l’app surveille une fourchette de ±1 kg.<div class="row wrap" style="margin-top:8px"><button class="primary grow" data-goal-stab>Oui, stabiliser</button><button data-goal-stab-no>Continuer à perdre</button></div></div>`;
+    return `<div class="alert banner">${ico('info')}<div class="banner-body">Tu as atteint ton poids visé (${fr(tw)} kg) ! On passe à l’objectif <b>stabiliser</b> : tu manges selon tes besoins et l’app surveille une fourchette de ±1 kg.<div class="row wrap" style="margin-top:8px"><button class="primary grow" data-goal-stab>Oui, stabiliser</button><button data-goal-stab-no>Continuer à perdre</button></div></div></div>`;
   }
   const r = stabRange();
   if (!r || !(data.weights || []).length) return '';
   if (cur > r[1])
-    return `<div class="alert">⚖️ Ton poids (${fr(cur)} kg) est au-dessus de ta fourchette (${fr(r[0])} à ${fr(r[1])} kg). Pas d’inquiétude pour une pesée : regarde la tendance sur 2 à 3 semaines.</div>`;
+    return `<div class="alert banner">${ico('scale')}<div class="banner-body">Ton poids (${fr(cur)} kg) est au-dessus de ta fourchette (${fr(r[0])} à ${fr(r[1])} kg). Pas d’inquiétude pour une pesée : regarde la tendance sur 2 à 3 semaines.</div></div>`;
   if (cur < r[0])
-    return `<div class="alert">⚖️ Ton poids (${fr(cur)} kg) est sous ta fourchette (${fr(r[0])} à ${fr(r[1])} kg). Si ça continue, mange un peu plus : l’app te proposera un ajustement.</div>`;
+    return `<div class="alert banner">${ico('scale')}<div class="banner-body">Ton poids (${fr(cur)} kg) est sous ta fourchette (${fr(r[0])} à ${fr(r[1])} kg). Si ça continue, mange un peu plus : l’app te proposera un ajustement.</div></div>`;
   return '';
 }
 document.addEventListener('click', (e) => {

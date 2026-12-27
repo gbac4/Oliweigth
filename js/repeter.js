@@ -206,15 +206,15 @@ function repeatMealHTML(day, slot, code) {
   if (!w || !code) return '';
   const b = repBlockAt(w, day, slot);
   const info = b
-    ? `<div class="small rep-info">🔁 Répété : ${b.days.map((d) => DAYS[d].slice(0, 3).toLowerCase()).join(', ')} <button type="button" class="small-btn" data-rep-undo="${esc(b.id)}">Annuler la répétition</button></div>`
+    ? `<div class="small rep-info">${ico('repeat', 16)} Répété : ${b.days.map((d) => DAYS[d].slice(0, 3).toLowerCase()).join(', ')} <button type="button" class="small-btn" data-rep-undo="${esc(b.id)}">Annuler la répétition</button></div>`
     : '';
   if (weekLocked(w, day, slot)) return info;
-  return `${info}<details class="small rep-box"><summary class="muted">🔁 Répéter ce plat…</summary>${repDayPicker(day, 'plat', slot)}</details>`;
+  return `${info}<details class="small rep-box"><summary class="muted">${ico('repeat', 16)}Répéter ce plat…</summary>${repDayPicker(day, 'plat', slot)}</details>`;
 }
 function repeatDayHTML(day) {
   const w = repeatWeek();
   if (!w || [0, 1, 2, 3, 4].every((s) => weekLocked(w, day, s))) return '';
-  return `<details class="small rep-box"><summary class="muted">🔁 Répéter cette journée…</summary>${repDayPicker(day, 'jour', null)}</details>`;
+  return `<details class="small rep-box"><summary class="muted">${ico('repeat', 16)}Répéter cette journée…</summary>${repDayPicker(day, 'jour', null)}</details>`;
 }
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-rep-go]');
@@ -256,7 +256,7 @@ function repReminders(today = todayISO()) {
                   ? `<br>🧊 Congèle dès qu’elles ont refroidi les portions de ${listFr(late.map((d) => fmtDate(d, {weekday: 'long'})))} (la partie cuite ; crudités et pain le jour même).`
                   : `<br>🥗 Garde au frigo la base des ${FRIDGE_DAYS} premiers jours, congèle le reste. Ajoute la salade ou les crudités le jour même.`;
           out.push(
-            `<div class="alert info">🍲 <b>${esc(m.nom)}</b> : ${days.length} jours (${dates.map((d) => fmtDate(d, {weekday: 'short'})).join(', ')}). Pour ${days.length} jours, prépare : ${esc(total)} Partage en ${days.length} portions égales.${keep}<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(cookKey)}">C’est noté</button></div></div>`,
+            `<div class="alert info banner">${ico('bowl')}<div class="banner-body"><b>${esc(m.nom)}</b> : ${days.length} jours (${dates.map((d) => fmtDate(d, {weekday: 'short'})).join(', ')}). Pour ${days.length} jours, prépare : ${esc(total)} Partage en ${days.length} portions égales.${keep}<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(cookKey)}">C’est noté</button></div></div></div>`,
           );
         }
         // la veille d'une portion congelée : la sortir
@@ -264,7 +264,7 @@ function repReminders(today = todayISO()) {
           const k = `${id}-${slot}-${d}-thaw`;
           if (today === shiftDate(d, -1) && !seen[k])
             out.push(
-              `<div class="alert info">🧊 Sors du congélateur la portion de demain (${esc(m.nom)}) et mets-la au frigo.<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(k)}">C’est fait</button></div></div>`,
+              `<div class="alert info banner">${ico('info')}<div class="banner-body">Sors du congélateur la portion de demain (${esc(m.nom)}) et mets-la au frigo.<div class="row" style="margin-top:8px"><button type="button" data-rep-ok="${esc(k)}">C’est fait</button></div></div></div>`,
             );
         });
       }),

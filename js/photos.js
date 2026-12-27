@@ -174,12 +174,36 @@ function photoBlock(meal) {
     sim = own || bank ? null : similarPhoto(meal),
     u = own || bank || sim?.url;
   // hors ligne et pas encore en cache : l'image disparaît au lieu d'afficher une icône cassée
-  return `${u ? `<img class="dish-photo" src="${u}"${bank ? ' loading="lazy" data-bank-photo' : ''} alt="Photo : ${esc(sim ? sim.nom : nom)}">` : ''}${sim ? `<div class="small muted">Photo d’un plat similaire : ${esc(sim.nom)}</div>` : ''}<div class="photo-row"><button type="button" data-photo-take="${esc(sl)}">📷 ${own ? 'Changer la photo' : bank ? 'Ma photo de ce plat' : sim ? 'Prendre la photo de ce plat' : 'Photo du plat'}</button>${own ? `<button type="button" data-photo-del="${esc(sl)}">Supprimer</button>` : ''}</div>`;
+  return `${u ? `<img class="dish-photo" src="${u}"${bank ? ' loading="lazy" data-bank-photo' : ''} alt="Photo : ${esc(sim ? sim.nom : nom)}">` : ''}${sim ? `<div class="small muted">Photo d’un plat similaire : ${esc(sim.nom)}</div>` : ''}${photoRowHTML(meal, sim)}`;
+}
+// Boutons « Ma photo de ce plat » / « Changer la photo » / « Supprimer »
+function photoRowHTML(meal, sim = null) {
+  const sl = slugOf(meal?.nom);
+  if (!sl) return '';
+  const own = photoUrls[sl],
+    bank = own ? null : bankPhoto(sl);
+  return `<div class="photo-row"><button type="button" data-photo-take="${esc(sl)}">${ico('camera', 16)}${own ? 'Changer la photo' : bank ? 'Ma photo de ce plat' : sim ? 'Prendre la photo de ce plat' : 'Photo du plat'}</button>${own ? `<button type="button" data-photo-del="${esc(sl)}">Supprimer</button>` : ''}</div>`;
+}
+// Vignette d'un plat (Aujourd'hui, Menus, Recettes) : ma photo, sinon celle de la banque, sinon une icône neutre.
+// Pas de photo d'un plat similaire ici : sans légende, elle ferait croire que c'est ce plat-là.
+function thumbIcon() {
+  return `<span class="thumb thumb-ico" aria-hidden="true">${ico('bowl', 22)}</span>`;
+}
+function mealThumb(meal) {
+  const sl = slugOf(meal?.nom),
+    own = sl ? photoUrls[sl] : null,
+    bank = own || !sl ? null : bankPhoto(sl);
+  return own || bank
+    ? `<img class="thumb" src="${own || bank}"${bank ? ' loading="lazy" data-bank-photo' : ''} alt="">`
+    : thumbIcon();
 }
 document.addEventListener(
   'error',
   (e) => {
-    if (e.target?.matches?.('img[data-bank-photo]')) e.target.remove();
+    if (!e.target?.matches?.('img[data-bank-photo]')) return;
+    // hors ligne et pas encore en cache : l'icône neutre remplace la vignette, la grande photo disparaît
+    if (e.target.classList.contains('thumb')) e.target.outerHTML = thumbIcon();
+    else e.target.remove();
   },
   true,
 );
