@@ -250,6 +250,13 @@ const PATCHES = [
     },
   },
   {
+    // 3.25.0 : le supplément d'allaitement change, on l'annonce une fois (js/sources.js)
+    id: 'lait-2023',
+    run: (d) => {
+      if (d.profile?.allaitement === true && d.profile.done) d.meta.laitNotice = true;
+    },
+  },
+  {
     id: 'legacy-weights',
     run: (d) => {
       LEGACY_KEYS.forEach((k) => {

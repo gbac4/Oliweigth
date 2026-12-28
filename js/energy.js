@@ -3,11 +3,19 @@
    Calcul local, sans IA, avec les méthodes utilisées par les diététistes :
    1. dépense au repos : Mifflin-St Jeor (Academy of Nutrition and Dietetics), poids de la dernière pesée ;
    2. × facteur d'activité ;
-   3. + allaitement : +330 kcal (0-6 mois), +400 (7 mois et +), moitié si allaitement partiel (ANREF) ;
+   3. + allaitement : coût du lait, +540 kcal (0-6 mois), +380 (7 mois et +), selon la part de lait maternel ;
    4. − déficit = perte visée × 7 700 / 7, plafonné à 25 % des besoins et à 500 kcal en allaitement ;
    5. jamais sous le plancher (kcalMin), pas de déficit en pause ou grossesse.
    La formule est une estimation (±10 %) : la tendance des pesées sert ensuite à ajuster. */
 const ACTIVITY = {sedentaire: 1.2, legere: 1.375, moderee: 1.55, elevee: 1.725};
+/* Coût de la production de lait (National Academies, DRI for Energy, 2023). On ne retire pas les 140 kcal que la
+   table suppose puisées dans les réserves : le déficit de l'étape 4 les compte déjà (sinon double compte). */
+const MILK_KCAL = {'0-6': 540, '7+': 380};
+// Part du lait maternel. « partiel » = surtout le sein : 603 contre 806 g/jour mesurés, soit 75 % (Haisma, 2003).
+const MILK_SHARE = {exclusif: 1, partiel: 0.75, moitie: 0.5, biberon: 0.25};
+function milkKcal(p) {
+  return Math.round((MILK_KCAL[p.bebeAge] || MILK_KCAL['0-6']) * (MILK_SHARE[p.allaitementType] || 1));
+}
 const KCAL_PER_KG = 7700;
 const ADJ_MAX = 300; // ajustement cumulé maximal, en plus ou en moins
 // Moments gardés selon le nombre de repas : 0 petit-déj, 1 collation 11 h, 2 dîner, 3 collation 15 h 30, 4 souper
@@ -35,7 +43,7 @@ function energyBreakdown() {
   const bmr = 10 * w + 6.25 * h - 5 * a + (p.sexe === 'H' ? 5 : -161),
     act = ACTIVITY[p.activite] || 1.2,
     tdee = bmr * act,
-    lact = isBreastfeeding() ? (p.bebeAge === '7+' ? 400 : 330) * (p.allaitementType === 'partiel' ? 0.5 : 1) : 0,
+    lact = isBreastfeeding() ? milkKcal(p) : 0,
     maint = tdee + lact,
     paused = isPaused(),
     deficit = paused ? 0 : Math.min((weeklyLoss() * KCAL_PER_KG) / 7, maint * 0.25, isBreastfeeding() ? 500 : 1000),

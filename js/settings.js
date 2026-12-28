@@ -37,6 +37,7 @@ function renderAll() {
 }
 /* ---------- Liste des réglages et sous-pages ---------- */
 const SET_TITLES = {
+  sources: 'D’où viennent nos chiffres',
   profil: 'Mon profil',
   rythme: 'Pesée, eau et heures',
   alarmes: 'Alarmes du soir',
@@ -101,6 +102,7 @@ function openSettingsPage(sub, push = true) {
   $('setTitle').textContent = SET_TITLES[sub];
   $('setSub').classList.add('hidden');
   if (sub === 'synchro' && typeof renderSync === 'function') renderSync();
+  if (sub === 'sources' && typeof renderSources === 'function') renderSources();
   if (sub === 'alarmes' && typeof renderAgenda === 'function') renderAgenda();
   window.scrollTo(0, 0);
   // bouton Retour d'Android : revient à la liste au lieu de fermer l'app

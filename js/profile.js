@@ -72,8 +72,10 @@ const PROFILE_FIELDS = [
     type: 'select',
     show: (p) => p.sexe === 'F' && p.allaitement,
     opts: [
-      ['exclusif', 'Exclusif (seulement le sein)'],
-      ['partiel', 'Partiel (avec lait infantile ou aliments)'],
+      ['exclusif', 'Au sein, sans lait en poudre'],
+      ['partiel', 'Mixte : surtout le sein'],
+      ['moitie', 'Mixte : moitié sein, moitié biberon'],
+      ['biberon', 'Mixte : surtout le biberon'],
     ],
   },
   {k: 'grossesse', label: 'Je suis enceinte', type: 'yesno', show: (p) => p.sexe === 'F'},

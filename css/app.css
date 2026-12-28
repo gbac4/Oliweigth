@@ -1893,3 +1893,27 @@ input[type='radio'] {
     white-space: normal;
   }
 }
+
+/* v3.25.0 : page « D'où viennent nos chiffres » */
+.src-item {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.src-item h3,
+.src-item p {
+  margin: 0 0 6px;
+}
+.src-item a {
+  color: var(--label);
+  display: inline-block;
+  padding: 6px 0;
+}
+.src-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+}
+.src-tag.ok {
+  font-weight: 600;
+}

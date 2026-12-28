@@ -2,6 +2,12 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.25.0 — 2026-12-28 (allaitement : calories du lait et sources)
+- Budget en allaitement : l’énergie du lait est comptée avec les tables de 2023, +540 kcal par jour de 0 à 6 mois (avant : +330) et +380 à partir de 7 mois (avant : +400). Avant, la perte pouvait dépasser le rythme prévu.
+- Allaitement mixte : 3 choix (surtout le sein, moitié-moitié, surtout le biberon) au lieu d’un seul. « Partiel » devient « surtout le sein » et compte 75 % du supplément au lieu de 50 %.
+- Un message annonce une seule fois l’ancien et le nouveau budget aux personnes concernées.
+- Réglages : nouvelle page « D’où viennent nos chiffres », qui distingue les sources publiées et les choix de l’app.
+
 ## 3.24.0 — 2026-12-28 (sécurité : poids visé et perte trop rapide)
 - Poids visé : l’app refuse un poids trop bas pour la taille (IMC sous 18,5) et propose le minimum sain en un geste, à l’inscription, dans Mon profil et dans Réglages. La taille est maintenant demandée.
 - Profils existants : un message invite à corriger un poids visé trop bas ou à indiquer sa taille. En attendant, l’app ne vise jamais moins que le minimum sain ; à ce poids, le budget ne prévoit plus de perte.
