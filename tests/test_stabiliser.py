@@ -65,6 +65,7 @@ def test_onboarding_stabilize_hides_target(page):
     page.fill("#ob-prenom", "S")
     page.fill("#ob-age", "40")
     page.select_option("#ob-sexe", "F")
+    page.fill("#ob-taille", "165")
     page.fill("#ob-startWeight", "68")
     page.click("#obSave")
     s = state(page)

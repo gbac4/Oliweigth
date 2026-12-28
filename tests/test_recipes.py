@@ -9,6 +9,7 @@ def new_user(page, **extra):
     page.fill("#ob-prenom", "Test")
     page.fill("#ob-age", "35")
     page.select_option("#ob-sexe", "F")
+    page.fill("#ob-taille", "165")
     page.fill("#ob-startWeight", "90")
     for k, v in extra.items():
         page.fill(f"#ob-{k}", v)

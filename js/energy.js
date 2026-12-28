@@ -39,7 +39,10 @@ function energyBreakdown() {
     maint = tdee + lact,
     paused = isPaused(),
     deficit = paused ? 0 : Math.min((weeklyLoss() * KCAL_PER_KG) / 7, maint * 0.25, isBreastfeeding() ? 500 : 1000),
-    adj = paused ? 0 : clamp(num(data.settings.kcalAdjust), -ADJ_MAX, ADJ_MAX),
+    // au poids minimum sain, une ancienne baisse du budget ne s'applique plus
+    adj = paused
+      ? 0
+      : clamp(num(data.settings.kcalAdjust), goal() === 'perdre' && atHealthyMin() ? 0 : -ADJ_MAX, ADJ_MAX),
     raw = maint - deficit + adj,
     target = Math.max(kcalMin(), Math.round(raw / 10) * 10);
   return {w, bmr, act, tdee, lact, maint, deficit, adj, target, floored: raw < kcalMin()};
@@ -283,6 +286,7 @@ function stabBanner() {
     cur = currentWeight();
   if (goal() === 'perdre') {
     const tw = num(s.targetWeight);
+    if (atHealthyMin()) return ''; // healthyWeightBanner s'en charge
     if (!(tw >= 30) || !(cur > 0) || cur > tw || s.stabOfferDismissed === tw) return '';
     return `<div class="alert banner">${ico('info')}<div class="banner-body">Tu as atteint ton poids visé (${fr(tw)} kg) ! On passe à l’objectif <b>stabiliser</b> : tu manges selon tes besoins et l’app surveille une fourchette de ±1 kg.<div class="row wrap" style="margin-top:8px"><button class="primary grow" data-goal-stab>Oui, stabiliser</button><button data-goal-stab-no>Continuer à perdre</button></div></div></div>`;
   }

@@ -27,6 +27,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 | Plancher hors allaitement | 1 500 kcal/jour | ⚠️ | Plus prudent que le repère courant (1 200 femmes / 1 500 hommes) | `rules.js` `kcalMin` |
 | Perte maximale en allaitement | 0,5 kg/semaine | ⚠️ | S'appuie sur des études où ce rythme n'a pas nui à la croissance du bébé (Lovelady et al., *NEJM* 2000) | `rules.js` `maxLoss` |
 | Perte maximale hors allaitement | 1 % du poids, au plus 1 kg/semaine | ⚠️ | Repère courant (0,5 à 1 kg/semaine) | `rules.js` `maxLoss` |
+| Poids visé minimum | IMC de 18,5 | ✅ | Seuil d'insuffisance pondérale (OMS ; Santé Canada, lignes directrices pour la classification du poids chez les adultes) | `rules.js` `healthyMin` |
 | Zone tolérée au-dessus du budget | +150 kcal | ⚠️ | Choix d'affichage | `kcal.js` `ZONE_MIN` |
 | Calories de la marche | non ajoutées au budget | ⚠️ | Les montres surestiment la dépense (Shcherbina et al., 2017) | — |
 
@@ -38,6 +39,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 | Pas d'ajustement | −100 kcal (perte trop lente) / +150 (trop rapide) ; ±100 en stabilisation | ⚠️ | `energy.js` `kcalSuggestion` |
 | Fréquence et cumul | au plus toutes les 3 semaines, total ±300 kcal, toujours validé par la personne | ⚠️ | `energy.js` `ADJ_MAX` |
 | Perte trop rapide en allaitement | dès 14 jours, tendance sur 14 jours > 1 kg/semaine → alerte + proposition de +150 kcal/jour (rappel après 7 jours) | ⚠️ | `alertes.js` |
+| Perte un peu rapide en allaitement | dès 21 jours, 1re semaine ignorée, tendance sur 14 à 21 jours > 0,7 kg/semaine → message doux + même proposition ; silence 3 semaines après un ajustement | ⚠️ | `alertes.js` `SOFT_BF_LOSS` |
 | Stabiliser | fourchette ±1 kg ; réaction si la tendance dépasse ±0,25 kg/semaine | ⚠️ | `energy.js`, `rules.js` |
 
 ## 4. Repas et portions
@@ -78,7 +80,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 ## À faire valider par une diététiste (par ordre de priorité)
 
 1. Planchers : 1 800 kcal en allaitement, 1 500 kcal sinon.
-2. Pertes maximales : 0,5 kg/semaine en allaitement ; 1 %, au plus 1 kg, sinon.
+2. Pertes maximales et seuils d'alerte (0,7 et 1 kg/semaine) : 0,5 kg/semaine en allaitement ; 1 %, au plus 1 kg, sinon.
 3. Déficit maximal (25 %, 500 kcal en allaitement) et allaitement partiel compté à moitié.
 4. Ajustements selon les pesées : pas de −100 / +150, toutes les 3 semaines, ±300 au total.
 5. Rééquilibrage d'un plat plus riche (collation, −15 %, étalement sur 3 jours).

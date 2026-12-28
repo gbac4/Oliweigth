@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.24.0 — 2026-12-28 (sécurité : poids visé et perte trop rapide)
+- Poids visé : l’app refuse un poids trop bas pour la taille (IMC sous 18,5) et propose le minimum sain en un geste, à l’inscription, dans Mon profil et dans Réglages. La taille est maintenant demandée.
+- Profils existants : un message invite à corriger un poids visé trop bas ou à indiquer sa taille. En attendant, l’app ne vise jamais moins que le minimum sain ; à ce poids, le budget ne prévoit plus de perte.
+- Taille écrite en mètres (« 1,65 ») : l’app demande des centimètres au lieu de l’accepter.
+- Allaitement : nouveau message plus doux dès 3 semaines de suivi si la perte dépasse 0,7 kg par semaine. L’alerte forte au-dessus de 1 kg par semaine ne change pas.
+- Réglages : le message « poids cible refusé » n’est plus caché par « Réglages enregistrés ».
+
 ## 3.23.1 — 2026-12-27 (revue sur petit téléphone, 320 px)
 - Aujourd’hui : le bouton « Sauté » dépassait de la carte et ne pouvait pas être touché ; les 4 boutons passent sur 2 lignes. Le nom du plat et les calories ne sont plus coupés.
 - « Extras » et « Aliment absent ? » : le champ des calories ne faisait que 26 px de large, impossible d’y écrire.

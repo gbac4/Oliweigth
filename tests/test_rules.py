@@ -12,6 +12,8 @@ def set_profile(page, **p):
                 page.check(f"[data-pf=sante][value={x}]")
         else:
             page.select_option(f"#pf-{k}", v)
+    if not page.input_value("#pf-taille"):
+        page.fill("#pf-taille", "165")  # obligatoire depuis la 3.24.0
     page.click("#profileSave")
     page.click("[data-screen=today]")
 

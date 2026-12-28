@@ -32,7 +32,7 @@ const PROFILE_FIELDS = [
       ['H', 'Homme'],
     ],
   },
-  {k: 'taille', label: 'Taille (cm)', type: 'number', min: 120, max: 230},
+  {k: 'taille', label: 'Taille (cm)', type: 'number', min: 120, max: 230, req: true, ph: 'Ex. 165'},
   {k: 'startWeight', label: 'Poids actuel (kg)', type: 'number', min: 30, max: 400, step: 0.1, set: true, req: true},
   {
     k: 'targetWeight',
@@ -187,14 +187,44 @@ function readProfileForm(root) {
   if (p.sexe !== 'F') Object.assign(p, {allaitement: false, grossesse: false});
   if (!p.allaitement) Object.assign(p, {bebeAge: '', allaitementType: ''});
   if (p.age !== '' && p.age < 18) errors.push('Âge : OliWeight est réservé aux adultes (18 ans et plus)');
+  if (p.taille && healthyMinFor(p.taille) === null) errors.push('Taille : en centimètres, par exemple 165');
+  const min = healthyMinFor(p.taille);
+  let safeTarget = null;
   if (p.objectif === 'stabiliser') {
     s.targetWeight = '';
     // nouvel objectif : la fourchette part du poids du moment
     if ((data.profile || {}).objectif !== 'stabiliser')
       s.stabWeight = (data.weights || []).length ? currentWeight() : num(s.startWeight) || currentWeight();
+  } else if (min !== null && s.startWeight && s.startWeight <= min)
+    errors.push(
+      `Poids : tu es déjà au poids minimum sain pour ta taille (${fr(min)} kg). Choisis l’objectif « Stabiliser », et parles-en à ton médecin si tu veux perdre du poids`,
+    );
+  else if (min !== null && s.targetWeight !== '' && s.targetWeight < min) {
+    safeTarget = min;
+    errors.push(
+      `Poids visé : trop bas pour ta taille. Le minimum sain est ${fr(min)} kg. Pour en savoir plus, parles-en à ton médecin`,
+    );
   } else if (s.targetWeight !== '' && s.startWeight !== '' && s.targetWeight >= s.startWeight)
     errors.push('Poids visé : il doit être plus bas que le poids actuel');
-  return {profile: p, settings: s, errors};
+  return {profile: p, settings: s, errors, safeTarget};
+}
+// Erreurs sous le formulaire ; si le poids visé est trop bas, un bouton remplit le minimum sain
+function showProfileErrors(box, root, res) {
+  box.textContent = 'À corriger : ' + res.errors.join(' · ') + '.';
+  if (res.safeTarget) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.fillTarget = '1';
+    b.style.cssText = 'display:block;width:100%;margin-top:10px';
+    b.textContent = `Viser ${fr(res.safeTarget)} kg`;
+    b.addEventListener('click', () => {
+      root.querySelector('[data-pf="targetWeight"]').value = res.safeTarget;
+      box.classList.add('hidden');
+      toast('Poids visé corrigé. Enregistre pour continuer.');
+    });
+    box.append(b);
+  }
+  box.classList.remove('hidden');
 }
 function profileWarnings(p) {
   const w = [];
@@ -247,8 +277,7 @@ function showOnboarding() {
   $('obSave').addEventListener('click', () => {
     const res = readProfileForm($('obForm'));
     if (res.errors.length) {
-      $('obErr').textContent = 'À corriger : ' + res.errors.join(' · ');
-      $('obErr').classList.remove('hidden');
+      showProfileErrors($('obErr'), $('obForm'), res);
       return;
     }
     applyProfile(res);
