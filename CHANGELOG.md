@@ -6,7 +6,7 @@ Format : une entrée par version publiée sur GitHub Pages. La version s'affiche
 - Poids visé : l’app refuse un poids trop bas pour la taille (IMC sous 18,5) et propose le minimum sain en un geste, à l’inscription, dans Mon profil et dans Réglages. La taille est maintenant demandée.
 - Profils existants : un message invite à corriger un poids visé trop bas ou à indiquer sa taille. En attendant, l’app ne vise jamais moins que le minimum sain ; à ce poids, le budget ne prévoit plus de perte.
 - Taille écrite en mètres (« 1,65 ») : l’app demande des centimètres au lieu de l’accepter.
-- Allaitement : nouveau message plus doux dès 3 semaines de suivi si la perte dépasse 0,7 kg par semaine. L’alerte forte au-dessus de 1 kg par semaine ne change pas.
+- Allaitement : nouveau message plus doux dès 3 semaines de suivi si la perte dépasse 0,5 kg par semaine, soit environ 2 kg par mois (limite de l’Institute of Medicine). L’alerte forte au-dessus de 1 kg par semaine ne change pas.
 - Réglages : le message « poids cible refusé » n’est plus caché par « Réglages enregistrés ».
 
 ## 3.23.1 — 2026-12-27 (revue sur petit téléphone, 320 px)

@@ -104,10 +104,19 @@ def bf(weights, start="2026-10-15", **s):
     return d
 
 
-def test_soft_alert_between_07_and_1(page):
+def test_soft_alert_starts_above_2kg_per_month(page):
+    """Seuil de l'Institute of Medicine : environ 2 kg par mois, soit 0,5 kg par semaine."""
+    load_state(page, bf([("2026-10-27", 100), ("2026-11-03", 99.4), ("2026-11-10", 98.8)]))
+    a = page.evaluate("fastLossAlert()")
+    assert a and a["level"] == "doux" and a["loss"] == 0.6
+    load_state(page, bf([("2026-10-27", 100), ("2026-11-03", 99.5), ("2026-11-10", 99.0)]))
+    assert page.evaluate("fastLossAlert()") is None
+
+
+def test_soft_alert_text_and_silence_after_adjustment(page):
     load_state(page, bf([("2026-10-27", 100), ("2026-11-03", 99.1), ("2026-11-10", 98.3)]))
     a = page.evaluate("fastLossAlert()")
-    assert a["level"] == "doux" and 0.7 < a["loss"] < 1
+    assert a["level"] == "doux" and 0.5 < a["loss"] < 1
     assert "un peu vite" in page.inner_text("#banners")
     page.click('[data-fast="add"]')
     assert state(page)["settings"]["kcalAdjust"] == 150
