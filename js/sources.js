@@ -39,7 +39,12 @@ const SOURCES = [
     v: 'Indice de masse corporelle (IMC) de 18,5.',
     n: 'En dessous, le risque pour la santé augmente. Ce repère n’est pas prévu pour la grossesse et l’allaitement : l’app s’en sert seulement comme limite à ne pas dépasser.',
     ok: true,
-    s: [['Santé Canada, 2003', 'https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/saine-alimentation/poids-sante/lignes-directrices-classification-poids-chez-adultes/nomogramme-indice-masse-corporelle.html']],
+    s: [
+      [
+        'Santé Canada, 2003',
+        'https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/saine-alimentation/poids-sante/lignes-directrices-classification-poids-chez-adultes/nomogramme-indice-masse-corporelle.html',
+      ],
+    ],
   },
   {
     t: 'Calories des aliments',
