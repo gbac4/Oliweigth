@@ -32,3 +32,7 @@ Règles (détail : `docs/RUNBOOK.md` §1) : une demande = une issue ; un changem
 ## Mise en ligne
 
 Fusionner dans `main` : GitHub Pages republie en 1 à 2 minutes. Sur le téléphone, fermer et rouvrir l'app ; le message « OliWeight a été mis à jour » confirme.
+
+## Droits d'auteur
+
+© 2026 Bertrand Guehoada. Tous droits réservés. Le dépôt est public pour la mise en ligne, mais aucune licence n'est accordée : voir `LICENSE`. Les données de Santé Canada et de la FAO gardent leurs propres conditions.
