@@ -148,3 +148,12 @@ def test_existing_user_never_sees_it(page):
 
     load_state(page, base())
     assert page.is_hidden("#onboarding") and page.is_visible("#today")
+
+
+def test_update_on_ready_screen_opens_the_day(page):
+    new_phone(page)
+    onboard(page, finish=False, **W)
+    page.evaluate("sessionStorage.setItem('oliweight.reload', 'onboarding')")
+    page.reload()
+    page.wait_for_timeout(600)
+    assert page.is_visible("#today") and page.is_visible(".nav") and page.is_hidden("#onboarding")

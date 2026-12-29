@@ -729,8 +729,12 @@ $('profileSave').addEventListener('click', () => {
   toast('Profil enregistré.');
 });
 renderAll();
-if (isNewUser()) showOnboarding();
-else {
+if (isNewUser()) {
+  try {
+    sessionStorage.removeItem(RELOAD_KEY); // l'inscription reprend seule à la bonne page (js/inscription.js)
+  } catch (e) {}
+  showOnboarding();
+} else {
   // retour après une mise à jour : même écran qu'avant, et on le dit
   let back = null;
   try {
@@ -738,7 +742,8 @@ else {
     sessionStorage.removeItem(RELOAD_KEY);
   } catch (e) {}
   if (back) {
-    if ($(back)?.classList.contains('screen')) goto(back);
+    // mise à jour reçue sur « C'est prêt » : l'inscription est finie, on ouvre la journée
+    if (back !== 'onboarding' && $(back)?.classList.contains('screen')) goto(back);
     setTimeout(() => toast(`OliWeight est à jour (version ${APP_VERSION}).`), 400);
   }
 }
