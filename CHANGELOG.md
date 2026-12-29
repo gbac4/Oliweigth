@@ -2,6 +2,9 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.29.1 — 2026-12-29 (question retirée)
+- « Personnes à la maison » n’est plus demandé : la réponse ne changeait rien dans l’app. Les réponses déjà données sont gardées.
+
 ## 3.29.0 — 2026-12-29 (lait tiré)
 - Le lait tiré compte comme le lait donné au sein. Avant, une maman qui donne son lait tiré au biberon pouvait choisir « surtout le biberon » et recevoir +135 kcal au lieu de +540.
 - Question plus claire : « Quel lait boit ton bébé ? » (mon lait, au sein ou tiré, ou lait en poudre). « J’allaite » devient « J’allaite ou je tire mon lait ».

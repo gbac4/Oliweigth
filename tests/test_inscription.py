@@ -157,3 +157,16 @@ def test_update_on_ready_screen_opens_the_day(page):
     page.reload()
     page.wait_for_timeout(600)
     assert page.is_visible("#today") and page.is_visible(".nav") and page.is_hidden("#onboarding")
+
+
+def test_family_question_is_hidden_but_answer_kept(page):
+    from conftest import load_state
+    from test_energy import base
+
+    new_phone(page)
+    assert page.locator("#ob-foyer").count() == 0
+    load_state(page, base(foyer=4))
+    open_settings(page, "profil")
+    assert page.is_hidden("#pf-foyer")
+    page.click("#profileSave")
+    assert int(state(page)["profile"]["foyer"]) == 4

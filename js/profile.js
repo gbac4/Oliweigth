@@ -156,7 +156,8 @@ const PROFILE_FIELDS = [
       ['long', 'Plus de 45 min'],
     ],
   },
-  {k: 'foyer', label: 'Personnes à la maison', type: 'number', min: 1, max: 15},
+  // caché depuis la 3.29.1 : la réponse ne servait à rien. Reviendra avec les portions en famille (docs/DECISIONS.md)
+  {k: 'foyer', label: 'Personnes à la maison', type: 'number', min: 1, max: 15, show: () => false},
   {k: 'deuxJours', label: 'Je cuisine une fois pour 2 jours', type: 'yesno', def: true},
 ];
 function profileFormHTML(prefix) {
@@ -399,7 +400,7 @@ function profileSummary() {
   return [
     `PROFIL : ${p.prenom || '—'}, ${p.sexe === 'H' ? 'homme' : p.sexe === 'F' ? 'femme' : '?'}, ${p.age || '?'} ans, ${p.taille || '?'} cm · ${defaultMealCount()} repas/jour · budget ${kcalTarget() ? fmtK(kcalTarget()) + ' kcal (calculé)' : 'manuel'} · activité ${lab(F.activite, p.activite) || '—'} · allaitement ${p.allaitement ? 'oui' : 'non'}${p.grossesse ? ' · ENCEINTE' : ''}`,
     `   santé : ${(p.sante || []).map((x) => lab(F.sante, x)).join(', ') || 'rien de signalé'}${careKey(p) ? ' · MODE ' + (careKey(p) === 'tca' ? 'MENUS SEULEMENT' : 'POIDS STABLE') : ''}${p.medicaments ? ' · médicaments : ' + p.medicaments : ''}${p.allergies ? ' · allergies : ' + p.allergies : ''}`,
-    `   aime : ${p.aimes || '—'} · refuse : ${p.refuses || '—'} · budget ${lab(F.budget, p.budget) || '—'} · temps ${lab(F.temps, p.temps) || '—'} · foyer ${p.foyer || '?'}${p.deuxJours ? ' · cuisine pour 2 jours' : ''}`,
+    `   aime : ${p.aimes || '—'} · refuse : ${p.refuses || '—'} · budget ${lab(F.budget, p.budget) || '—'} · temps ${lab(F.temps, p.temps) || '—'}${p.foyer ? ` · foyer ${p.foyer}` : ''}${p.deuxJours ? ' · cuisine pour 2 jours' : ''}`,
     '',
   ];
 }
