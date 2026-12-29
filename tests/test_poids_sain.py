@@ -1,5 +1,5 @@
 """3.24.0 : poids visé jamais sous le minimum sain (IMC 18,5). Données fictives, date simulée : 12 novembre 2026."""
-from conftest import load_state, open_settings, state
+from conftest import onboard, load_state, open_settings, state
 from test_energy import base
 from test_profile import new_phone
 
@@ -23,28 +23,18 @@ def test_minimum_for_height(page):
 
 def test_onboarding_refuses_low_target_and_offers_minimum(page):
     new_phone(page)
-    fill = {"#ob-prenom": "T", "#ob-age": "32", "#ob-taille": "170", "#ob-startWeight": "90", "#ob-targetWeight": "40"}
-    for k, v in fill.items():
-        page.fill(k, v)
-    page.select_option("#ob-sexe", "F")
-    page.click("#obSave")
+    onboard(page, prenom="T", age="32", sexe="F", taille="170", startWeight="90", targetWeight="40")
     assert page.is_visible("#onboarding") and "53,5 kg" in page.inner_text("#obErr")
     page.click("#obErr button")
     assert page.input_value("#ob-targetWeight") == "53.5"
-    page.click("#obSave")
+    onboard(page)
     assert page.is_visible("#today") and float(state(page)["settings"]["targetWeight"]) == 53.5
 
 
 def test_onboarding_needs_height_in_cm(page):
     for bad, msg in (("", "Taille"), ("1.65", "centimètres")):
         new_phone(page)
-        page.fill("#ob-prenom", "T")
-        page.fill("#ob-age", "32")
-        page.fill("#ob-taille", bad)
-        page.fill("#ob-startWeight", "90")
-        page.fill("#ob-targetWeight", "70")
-        page.select_option("#ob-sexe", "F")
-        page.click("#obSave")
+        onboard(page, prenom="T", age="32", sexe="F", taille=bad, startWeight="90")
         assert page.is_visible("#onboarding") and msg in page.inner_text("#obErr")
 
 

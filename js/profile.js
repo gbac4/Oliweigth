@@ -43,7 +43,7 @@ const PROFILE_FIELDS = [
     max: 400,
     step: 0.1,
     set: true,
-    show: (p) => p.objectif !== 'stabiliser' && !careKey(p),
+    show: (p) => p.objectif !== 'stabiliser' && !careKey(p) && !p.grossesse,
   },
   {
     k: 'activite',
@@ -160,6 +160,7 @@ function refreshProfileVisibility(root) {
     p = {
       sexe: v('sexe'),
       allaitement: v('allaitement') === 'oui',
+      grossesse: v('sexe') === 'F' && v('grossesse') === 'oui',
       accouche: v('accouche') === 'oui',
       objectif: v('objectif'),
       sante: [...root.querySelectorAll('[data-pf=sante]:checked')].map((x) => x.value),
@@ -187,7 +188,9 @@ document.addEventListener('change', (e) => {
       m = box.querySelector('[data-pfm=m]').value;
     box.querySelector('[data-pf]').value = y && m ? `${y}-${m}` : '';
   }
-  if (['sexe', 'allaitement', 'accouche', 'objectif', 'sante', 'diabeteTraitement', 'accordPro'].includes(k))
+  if (
+    ['sexe', 'allaitement', 'accouche', 'grossesse', 'objectif', 'sante', 'diabeteTraitement', 'accordPro'].includes(k)
+  )
     refreshProfileVisibility(root);
 });
 function fieldHTML(f, prefix, p, s) {
@@ -222,7 +225,8 @@ function fieldHTML(f, prefix, p, s) {
 function readProfileForm(root) {
   const p = {...(data.profile || {})},
     s = {},
-    errors = [];
+    errs = [],
+    err = (k, t) => errs.push({k, t});
   PROFILE_FIELDS.forEach((f) => {
     if (f.type === 'checks') {
       p[f.k] = [...root.querySelectorAll(`[data-pf="${f.k}"]:checked`)].map((x) => x.value);
@@ -233,7 +237,7 @@ function readProfileForm(root) {
     let v = el.value.trim();
     if (f.type === 'yesno') v = v === 'oui';
     else if (f.type === 'number') v = v === '' ? '' : num(v);
-    if (f.req && (v === '' || v === 0)) errors.push(f.label);
+    if (f.req && (v === '' || v === 0)) err(f.k, f.label);
     if (f.set) s[f.k] = v;
     else p[f.k] = v;
   });
@@ -243,8 +247,8 @@ function readProfileForm(root) {
   else if (birthMonths(p) === null) {
     // profil d'avant la 3.26.0 : l'ancienne réponse (0-6 / 7+) suffit, on ne bloque pas l'enregistrement
     const old = data.profile || {};
-    if (p.bebeNaissance) errors.push('Mois de ton accouchement : il est dans le futur');
-    else if (p.accouche || !(old.allaitement && old.bebeAge)) errors.push('Mois de ton accouchement');
+    if (p.bebeNaissance) err('bebeNaissance', 'Mois de ton accouchement : il est dans le futur');
+    else if (p.accouche || !(old.allaitement && old.bebeAge)) err('bebeNaissance', 'Mois de ton accouchement');
   }
   p.accouche = recentBirth(p);
   if (!p.allaitement) Object.assign(p, {bebeAge: '', allaitementType: ''});
@@ -252,11 +256,11 @@ function readProfileForm(root) {
   if (!(p.sante || []).includes('diabete')) p.diabeteTraitement = '';
   if (!needsPro(p)) p.accordPro = false;
   const care = careKey(p);
-  if (p.age !== '' && p.age < 18) errors.push('Âge : OliWeight est réservé aux adultes (18 ans et plus)');
-  if (p.taille && healthyMinFor(p.taille) === null) errors.push('Taille : en centimètres, par exemple 165');
+  if (p.age !== '' && p.age < 18) err('age', 'Âge : OliWeight est réservé aux adultes (18 ans et plus)');
+  if (p.taille && healthyMinFor(p.taille) === null) err('taille', 'Taille : en centimètres, par exemple 165');
   const min = healthyMinFor(p.taille);
   let safeTarget = null;
-  if (care) {
+  if (care || p.grossesse) {
     // aucun poids visé pour l'instant : on garde la réponse, sans la contrôler ni la demander
   } else if (p.objectif === 'stabiliser') {
     s.targetWeight = '';
@@ -264,17 +268,19 @@ function readProfileForm(root) {
     if ((data.profile || {}).objectif !== 'stabiliser')
       s.stabWeight = (data.weights || []).length ? currentWeight() : num(s.startWeight) || currentWeight();
   } else if (min !== null && s.startWeight && s.startWeight <= min)
-    errors.push(
+    err(
+      'targetWeight',
       `Poids : tu es déjà au poids minimum sain pour ta taille (${fr(min)} kg). Choisis l’objectif « Stabiliser », et parles-en à ton médecin si tu veux perdre du poids`,
     );
   else if (min !== null && s.targetWeight !== '' && s.targetWeight < min) {
     safeTarget = min;
-    errors.push(
+    err(
+      'targetWeight',
       `Poids visé : trop bas pour ta taille. Le minimum sain est ${fr(min)} kg. Pour en savoir plus, parles-en à ton médecin`,
     );
   } else if (s.targetWeight !== '' && s.startWeight !== '' && s.targetWeight >= s.startWeight)
-    errors.push('Poids visé : il doit être plus bas que le poids actuel');
-  return {profile: p, settings: s, errors, safeTarget};
+    err('targetWeight', 'Poids visé : il doit être plus bas que le poids actuel');
+  return {profile: p, settings: s, errs, errors: errs.map((e) => e.t), safeTarget};
 }
 // Erreurs sous le formulaire ; si le poids visé est trop bas, un bouton remplit le minimum sain
 function showProfileErrors(box, root, res) {
@@ -288,7 +294,7 @@ function showProfileErrors(box, root, res) {
     b.addEventListener('click', () => {
       root.querySelector('[data-pf="targetWeight"]').value = res.safeTarget;
       box.classList.add('hidden');
-      toast('Poids visé corrigé. Enregistre pour continuer.');
+      toast('Poids visé corrigé.');
     });
     box.append(b);
   }
@@ -316,6 +322,7 @@ function applyProfile(res) {
     data.meta.profileChangedAt = data.profile.updatedAt;
   delete data.meta.laitStage; // réponse changée par la personne : pas d'annonce automatique
   delete data.meta.careNotice;
+  delete data.meta.plusTard; // profil revu : plus de rappel
   save();
 }
 /* ---------- Écran de premier lancement ---------- */
@@ -334,32 +341,6 @@ function hasLoggedSomething() {
 }
 function isNewUser() {
   return !data.profile && !data.meta.migratedFrom && !data.weights.length && !hasLoggedSomething();
-}
-function showOnboarding() {
-  $('onboarding').innerHTML =
-    `<div class="heading"><div><h1>Bienvenue 👋</h1><div class="muted small">Quelques questions pour adapter OliWeight à toi. Les réponses restent sur ton téléphone.</div></div></div>
-  <div class="card" id="obForm">${profileFormHTML('ob-')}<div id="obErr" class="alert danger hidden"></div><div id="obWarn"></div><button class="primary" id="obSave" style="width:100%">Commencer</button></div>
-  <p class="footer-note">OliWeight est un carnet de suivi, pas un avis médical. Les menus de départ sont proposés à partir de la banque de recettes ; ils seront ajustés à ton profil.</p>`;
-  document.body.classList.add('onboarding');
-  document.querySelectorAll('.screen').forEach((x) => x.classList.toggle('active', x.id === 'onboarding'));
-  $('obSave').addEventListener('click', () => {
-    const res = readProfileForm($('obForm'));
-    if (res.errors.length) {
-      showProfileErrors($('obErr'), $('obForm'), res);
-      return;
-    }
-    applyProfile(res);
-    data.settings.startDate = todayISO();
-    proposeMenusFromBank();
-    save();
-    const warn = profileWarnings(data.profile);
-    document.body.classList.remove('onboarding');
-    goto('today');
-    renderAll();
-    toast(
-      warn.length ? 'Profil enregistré. Lis les conseils en haut de l’écran.' : `Bienvenue ${data.profile.prenom} !`,
-    );
-  });
 }
 /* ---------- Profil dans Réglages ---------- */
 function renderProfileCard() {
@@ -382,6 +363,8 @@ function profileBanners() {
     );
   if (p) {
     b.push(...careBanners());
+    const later = laterBanner();
+    if (later) b.push(later);
     profileWarnings(p)
       .filter((x) => x !== careText(p))
       .forEach((x) => b.push(banner('', 'info', esc(x))));

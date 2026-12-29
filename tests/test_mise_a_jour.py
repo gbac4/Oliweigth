@@ -99,11 +99,15 @@ def test_no_reload_while_typing(browser, site):
     pg.reload()
     pg.wait_for_timeout(500)
     pg.evaluate("window.__marque = 1")
-    pg.evaluate("document.getElementById('ob-prenom') && document.getElementById('ob-prenom').focus()")
+    pg.click("#obStart")
+    pg.fill("#ob-prenom", "Awa")
+    pg.focus("#ob-prenom")
     publish_v2()
     pg.evaluate("navigator.serviceWorker.getRegistration().then(r => r.update())")
     pg.wait_for_timeout(4000)
     assert pg.evaluate("window.__marque") == 1  # pas rechargée pendant la saisie
     pg.evaluate("document.activeElement.blur()")
     pg.wait_for_function("typeof APP_VERSION !== 'undefined' && APP_VERSION === '9.0.2'", timeout=15000)
+    pg.wait_for_selector("[data-ob=toi]", state="visible")
+    assert pg.input_value("#ob-prenom") == "Awa"  # l'inscription reprend au même endroit
     ctx.close()

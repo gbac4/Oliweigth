@@ -1939,3 +1939,38 @@ body.sans-chiffres #today details.fold:not(.chiffres) {
   border: 1px solid var(--line);
   border-radius: 16px;
 }
+
+/* v3.27.0 : inscription par pages */
+.ob-top {
+  min-height: 44px;
+}
+.ob-track {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--track);
+  overflow: hidden;
+  margin: 4px 0 18px;
+}
+.ob-track i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--brand);
+  transition: width 0.25s ease;
+}
+#obForm h1 {
+  font-weight: 500;
+}
+#obTitle:focus {
+  outline: none;
+}
+.ob-budget strong {
+  display: block;
+  font-size: 32px;
+  margin: 4px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-track i {
+    transition: none;
+  }
+}

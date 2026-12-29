@@ -1,18 +1,12 @@
 """Fiche #23 : refaire ses menus à partir de lundi prochain."""
-from conftest import fixture, load_state, state, open_settings
+from conftest import onboard, fixture, load_state, state, open_settings
 
 
 def new_user(page, deux_jours):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.wait_for_timeout(300)
-    page.fill("#ob-prenom", "Test")
-    page.fill("#ob-age", "35")
-    page.select_option("#ob-sexe", "F")
-    page.fill("#ob-taille", "165")
-    page.fill("#ob-startWeight", "90")
-    page.select_option("#ob-deuxJours", deux_jours)
-    page.click("#obSave")
+    onboard(page, prenom="Test", age="35", sexe="F", taille="165", startWeight="90", deuxJours=deux_jours)
 
 
 def suppers(week):

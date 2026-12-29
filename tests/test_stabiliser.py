@@ -1,5 +1,5 @@
 """Fiche #34 : objectif perdre / stabiliser."""
-from conftest import fixture, load_state, state
+from conftest import onboard, fixture, load_state, state
 from test_energy import base
 
 
@@ -59,14 +59,11 @@ def test_onboarding_stabilize_hides_target(page):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.wait_for_timeout(300)
+    who = dict(prenom="S", age="40", sexe="F", taille="165", startWeight="68")
+    onboard(page, until="objectif", **who)
     assert page.is_visible("#ob-targetWeight")
     page.select_option("#ob-objectif", "stabiliser")
     assert page.is_hidden("#ob-targetWeight")
-    page.fill("#ob-prenom", "S")
-    page.fill("#ob-age", "40")
-    page.select_option("#ob-sexe", "F")
-    page.fill("#ob-taille", "165")
-    page.fill("#ob-startWeight", "68")
-    page.click("#obSave")
+    onboard(page, **who)
     s = state(page)
     assert s["profile"]["objectif"] == "stabiliser" and s["settings"]["stabWeight"] == 68

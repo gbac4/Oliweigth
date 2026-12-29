@@ -1,5 +1,5 @@
 """Fiche #2 : profil modifiable et écran de premier lancement."""
-from conftest import fixture, load_state, state, open_settings
+from conftest import onboard, fixture, load_state, state, open_settings
 
 
 def new_phone(page):
@@ -9,14 +9,7 @@ def new_phone(page):
 
 
 def fill_onboarding(page, age="32"):
-    page.fill("#ob-prenom", "Test")
-    page.fill("#ob-age", age)
-    page.fill("#ob-taille", "165")
-    page.fill("#ob-startWeight", "90")
-    page.fill("#ob-targetWeight", "75")
-    page.select_option("#ob-sexe", "F")
-    page.select_option("#ob-allaitement", "non")
-    page.click("#obSave")
+    onboard(page, prenom="Test", age=age, sexe="F", taille="165", startWeight="90", targetWeight="75", allaitement="non")
 
 
 def test_new_phone_shows_onboarding_without_nav(page):
@@ -70,6 +63,7 @@ def test_health_checkboxes_are_small_pills(page):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.wait_for_timeout(300)
+    onboard(page, until="sante", prenom="T", age="30", sexe="H", taille="170", startWeight="80")
     sizes = page.evaluate(
         "[...document.querySelectorAll('#obForm input[data-pf=sante]')].map(i => Math.round(i.getBoundingClientRect().width))"
     )

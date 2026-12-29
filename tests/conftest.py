@@ -107,3 +107,34 @@ def new_day(pg, iso):
     pg.evaluate("t => localStorage.setItem('__now', t)", iso)
     pg.reload()
     pg.wait_for_timeout(300)
+
+
+def onboard(pg, finish=True, until=None, later=False, **answers):
+    """Remplit l'inscription page par page. Un champ caché n'est jamais rempli (comme pour la personne).
+    until : s'arrête en arrivant sur cette page. S'arrête aussi sur une erreur. finish : ouvre l'app à la fin."""
+    if pg.is_visible("#obStart"):
+        pg.click("#obStart")
+    for _ in range(9):
+        if pg.is_visible("#obDone"):
+            break
+        if until and pg.is_visible(f"[data-ob={until}]"):
+            return
+        for k, v in answers.items():
+            if k == "sante":
+                for x in v:
+                    if pg.is_visible(f"#obForm [data-pf=sante][value={x}]"):
+                        pg.check(f"#obForm [data-pf=sante][value={x}]")
+                continue
+            if k == "mois":
+                if pg.is_visible("#ob-bebeNaissance"):
+                    pg.select_option("[data-ob=bebe] [data-pfm=a]", v[:4])
+                    pg.select_option("#ob-bebeNaissance", v[5:])
+                continue
+            el = pg.locator(f"#ob-{k}")
+            if el.is_visible():
+                el.select_option(v) if el.evaluate("e => e.tagName") == "SELECT" else el.fill(v)
+        pg.click("#obLater" if later and pg.is_visible("#obLater") else "#obNext")
+        if pg.is_visible("#obErr"):
+            return
+    if finish:
+        pg.click("#obDone")
