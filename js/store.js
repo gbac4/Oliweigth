@@ -257,6 +257,18 @@ const PATCHES = [
     },
   },
   {
+    // 3.29.0 : le lait tiré compte comme le lait au sein, faire vérifier les réponses « mixte » (js/sante.js)
+    id: 'lait-tire',
+    run: (d) => {
+      if (
+        d.profile?.done &&
+        d.profile.allaitement === true &&
+        ['partiel', 'moitie', 'biberon'].includes(d.profile.allaitementType)
+      )
+        d.meta.tireLait = true;
+    },
+  },
+  {
     id: 'legacy-weights',
     run: (d) => {
       LEGACY_KEYS.forEach((k) => {

@@ -31,7 +31,7 @@ const OB_PAGES = [
     id: 'cuisine',
     t: 'Ta cuisine',
     sub: 'Pour des menus qui vont avec ta vie.',
-    keys: ['repas', 'budget', 'temps', 'foyer', 'deuxJours'],
+    keys: ['repas', 'budget', 'temps', 'deuxJours'],
     later: true,
   },
 ];

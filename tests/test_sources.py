@@ -56,3 +56,36 @@ def test_sources_page_is_honest_and_links_are_safe(page):
     assert links.count() >= 5
     for i in range(links.count()):
         assert links.nth(i).get_attribute("href").startswith("https://") and "noopener" in links.nth(i).get_attribute("rel")
+
+
+# ---------- 3.29.0 : lait tiré ----------
+def test_question_is_about_milk_not_container(page):
+    load_state(page, bf())
+    open_settings(page, "profil")
+    t = page.inner_text("#profileForm")
+    assert "Quel lait boit ton bébé ?" in t and "au sein ou tiré" in t and "je tire mon lait" in t
+    assert "biberon" not in t
+
+
+def test_mixed_feeding_is_checked_once(page):
+    load_state(page, bf("biberon"))
+    assert "Tu tires ton lait ?" in page.inner_text("#banners")
+    page.click("[data-lait-ok]")
+    page.reload()
+    assert page.locator("[data-lait-ok]").count() == 0
+
+
+def test_correcting_the_answer_raises_the_budget(page):
+    load_state(page, bf("biberon"))
+    before = page.evaluate("energyBreakdown().lact")
+    open_settings(page, "profil")
+    page.select_option("#pf-allaitementType", "exclusif")
+    page.click("#profileSave")
+    assert (before, page.evaluate("energyBreakdown().lact")) == (135, 540)
+    page.click("[data-screen=today]")
+    assert page.locator("[data-lait-ok]").count() == 0
+
+
+def test_exclusive_is_not_bothered(page):
+    load_state(page, bf())
+    assert page.locator("[data-lait-ok]").count() == 0
