@@ -184,3 +184,8 @@ def test_profile_banner_opens_profile_page(page):
     page.click("#banners [data-sub=profil]")
     page.wait_for_timeout(200)
     assert page.inner_text("#setTitle") == "Mon profil" and page.is_visible("#profileSave")
+
+
+def test_rights_notice_in_settings(page):
+    page.click("[data-screen=settings]")
+    assert "© 2026 Bertrand Guehoada. Tous droits réservés." in page.inner_text("#setFoot")
