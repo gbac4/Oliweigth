@@ -29,6 +29,8 @@ function renderSettings() {
   if (typeof renderFeedback === 'function') renderFeedback();
 }
 function renderAll() {
+  syncCare();
+  applyCareUI();
   renderToday();
   renderMenus();
   renderWeights();
@@ -37,6 +39,7 @@ function renderAll() {
 }
 /* ---------- Liste des réglages et sous-pages ---------- */
 const SET_TITLES = {
+  sources: 'D’où viennent nos chiffres',
   profil: 'Mon profil',
   rythme: 'Pesée, eau et heures',
   alarmes: 'Alarmes du soir',
@@ -59,7 +62,13 @@ function renderSettingsList() {
     [
       p.prenom,
       p.age ? p.age + ' ans' : '',
-      p.objectif === 'stabiliser' ? 'Stabiliser' : s.targetWeight ? 'Viser ' + fr(s.targetWeight) + ' kg' : '',
+      hasTca(p)
+        ? ''
+        : goal() === 'stabiliser'
+          ? 'Stabiliser'
+          : s.targetWeight
+            ? 'Viser ' + fr(s.targetWeight) + ' kg'
+            : '',
     ]
       .filter(Boolean)
       .join(' · ') || 'À compléter',
@@ -101,6 +110,7 @@ function openSettingsPage(sub, push = true) {
   $('setTitle').textContent = SET_TITLES[sub];
   $('setSub').classList.add('hidden');
   if (sub === 'synchro' && typeof renderSync === 'function') renderSync();
+  if (sub === 'sources' && typeof renderSources === 'function') renderSources();
   if (sub === 'alarmes' && typeof renderAgenda === 'function') renderAgenda();
   window.scrollTo(0, 0);
   // bouton Retour d'Android : revient à la liste au lieu de fermer l'app
@@ -123,6 +133,7 @@ function closeSettingsPage() {
   window.scrollTo(0, 0);
 }
 function goto(screen) {
+  if (sansChiffres() && (screen === 'weigh' || screen === 'progress')) screen = 'today';
   if (settingsPage) {
     const back = history.state?.set;
     closeSettingsPage();

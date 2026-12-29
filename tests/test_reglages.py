@@ -41,7 +41,7 @@ def test_settings_is_a_grouped_list(page):
     page.click("[data-screen=settings]")
     labels = page.locator("#setList > h2").all_inner_texts()
     assert [x.upper() for x in labels] == ["MON PROFIL", "OBJECTIFS ET RAPPELS", "SUIVI ET AVIS", "MES DONNÉES"]
-    assert page.locator("#setList .set-row").count() == 10
+    assert page.locator("#setList .set-row").count() == 11
     assert page.locator("#settings .set-page:visible").count() == 0  # les pages sont fermées
     assert "Pesée le lundi" in page.inner_text("#sv-rythme") and "eau 2\u202f500 ml" in page.inner_text("#sv-rythme")
     assert page.inner_text("#sv-synchro") == "Pas configurée"

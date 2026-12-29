@@ -6,7 +6,7 @@
 // nouvelle page + anciens scripts (Réglages ne répondait plus). La nouvelle version s'installe en
 // arrière-plan, puis l'app se recharge une fois (js/app.js, « controllerchange »).
 const CACHE_PREFIX = 'oliweight-v';
-const VERSION = 'oliweight-v3.23.1';
+const VERSION = 'oliweight-v3.26.0';
 const CORE = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const CORE = [
   './js/cycle.js',
   './js/util.js',
   './js/store.js',
+  './js/sante.js',
   './js/rules.js',
   './js/energy.js',
   './js/kcal.js',
@@ -41,6 +42,7 @@ const CORE = [
   './js/settings.js',
   './js/sync.js',
   './js/feedback.js',
+  './js/sources.js',
   './js/profile.js',
   './js/app.js',
   './js/glisser.js',

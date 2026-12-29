@@ -2,6 +2,27 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.26.0 — 2026-12-28 (sécurité santé)
+- Antécédents de troubles alimentaires : menus et recettes seulement. Ni calories, ni poids, ni objectif, ni rappel de pesée. Les données déjà notées sont gardées.
+- Maladie des reins, ou diabète avec médicaments (ou sans réponse) : poids stable jusqu’à l’accord du médecin ou de la diététiste, à indiquer dans le profil.
+- Après un accouchement : aucune perte visée jusqu’à la fin du mois suivant, avec ou sans allaitement.
+- Mois de l’accouchement au lieu de « 0 à 6 mois / 7 mois et plus » : les calories du lait suivent l’âge du bébé toutes seules, avec un message.
+- Profils existants : l’ancienne réponse est gardée, le mois est demandé une seule fois.
+- Contrôle automatique du code avant chaque envoi (tools/avant-envoi.sh).
+
+## 3.25.0 — 2026-12-28 (allaitement : calories du lait et sources)
+- Budget en allaitement : l’énergie du lait est comptée avec les tables de 2023, +540 kcal par jour de 0 à 6 mois (avant : +330) et +380 à partir de 7 mois (avant : +400). Avant, la perte pouvait dépasser le rythme prévu.
+- Allaitement mixte : 3 choix (surtout le sein, moitié-moitié, surtout le biberon) au lieu d’un seul. « Partiel » devient « surtout le sein » et compte 75 % du supplément au lieu de 50 %.
+- Un message annonce une seule fois l’ancien et le nouveau budget aux personnes concernées.
+- Réglages : nouvelle page « D’où viennent nos chiffres », qui distingue les sources publiées et les choix de l’app.
+
+## 3.24.0 — 2026-12-28 (sécurité : poids visé et perte trop rapide)
+- Poids visé : l’app refuse un poids trop bas pour la taille (IMC sous 18,5) et propose le minimum sain en un geste, à l’inscription, dans Mon profil et dans Réglages. La taille est maintenant demandée.
+- Profils existants : un message invite à corriger un poids visé trop bas ou à indiquer sa taille. En attendant, l’app ne vise jamais moins que le minimum sain ; à ce poids, le budget ne prévoit plus de perte.
+- Taille écrite en mètres (« 1,65 ») : l’app demande des centimètres au lieu de l’accepter.
+- Allaitement : nouveau message plus doux dès 3 semaines de suivi si la perte dépasse 0,5 kg par semaine, soit environ 2 kg par mois (limite de l’Institute of Medicine). L’alerte forte au-dessus de 1 kg par semaine ne change pas.
+- Réglages : le message « poids cible refusé » n’est plus caché par « Réglages enregistrés ».
+
 ## 3.23.1 — 2026-12-27 (revue sur petit téléphone, 320 px)
 - Aujourd’hui : le bouton « Sauté » dépassait de la carte et ne pouvait pas être touché ; les 4 boutons passent sur 2 lignes. Le nom du plat et les calories ne sont plus coupés.
 - « Extras » et « Aliment absent ? » : le champ des calories ne faisait que 26 px de large, impossible d’y écrire.

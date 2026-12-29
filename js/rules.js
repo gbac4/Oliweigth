@@ -10,10 +10,11 @@ function isBreastfeeding() {
   return prof().allaitement === true && prof().sexe !== 'H';
 }
 function isPaused() {
-  return !!(prof().pause || prof().grossesse);
+  return !!(prof().pause || prof().grossesse || recentBirth());
 }
 function pauseReason() {
   if (prof().grossesse) return 'grossesse : pas de perte de poids visée';
+  if (recentBirth()) return 'repos après l’accouchement : ton corps récupère, aucune perte visée. Mange à ta faim';
   if (prof().pause) return 'pause (maladie ou autre) : alimentation normale, pas de déficit';
   return '';
 }
@@ -30,11 +31,27 @@ function maxLoss() {
 }
 // Fiche #34 : objectif choisi à l'inscription (perdre par défaut, pour les profils existants)
 function goal() {
+  if (careKey()) return 'stabiliser'; // santé : pas de perte visée (js/sante.js)
   const g = prof().objectif;
   return g === 'stabiliser' ? g : 'perdre';
 }
+/* Poids minimum sain pour la taille : IMC de 18,5 (OMS, Santé Canada), arrondi au 0,1 kg supérieur.
+   null si la taille manque. Sous ce poids, l'app ne vise plus aucune perte. */
+const HEALTHY_BMI = 18.5;
+function healthyMinFor(cm) {
+  const h = num(cm);
+  return h >= 120 && h <= 230 ? Math.ceil(HEALTHY_BMI * (h / 100) ** 2 * 10 - 1e-6) / 10 : null;
+}
+function healthyMin() {
+  return healthyMinFor(prof().taille);
+}
+function atHealthyMin() {
+  const m = healthyMin(),
+    w = currentWeight();
+  return m !== null && w > 0 && w <= m;
+}
 function weeklyLoss() {
-  if (goal() !== 'perdre') return 0;
+  if (goal() !== 'perdre' || atHealthyMin()) return 0;
   return Math.min(maxLoss(), Math.max(0, num(data.settings.targetLoss, 0.5)));
 }
 // Étiquettes exclues selon la santé (en plus des allergies et refus du profil).
@@ -48,14 +65,58 @@ function menusToReview() {
   const m = data.meta || {};
   return !!m.profileChangedAt && (!m.menusReviewedAt || m.profileChangedAt > m.menusReviewedAt);
 }
+// Objectif de poids à corriger (profils créés avant la 3.24.0, taille changée, poids minimum atteint)
+function healthyWeightBanner() {
+  if (goal() !== 'perdre' || isPaused()) return '';
+  const m = healthyMin(),
+    tw = num(data.settings.targetWeight),
+    box = (txt, btn) =>
+      `<div class="alert banner">${ico('info')}<div class="banner-body">${txt}<div class="row wrap" style="margin-top:8px">${btn}</div></div></div>`;
+  if (m === null)
+    return tw >= 30 && prof().done
+      ? box(
+          'Indique ta <b>taille</b> dans ton profil : l’app vérifie que ton poids visé est bon pour ta santé.',
+          '<button class="primary grow" data-goto="settings" data-sub="profil">Ouvrir mon profil</button>',
+        )
+      : '';
+  if (atHealthyMin())
+    return box(
+      `Tu es au poids minimum sain pour ta taille (${fr(m)} kg). L’app ne vise plus de perte : tu manges selon tes besoins. Si tu veux encore perdre du poids, parles-en d’abord à ton médecin.`,
+      '<button class="primary grow" data-goal-stab>Stabiliser mon poids</button>',
+    );
+  if (tw >= 30 && tw < m)
+    return box(
+      `Ton poids visé (${fr(tw)} kg) est trop bas pour ta taille. Le minimum sain est <b>${fr(m)} kg</b> : l’app s’arrête à ce poids. Pour en savoir plus, parles-en à ton médecin.`,
+      `<button class="primary grow" data-safe-target>Viser ${fr(m)} kg</button>`,
+    );
+  return '';
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-safe-target]')) return;
+  const m = healthyMin();
+  if (m === null) return;
+  data.settings.targetWeight = m;
+  save();
+  renderAll();
+  toast(`Nouveau poids visé : ${fr(m)} kg.`);
+});
 function ruleBanners() {
   const b = [];
+  if (sansChiffres()) {
+    if (typeof repReminders === 'function') b.push(...repReminders());
+    const sh = typeof shopBanner === 'function' ? shopBanner() : '';
+    return sh ? [...b, sh] : b;
+  }
   // fiche #50 : sécurité d'abord, la perte trop rapide en allaitement passe en tête
   const fl = typeof fastLossBanner === 'function' ? fastLossBanner() : '';
   if (fl) b.push(fl);
+  const mb = typeof milkNoticeBanner === 'function' ? milkNoticeBanner() : '';
+  if (mb) b.push(mb);
+  const hw = healthyWeightBanner();
+  if (hw) b.push(hw);
   if (isPaused())
     b.push(
-      `<div class="alert info banner">${ico('pause')}<div class="banner-body">Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. En cas de maladie, suis les conseils de ton médecin.</div></div>`,
+      `<div class="alert info banner">${ico('pause')}<div class="banner-body">Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. ${recentBirth() && !prof().pause ? 'Si quelque chose t’inquiète, parles-en à ton médecin ou à ta sage-femme.' : 'En cas de maladie, suis les conseils de ton médecin.'}</div></div>`,
     );
   if (typeof stabBanner === 'function') {
     const sb = stabBanner();

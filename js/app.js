@@ -359,9 +359,15 @@ $('saveSettings').addEventListener('click', () => {
   const s = data.settings;
   s.startWeight = $('startWeight').value;
   s.startDate = $('startDate').value || s.startDate;
-  const tw = num($('targetWeight').value);
-  if (tw >= 30 && tw < num(s.startWeight)) s.targetWeight = tw;
-  else if ($('targetWeight').value) toast('Le poids cible doit être plus bas que le poids de départ.');
+  const tw = num($('targetWeight').value),
+    min = healthyMin();
+  let msg = 'Réglages enregistrés.';
+  if ($('targetWeight').value && tw !== num(s.targetWeight)) {
+    if (min === null) msg = 'Indique d’abord ta taille dans Mon profil. Poids cible non changé.';
+    else if (tw < min) msg = `Minimum sain pour ta taille : ${fr(min)} kg. Poids cible non changé.`;
+    else if (tw >= num(s.startWeight)) msg = 'Le poids cible doit être plus bas que le poids de départ.';
+    else s.targetWeight = tw;
+  }
   s.targetLoss = Math.min(maxLoss(), Math.max(0, num($('targetLoss').value, 0.5)));
   s.waterGoal = Math.max(0, num($('waterGoal').value));
   s.stepsGoal = Math.max(0, num($('stepsGoal').value));
@@ -371,7 +377,7 @@ $('saveSettings').addEventListener('click', () => {
   s.kcalMax = Math.max(kcalMin(), Math.round(num($('kcalMax').value, KCAL_MAX)));
   save();
   renderAll();
-  toast('Réglages enregistrés.');
+  toast(msg);
 });
 function csvCell(v) {
   return '"' + String(v ?? '').replace(/"/g, '""') + '"';
@@ -714,8 +720,7 @@ if (data.meta.migratedFrom && !data.meta.migrationShown) {
 $('profileSave').addEventListener('click', () => {
   const res = readProfileForm($('profileForm'));
   if (res.errors.length) {
-    $('profileErr').textContent = 'À corriger : ' + res.errors.join(' · ');
-    $('profileErr').classList.remove('hidden');
+    showProfileErrors($('profileErr'), $('profileForm'), res);
     return;
   }
   $('profileErr').classList.add('hidden');

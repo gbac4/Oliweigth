@@ -9,6 +9,7 @@ def new_user(page, deux_jours):
     page.fill("#ob-prenom", "Test")
     page.fill("#ob-age", "35")
     page.select_option("#ob-sexe", "F")
+    page.fill("#ob-taille", "165")
     page.fill("#ob-startWeight", "90")
     page.select_option("#ob-deuxJours", deux_jours)
     page.click("#obSave")

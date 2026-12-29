@@ -11,6 +11,7 @@ def new_phone(page):
 def fill_onboarding(page, age="32"):
     page.fill("#ob-prenom", "Test")
     page.fill("#ob-age", age)
+    page.fill("#ob-taille", "165")
     page.fill("#ob-startWeight", "90")
     page.fill("#ob-targetWeight", "75")
     page.select_option("#ob-sexe", "F")
@@ -54,6 +55,7 @@ def test_profile_edit_in_settings_and_summary(page):
     open_settings(page, "profil")
     page.fill("#pf-prenom", "Test")
     page.fill("#pf-age", "30")
+    page.fill("#pf-taille", "165")
     page.check("[data-pf=sante][value=anemie]")
     page.click("#profileSave")
     d = state(page)

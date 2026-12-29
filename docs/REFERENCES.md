@@ -13,8 +13,8 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 |---|---|---|---|---|
 | Besoins au repos | Mifflin-St Jeor | ✅ | Mifflin et al., *Am J Clin Nutr* 1990 ; recommandée par l'Academy of Nutrition and Dietetics | `energy.js` `energyBreakdown` |
 | Facteurs d'activité | 1,2 / 1,375 / 1,55 / 1,725 | ⚠️ | Usage courant, pas une norme officielle ; la personne choisit souvent un niveau trop haut | `energy.js` `ACTIVITY` |
-| Supplément d'allaitement | +330 kcal (0-6 mois), +400 (7 mois et +) | ✅ | Apports nutritionnels de référence (ANREF / DRI, Institute of Medicine 2005), repris par Santé Canada | `energy.js` |
-| Allaitement partiel | moitié du supplément | ⚠️ | Approximation de notre part | `energy.js` |
+| Supplément d'allaitement | +540 kcal (0-6 mois), +380 (7 mois et +) : coût du lait | ✅ | National Academies, *Dietary Reference Intakes for Energy* (2023), chap. 5. La table retire 140 kcal puisées dans les réserves (0-6 mois) ; nous ne les retirons pas, car le déficit les compte déjà. Repère plus élevé : FAO/OMS/UNU 2004 (675 et 460 kcal). Aucune valeur au-delà de 12 mois dans la table : on garde 380 | `energy.js` `MILK_KCAL` |
+| Allaitement mixte | 75 % (surtout le sein), 50 %, 25 % (surtout le biberon) du supplément | ✅ 75 % ; ⚠️ 50 et 25 % | Haisma et al., *Eur J Clin Nutr* 2003 : 603 g de lait/jour en allaitement partiel contre 806 en exclusif, soit 75 %. L'énergie suit la quantité de lait (FAO/OMS/UNU 2004) ; les parts de 50 et 25 % sont déclarées par la personne | `energy.js` `MILK_SHARE` |
 | Énergie d'un kg perdu | 7 700 kcal | ✅ | Règle classique ; Hall (NIH) montre qu'elle surestime la perte à long terme, d'où l'ajustement du §3 | `energy.js` `KCAL_PER_KG` |
 | Déficit maximal | 25 % des besoins, 500 kcal en allaitement (1 000 sinon) | ⚠️ | Prudence | `energy.js` |
 | Grossesse | aucun déficit | ✅ | Santé Canada : la grossesse n'est pas une période de perte de poids | `rules.js` `isPaused` |
@@ -27,6 +27,11 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 | Plancher hors allaitement | 1 500 kcal/jour | ⚠️ | Plus prudent que le repère courant (1 200 femmes / 1 500 hommes) | `rules.js` `kcalMin` |
 | Perte maximale en allaitement | 0,5 kg/semaine | ⚠️ | S'appuie sur des études où ce rythme n'a pas nui à la croissance du bébé (Lovelady et al., *NEJM* 2000) | `rules.js` `maxLoss` |
 | Perte maximale hors allaitement | 1 % du poids, au plus 1 kg/semaine | ⚠️ | Repère courant (0,5 à 1 kg/semaine) | `rules.js` `maxLoss` |
+| Poids visé minimum | IMC de 18,5 | ✅ | Seuil d'insuffisance pondérale (OMS ; Santé Canada, lignes directrices pour la classification du poids chez les adultes, 2003). Limite : ce classement n'est pas prévu pour les femmes enceintes ou qui allaitent ; ici il sert seulement de plancher à l'objectif | `rules.js` `healthyMin` |
+| Troubles alimentaires | Ni calories ni poids affichés | ⚠️ choix de prudence | *Journal of Eating Disorders* 2024 (s40337-024-01069-x) : suivi du poids et des calories associé au risque, sens du lien non établi | `sante.js` |
+| Diabète avec médicaments | Poids stable jusqu'à l'accord d'un professionnel | ⚠️ choix de prudence | Diabète Québec, *Hypoglycémie* : repas sauté ou retardé, médicaments qui stimulent l'insuline ; Diabète Canada, lignes directrices 2018, hypoglycémie | `sante.js` |
+| Maladie des reins | Poids stable jusqu'à l'accord d'un professionnel | ⚠️ choix de prudence | NIDDK : diététiste spécialisée ; *American Family Physician*, mars 2025 | `sante.js` |
+| Repos après l'accouchement | Jusqu'à la fin du mois suivant | ⚠️ choix de prudence | Lovelady 2000 : programme commencé à 4 semaines ; Institute of Medicine 1991 : après le premier mois | `sante.js` `recentBirth` |
 | Zone tolérée au-dessus du budget | +150 kcal | ⚠️ | Choix d'affichage | `kcal.js` `ZONE_MIN` |
 | Calories de la marche | non ajoutées au budget | ⚠️ | Les montres surestiment la dépense (Shcherbina et al., 2017) | — |
 
@@ -38,6 +43,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 | Pas d'ajustement | −100 kcal (perte trop lente) / +150 (trop rapide) ; ±100 en stabilisation | ⚠️ | `energy.js` `kcalSuggestion` |
 | Fréquence et cumul | au plus toutes les 3 semaines, total ±300 kcal, toujours validé par la personne | ⚠️ | `energy.js` `ADJ_MAX` |
 | Perte trop rapide en allaitement | dès 14 jours, tendance sur 14 jours > 1 kg/semaine → alerte + proposition de +150 kcal/jour (rappel après 7 jours) | ⚠️ | `alertes.js` |
+| Perte un peu rapide en allaitement | > 0,5 kg/semaine, soit environ 2 kg/mois → message doux + même proposition. Dès 21 jours, 1re semaine ignorée, tendance sur 14 à 21 jours ; silence 3 semaines après un ajustement | ✅ seuil ; ⚠️ durées | `alertes.js` `SOFT_BF_LOSS`. Source du seuil : Institute of Medicine, *Nutrition During Lactation* (1991), chap. 5 : plus de 2 kg/mois après le 1er mois est déconseillé ; soutenu par Lovelady et al., *NEJM* 2000 (essai de 40 femmes en surpoids, 0,5 kg/semaine, 10 semaines) |
 | Stabiliser | fourchette ±1 kg ; réaction si la tendance dépasse ±0,25 kg/semaine | ⚠️ | `energy.js`, `rules.js` |
 
 ## 4. Repas et portions
@@ -78,7 +84,7 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 ## À faire valider par une diététiste (par ordre de priorité)
 
 1. Planchers : 1 800 kcal en allaitement, 1 500 kcal sinon.
-2. Pertes maximales : 0,5 kg/semaine en allaitement ; 1 %, au plus 1 kg, sinon.
+2. Pertes maximales, et seuil de l'alerte forte en allaitement (1 kg/semaine, sans source officielle) : 0,5 kg/semaine en allaitement ; 1 %, au plus 1 kg, sinon.
 3. Déficit maximal (25 %, 500 kcal en allaitement) et allaitement partiel compté à moitié.
 4. Ajustements selon les pesées : pas de −100 / +150, toutes les 3 semaines, ±300 au total.
 5. Rééquilibrage d'un plat plus riche (collation, −15 %, étalement sur 3 jours).

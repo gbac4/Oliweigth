@@ -69,6 +69,7 @@ function isDate(s) {
 
 // Message en bas de l'écran. Avec undo : bouton « Annuler » pendant 4 s (seul le dernier geste est annulé).
 function toast(t, undo) {
+  if (sansChiffres() && !(t = sansKcal(t)).trim()) return;
   const el = $('toast');
   el.textContent = t;
   el.classList.toggle('has-undo', !!undo);

@@ -29,7 +29,8 @@ function goalStats() {
   const s = data.settings,
     ws = weightsWithStart(),
     start = num(s.startWeight, ws[0]?.kg || 0),
-    target = num(s.targetWeight),
+    // jamais sous le poids minimum sain, même si un ancien objectif est plus bas
+    target = num(s.targetWeight) >= 30 ? Math.max(num(s.targetWeight), healthyMin() || 0) : 0,
     cur = ws.length ? num(ws[ws.length - 1].kg) : start,
     lastDate = ws.length ? ws[ws.length - 1].date : todayISO();
   // poids cible vide ou absurde : pas d'objectif (avant, il comptait pour 0 kg : dates et étapes fausses)

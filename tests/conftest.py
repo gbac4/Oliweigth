@@ -100,3 +100,10 @@ def open_settings(page, sub):
     page.click("[data-screen=settings]")
     page.click(f"#setList [data-sub={sub}]")
 
+
+
+def new_day(pg, iso):
+    """Avance l'horloge du test et rouvre l'app (données gardées)."""
+    pg.evaluate("t => localStorage.setItem('__now', t)", iso)
+    pg.reload()
+    pg.wait_for_timeout(300)

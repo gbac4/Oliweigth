@@ -3,11 +3,19 @@
    Calcul local, sans IA, avec les méthodes utilisées par les diététistes :
    1. dépense au repos : Mifflin-St Jeor (Academy of Nutrition and Dietetics), poids de la dernière pesée ;
    2. × facteur d'activité ;
-   3. + allaitement : +330 kcal (0-6 mois), +400 (7 mois et +), moitié si allaitement partiel (ANREF) ;
+   3. + allaitement : coût du lait, +540 kcal (0-6 mois), +380 (7 mois et +), selon la part de lait maternel ;
    4. − déficit = perte visée × 7 700 / 7, plafonné à 25 % des besoins et à 500 kcal en allaitement ;
    5. jamais sous le plancher (kcalMin), pas de déficit en pause ou grossesse.
    La formule est une estimation (±10 %) : la tendance des pesées sert ensuite à ajuster. */
 const ACTIVITY = {sedentaire: 1.2, legere: 1.375, moderee: 1.55, elevee: 1.725};
+/* Coût de la production de lait (National Academies, DRI for Energy, 2023). On ne retire pas les 140 kcal que la
+   table suppose puisées dans les réserves : le déficit de l'étape 4 les compte déjà (sinon double compte). */
+const MILK_KCAL = {'0-6': 540, '7+': 380};
+// Part du lait maternel. « partiel » = surtout le sein : 603 contre 806 g/jour mesurés, soit 75 % (Haisma, 2003).
+const MILK_SHARE = {exclusif: 1, partiel: 0.75, moitie: 0.5, biberon: 0.25};
+function milkKcal(p) {
+  return Math.round((MILK_KCAL[babyAge(p)] || MILK_KCAL['0-6']) * (MILK_SHARE[p.allaitementType] || 1));
+}
 const KCAL_PER_KG = 7700;
 const ADJ_MAX = 300; // ajustement cumulé maximal, en plus ou en moins
 // Moments gardés selon le nombre de repas : 0 petit-déj, 1 collation 11 h, 2 dîner, 3 collation 15 h 30, 4 souper
@@ -35,11 +43,14 @@ function energyBreakdown() {
   const bmr = 10 * w + 6.25 * h - 5 * a + (p.sexe === 'H' ? 5 : -161),
     act = ACTIVITY[p.activite] || 1.2,
     tdee = bmr * act,
-    lact = isBreastfeeding() ? (p.bebeAge === '7+' ? 400 : 330) * (p.allaitementType === 'partiel' ? 0.5 : 1) : 0,
+    lact = isBreastfeeding() ? milkKcal(p) : 0,
     maint = tdee + lact,
     paused = isPaused(),
     deficit = paused ? 0 : Math.min((weeklyLoss() * KCAL_PER_KG) / 7, maint * 0.25, isBreastfeeding() ? 500 : 1000),
-    adj = paused ? 0 : clamp(num(data.settings.kcalAdjust), -ADJ_MAX, ADJ_MAX),
+    // au poids minimum sain, une ancienne baisse du budget ne s'applique plus
+    adj = paused
+      ? 0
+      : clamp(num(data.settings.kcalAdjust), goal() === 'perdre' && atHealthyMin() ? 0 : -ADJ_MAX, ADJ_MAX),
     raw = maint - deficit + adj,
     target = Math.max(kcalMin(), Math.round(raw / 10) * 10);
   return {w, bmr, act, tdee, lact, maint, deficit, adj, target, floored: raw < kcalMin()};
@@ -279,10 +290,12 @@ function switchToStabilize(w) {
 }
 // En mode « perdre », poids visé atteint → proposer de stabiliser. En mode « stabiliser », hors fourchette → le dire.
 function stabBanner() {
+  if (isPaused()) return ''; // après un accouchement ou malade, le poids bouge : rien à dire
   const s = data.settings,
     cur = currentWeight();
   if (goal() === 'perdre') {
     const tw = num(s.targetWeight);
+    if (atHealthyMin()) return ''; // healthyWeightBanner s'en charge
     if (!(tw >= 30) || !(cur > 0) || cur > tw || s.stabOfferDismissed === tw) return '';
     return `<div class="alert banner">${ico('info')}<div class="banner-body">Tu as atteint ton poids visé (${fr(tw)} kg) ! On passe à l’objectif <b>stabiliser</b> : tu manges selon tes besoins et l’app surveille une fourchette de ±1 kg.<div class="row wrap" style="margin-top:8px"><button class="primary grow" data-goal-stab>Oui, stabiliser</button><button data-goal-stab-no>Continuer à perdre</button></div></div></div>`;
   }
@@ -365,6 +378,7 @@ function computeRebalance(date) {
   let extra = act
     .filter(isFull)
     .reduce((t, i) => t + partsKcal(effCode(date, i), altParts(date, i)) - Math.round(plannedKcal(date, i) * pf(i)), 0);
+  if (sansChiffres()) extra = 0; // jamais de compensation dans ce mode
   // les réductions déjà faites sur des repas notés restent acquises
   const out = {};
   Object.entries(l.rebal || {}).forEach(([i, v]) => {
@@ -420,6 +434,7 @@ function computeRebalance(date) {
 }
 // excédent reçu des jours précédents : jour J−k donne au plus 100 kcal, à partir de son reste
 function carryIn(date) {
+  if (sansChiffres()) return 0; // jamais de compensation dans ce mode
   let c = 0;
   for (let k = 1; k <= CARRY_DAYS; k++) {
     const out = num(data.logs?.[shiftDate(date, -k)]?.carryOut);

@@ -14,15 +14,15 @@ def base(**p):
 def test_breastfeeding_woman(page):
     load_state(page, base(allaitement=True, bebeAge="0-6", allaitementType="exclusif"))
     e = page.evaluate("energyBreakdown()")
-    # repos = 1160 + 1031,25 − 185 − 161 = 1845,25 ; × 1,375 ; + 330 ; − 500 (plafond allaitement)
-    assert round(e["bmr"]) == 1845 and e["lact"] == 330 and e["deficit"] == 500
-    assert e["target"] == round((1845.25 * 1.375 + 330 - 500) / 10) * 10
+    # repos = 1160 + 1031,25 − 185 − 161 = 1845,25 ; × 1,375 ; + 540 ; − 500 (plafond allaitement)
+    assert round(e["bmr"]) == 1845 and e["lact"] == 540 and e["deficit"] == 500
+    assert e["target"] == round((1845.25 * 1.375 + 540 - 500) / 10) * 10
     assert page.evaluate("kcalLimit()") == e["target"]
 
 
 def test_partial_and_older_baby(page):
     load_state(page, base(allaitement=True, bebeAge="7+", allaitementType="partiel"))
-    assert page.evaluate("energyBreakdown().lact") == 200
+    assert page.evaluate("energyBreakdown().lact") == 285  # 380 × 75 %
 
 
 def test_man_never_breastfeeding_and_floor(page):
@@ -98,9 +98,9 @@ def test_onboarding_hides_breastfeeding_for_men(page):
     page.wait_for_timeout(300)
     assert page.is_hidden("#ob-allaitement")
     page.select_option("#ob-sexe", "F")
-    assert page.is_visible("#ob-allaitement") and page.is_hidden("#ob-bebeAge")
+    assert page.is_visible("#ob-allaitement") and page.is_hidden("#ob-bebeNaissance")
     page.select_option("#ob-allaitement", "oui")
-    assert page.is_visible("#ob-bebeAge")
+    assert page.is_visible("#ob-bebeNaissance")
     page.select_option("#ob-sexe", "H")
     assert page.is_hidden("#ob-allaitement")
 
