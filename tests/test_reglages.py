@@ -187,5 +187,8 @@ def test_profile_banner_opens_profile_page(page):
 
 
 def test_rights_notice_in_settings(page):
+    from test_energy import base
+
+    load_state(page, base())
     page.click("[data-screen=settings]")
     assert "© 2026 Bertrand Guehoada. Tous droits réservés." in page.inner_text("#setFoot")
