@@ -2,6 +2,12 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.28.0 — 2026-12-28 (kg ou livres, cm ou pieds et pouces)
+- Unités au choix dans l’inscription, Mon profil, Pesée et Réglages. Pesées, objectif, graphique et alertes suivent l’unité choisie. Les aliments restent en grammes.
+- Les données restent en kg et en cm : changer d’unité ne modifie jamais une valeur. Le résumé pour Bertrand et l’export CSV restent en kg.
+- L’équivalent s’affiche sous la case (« 187 kg = 412 lb »).
+- Si la valeur semble tapée dans la mauvaise unité, l’app demande « en kg ou en livres ? », sans bloquer ni commenter.
+
 ## 3.27.1 — 2026-12-28 (droits d’auteur)
 - Mention « © 2026 Bertrand Guehoada. Tous droits réservés. » : fichier LICENSE, README et bas des Réglages.
 

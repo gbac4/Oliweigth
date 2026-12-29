@@ -81,13 +81,13 @@ function healthyWeightBanner() {
       : '';
   if (atHealthyMin())
     return box(
-      `Tu es au poids minimum sain pour ta taille (${fr(m)} kg). L’app ne vise plus de perte : tu manges selon tes besoins. Si tu veux encore perdre du poids, parles-en d’abord à ton médecin.`,
+      `Tu es au poids minimum sain pour ta taille (${kgT(safeKg(m))}). L’app ne vise plus de perte : tu manges selon tes besoins. Si tu veux encore perdre du poids, parles-en d’abord à ton médecin.`,
       '<button class="primary grow" data-goal-stab>Stabiliser mon poids</button>',
     );
   if (tw >= 30 && tw < m)
     return box(
-      `Ton poids visé (${fr(tw)} kg) est trop bas pour ta taille. Le minimum sain est <b>${fr(m)} kg</b> : l’app s’arrête à ce poids. Pour en savoir plus, parles-en à ton médecin.`,
-      `<button class="primary grow" data-safe-target>Viser ${fr(m)} kg</button>`,
+      `Ton poids visé (${kgT(tw)}) est trop bas pour ta taille. Le minimum sain est <b>${kgT(safeKg(m))}</b> : l’app s’arrête à ce poids. Pour en savoir plus, parles-en à ton médecin.`,
+      `<button class="primary grow" data-safe-target>Viser ${kgT(safeKg(m))}</button>`,
     );
   return '';
 }
@@ -95,10 +95,10 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('[data-safe-target]')) return;
   const m = healthyMin();
   if (m === null) return;
-  data.settings.targetWeight = m;
+  data.settings.targetWeight = safeKg(m);
   save();
   renderAll();
-  toast(`Nouveau poids visé : ${fr(m)} kg.`);
+  toast(`Nouveau poids visé : ${kgT(safeKg(m))}.`);
 });
 function ruleBanners() {
   const b = [];
@@ -126,7 +126,7 @@ function ruleBanners() {
   if (rl !== null && !isPaused())
     b.push(
       rl > 0
-        ? `<div class="alert banner">${ico('info')}<div class="banner-body">Ton objectif de perte est trop rapide pour ton profil. En mangeant au minimum sûr (${fmtK(kcalMin())} kcal), le rythme réaliste est d’environ <b>${fr(rl, 2)} kg par semaine</b>. Tu peux baisser l’objectif dans Réglages : ce n’est pas un échec, c’est ton rythme.</div></div>`
+        ? `<div class="alert banner">${ico('info')}<div class="banner-body">Ton objectif de perte est trop rapide pour ton profil. En mangeant au minimum sûr (${fmtK(kcalMin())} kcal), le rythme réaliste est d’environ <b>${kgT(rl, 2)} par semaine</b>. Tu peux baisser l’objectif dans Réglages : ce n’est pas un échec, c’est ton rythme.</div></div>`
         : `<div class="alert banner">${ico('info')}<div class="banner-body">Ton corps dépense environ ${fmtK(energyBreakdown().maint)} kcal par jour, moins que le minimum sûr (${fmtK(kcalMin())}). On ne descend pas plus bas : la perte viendra surtout de l’activité (marche quotidienne). Parles-en à ton médecin ou à une diététiste si tu veux aller plus loin.</div></div>`,
     );
   if (typeof repReminders === 'function') b.push(...repReminders());
@@ -153,7 +153,7 @@ function applyRulesToUI() {
   if (lab)
     lab.textContent =
       goal() === 'perdre'
-        ? `Perte visée (kg/semaine, maximum ${fr(maxLoss())})`
+        ? `Perte visée (${uw()}/semaine, maximum ${kgN(maxLoss())})`
         : 'Perte visée : sans objet (objectif « stabiliser »)';
   const tl = $('targetLoss');
   if (tl) {

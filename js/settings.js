@@ -15,6 +15,8 @@ function renderSettings() {
     'cutoffTime',
     'kcalMax',
   ].forEach((k) => ($(k).value = s[k] ?? ''));
+  uRefreshAll($('settings'));
+  uRefreshAll($('weigh'));
   const lb = data.meta.lastBackup;
   $('backupInfo').textContent = lb
     ? 'Dernière sauvegarde : ' + new Date(lb).toLocaleDateString('fr-FR', {day: 'numeric', month: 'long'})
@@ -62,13 +64,7 @@ function renderSettingsList() {
     [
       p.prenom,
       p.age ? p.age + ' ans' : '',
-      hasTca(p)
-        ? ''
-        : goal() === 'stabiliser'
-          ? 'Stabiliser'
-          : s.targetWeight
-            ? 'Viser ' + fr(s.targetWeight) + ' kg'
-            : '',
+      hasTca(p) ? '' : goal() === 'stabiliser' ? 'Stabiliser' : s.targetWeight ? 'Viser ' + kgT(s.targetWeight) : '',
     ]
       .filter(Boolean)
       .join(' · ') || 'À compléter',

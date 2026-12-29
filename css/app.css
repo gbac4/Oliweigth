@@ -1974,3 +1974,40 @@ body.sans-chiffres #today details.fold:not(.chiffres) {
     transition: none;
   }
 }
+
+/* v3.28.0 : unités au choix (js/unites.js) */
+.u-alt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.u-alt.hidden {
+  display: none;
+}
+.u-alt input {
+  flex: 1;
+  min-width: 0;
+}
+.u-eq {
+  min-height: 18px;
+  margin-top: 4px;
+}
+.u-seg {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-bottom: 6px;
+  border: 1px solid var(--btn-line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.u-seg button {
+  border: 0;
+  border-radius: 0;
+  min-height: 44px;
+  min-width: 64px;
+  background: transparent;
+}
+.u-seg button.active {
+  background: var(--brand);
+  color: var(--on-brand);
+}

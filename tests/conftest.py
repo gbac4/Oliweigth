@@ -134,7 +134,7 @@ def onboard(pg, finish=True, until=None, later=False, **answers):
             if el.is_visible():
                 el.select_option(v) if el.evaluate("e => e.tagName") == "SELECT" else el.fill(v)
         pg.click("#obLater" if later and pg.is_visible("#obLater") else "#obNext")
-        if pg.is_visible("#obErr"):
+        if pg.is_visible("#obErr") or pg.locator(".u-ask").count():
             return
     if finish:
         pg.click("#obDone")
