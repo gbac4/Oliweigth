@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.30.0 — 2026-12-29 (besoins mieux calculés)
+- Le budget utilise les équations de 2023 des National Academies, reprises par Santé Canada, pour les femmes et les hommes. L’ancien calcul comptait trop peu l’énergie d’une journée, surtout pour les personnes peu actives.
+- Profils déjà en place : le budget monte de 150 kcal par semaine au maximum, pas d’un coup. La montée s’arrête si le poids dépasse de plus de 1 kg celui du départ.
+- Le budget reste le même si les pesées montrent qu’il est déjà juste (perte plus lente que prévu, budget déjà baissé, poids stable voulu et tenu).
+- Nouvelles inscriptions : nouvelles équations dès le départ.
+- Limite connue : avec 3 repas et un budget élevé, les portions sont plafonnées (× 1,6) et les menus restent sous le budget.
+
 ## 3.29.1 — 2026-12-29 (question retirée)
 - « Personnes à la maison » n’est plus demandé : la réponse ne changeait rien dans l’app. Les réponses déjà données sont gardées.
 

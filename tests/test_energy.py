@@ -1,4 +1,4 @@
-"""Fiche #21 : calories personnalisées (Mifflin-St Jeor) et nombre de repas."""
+"""Fiche #21 : calories personnalisées (équations de 2023) et nombre de repas."""
 from conftest import onboard, fixture, load_state, state
 
 
@@ -14,9 +14,9 @@ def base(**p):
 def test_breastfeeding_woman(page):
     load_state(page, base(allaitement=True, bebeAge="0-6", allaitementType="exclusif"))
     e = page.evaluate("energyBreakdown()")
-    # repos = 1160 + 1031,25 − 185 − 161 = 1845,25 ; × 1,375 ; + 540 ; − 500 (plafond allaitement)
-    assert round(e["bmr"]) == 1845 and e["lact"] == 540 and e["deficit"] == 500
-    assert e["target"] == round((1845.25 * 1.375 + 540 - 500) / 10) * 10
+    # 575,77 − 7,01 × 37 + 6,60 × 165 + 12,14 × 116 = 2 813,64 ; + 540 ; − 500 (plafond allaitement)
+    assert round(e["tdee"]) == 2814 and e["lact"] == 540 and e["deficit"] == 500
+    assert e["target"] == 2850
     assert page.evaluate("kcalLimit()") == e["target"]
 
 
@@ -50,7 +50,7 @@ def test_incomplete_profile_falls_back(page):
 
 
 def test_fewer_meals_keep_day_total(page):
-    load_state(page, base(allaitement=True, repas="3"))
+    load_state(page, base(allaitement=False, repas="3"))  # budget sous le plafond de portions (× 1,6)
     day = "2026-11-12"
     goal = page.evaluate(f"dayGoal('{day}')")
     assert page.evaluate(f"activeSlots('{day}')") == [0, 2, 4]

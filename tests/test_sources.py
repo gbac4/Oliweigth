@@ -33,20 +33,6 @@ def test_mixed_feeding_choices_in_profile(page):
     assert page.evaluate("energyBreakdown().lact") == 270
 
 
-def test_notice_once_with_old_and_new_budget(page):
-    load_state(page, bf())
-    b = page.inner_text("#banners").replace("\u202f", " ").replace("\u00a0", " ")
-    assert "de 2 370 à 2 580 kcal" in b
-    page.click("[data-milk-ok]")
-    page.reload()
-    assert page.locator("[data-milk-ok]").count() == 0
-
-
-def test_no_notice_without_breastfeeding(page):
-    load_state(page, base(allaitement=False))
-    assert page.locator("[data-milk-ok]").count() == 0
-
-
 def test_sources_page_is_honest_and_links_are_safe(page):
     load_state(page, bf())
     open_settings(page, "sources")

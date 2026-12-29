@@ -32,6 +32,7 @@ function renderSettings() {
 }
 function renderAll() {
   syncCare();
+  syncRamp();
   applyCareUI();
   renderToday();
   renderMenus();

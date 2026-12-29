@@ -110,7 +110,7 @@ function ruleBanners() {
   // fiche #50 : sécurité d'abord, la perte trop rapide en allaitement passe en tête
   const fl = typeof fastLossBanner === 'function' ? fastLossBanner() : '';
   if (fl) b.push(fl);
-  const mb = typeof milkNoticeBanner === 'function' ? milkNoticeBanner() : '';
+  const mb = typeof rampBanner === 'function' ? rampBanner() : '';
   if (mb) b.push(mb);
   const hw = healthyWeightBanner();
   if (hw) b.push(hw);

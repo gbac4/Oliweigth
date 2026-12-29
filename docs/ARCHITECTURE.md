@@ -42,7 +42,8 @@ Scripts classiques chargés dans l'ordre de `index.html`, sans bundler : chaque 
 | `js/util.js` | dates, formats, échappement HTML, toast |
 | `js/store.js` | stockage, reprise des anciennes versions, correctifs de données (`PATCHES`) |
 | `js/rules.js` | règles santé (objectif, allaitement, plancher) |
-| `js/energy.js` | budget calorique (Mifflin-St Jeor), portions, rééquilibrage |
+| `js/energy.js` | budget calorique (équations de 2023), portions, rééquilibrage |
+| `js/montee.js` | passage par étapes aux équations de 2023 pour les profils déjà en place |
 | `js/kcal.js` | calories du jour, zone, repas complets |
 | `js/foods.js` · `js/pantry.js` | table des aliments, ingrédients absents |
 | `js/recipes.js` · `js/creator.js` | banque de recettes, rotation, « Créer ma recette » |

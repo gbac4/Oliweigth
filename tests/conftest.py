@@ -31,7 +31,8 @@ def browser():
 
 # Mise à jour ponctuelle (menus refaits pour toutes, déc. 2026) : déjà « faite » dans les données de test,
 # pour que les tests du comportement normal restent valables. test_banque la teste à part (fresh_fixture).
-ONE_OFF_PATCHES = ["menus-refaits-2026-12"]
+# formule-2023 : montée par étapes, testée à part (test_formule.py)
+ONE_OFF_PATCHES = ["menus-refaits-2026-12", "formule-2023"]
 
 
 def fresh_fixture(name):

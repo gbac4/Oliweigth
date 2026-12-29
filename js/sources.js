@@ -4,11 +4,17 @@
    Garder identique à docs/REFERENCES.md. Un choix de l'app est toujours annoncé comme tel. */
 const SOURCES = [
   {
-    t: 'Énergie que ton corps utilise au repos',
-    v: 'Formule de Mifflin-St Jeor : poids, taille, âge et sexe.',
-    n: 'La plus fiable des formules comparées, mais une formule reste une moyenne : l’écart peut dépasser 10 % chez une personne. Tes pesées servent ensuite à corriger.',
+    t: 'Énergie que ton corps dépense dans une journée',
+    v: 'Équations de 2023, selon le sexe, l’âge, la taille, le poids et l’activité.',
+    n: 'Établies à partir de la dépense mesurée chez des personnes dans leur vie normale. C’est une moyenne : l’erreur est d’environ 190 kcal par jour chez les femmes et 270 chez les hommes. Tes pesées servent ensuite à corriger. Ces équations commencent à 19 ans ; à 18 ans, l’app utilise les mêmes.',
     ok: true,
-    s: [['Frankenfield et collègues, 2005', 'https://doi.org/10.1016/j.jada.2005.02.005']],
+    s: [
+      ['National Academies (États-Unis et Canada), 2023', 'https://www.nationalacademies.org/read/26818/chapter/2'],
+      [
+        'Santé Canada, 2023',
+        'https://www.canada.ca/fr/sante-canada/services/aliments-nutrition/saine-alimentation/apports-nutritionnels-reference/tableaux/equations-servant-estimer-besoin-energetique.html',
+      ],
+    ],
   },
   {
     t: 'Fabriquer le lait',
@@ -85,9 +91,9 @@ const SOURCES = [
     s: [],
   },
   {
-    t: 'Activité physique',
-    v: 'Énergie au repos multipliée par 1,2 à 1,725.',
-    n: 'Repère très utilisé, mais pas une norme officielle.',
+    t: 'Budget qui monte par étapes',
+    v: '150 kcal de plus par semaine au maximum.',
+    n: 'Pour les personnes déjà inscrites avant la nouvelle formule : pas de grosses portions d’un coup. La montée s’arrête si le poids augmente.',
     ok: false,
     s: [],
   },
@@ -109,21 +115,3 @@ function renderSources() {
     ).join('') +
     '<p class="small muted">Ces organismes et ces auteurs n’ont pas évalué OliWeight. Les chiffres sont des moyennes : si tu as une maladie, si tu allaites ou si quelque chose t’inquiète, demande l’avis de ton médecin ou d’une diététiste.</p>';
 }
-/* Annonce unique aux personnes qui allaitent déjà : leur budget change avec la 3.25.0 */
-function milkNoticeBanner() {
-  if (!data.meta.laitNotice || !isBreastfeeding() || isPaused() || careKey()) return '';
-  const e = energyBreakdown();
-  if (!e) return '';
-  const p = prof(),
-    m0 = e.tdee + (babyAge(p) === '7+' ? 400 : 330) * (p.allaitementType === 'partiel' ? 0.5 : 1),
-    d0 = Math.min((weeklyLoss() * KCAL_PER_KG) / 7, m0 * 0.25, 500),
-    old = Math.max(kcalMin(), Math.round((m0 - d0 + e.adj) / 10) * 10);
-  if (old === e.target) return '';
-  return `<div class="alert info banner">${ico('info')}<div class="banner-body">Ton budget passe de ${fmtK(old)} à <b>${fmtK(e.target)} kcal par jour</b>. L’énergie qu’il faut pour fabriquer ton lait est maintenant mieux comptée, avec les tables de 2023.<div class="row wrap" style="margin-top:8px"><button class="grow" data-goto="settings" data-sub="sources">Voir nos sources</button><button class="primary" data-milk-ok>Compris</button></div></div></div>`;
-}
-document.addEventListener('click', (ev) => {
-  if (!ev.target.closest('[data-milk-ok]')) return;
-  delete data.meta.laitNotice;
-  save();
-  renderAll();
-});

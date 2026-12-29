@@ -1,13 +1,34 @@
 'use strict';
 /* OliWeight — budget de calories personnalisé et nombre de repas (fiche #21)
-   Calcul local, sans IA, avec les méthodes utilisées par les diététistes :
-   1. dépense au repos : Mifflin-St Jeor (Academy of Nutrition and Dietetics), poids de la dernière pesée ;
-   2. × facteur d'activité ;
+   Calcul local, sans IA :
+   1. dépense de toute la journée : équations 2023 des National Academies, reprises par Santé Canada (sexe, âge,
+      taille, poids de la dernière pesée) ;
+   2. une équation par niveau d'activité (avant la 3.30.0 : Mifflin-St Jeor × un facteur sans source officielle) ;
    3. + allaitement : coût du lait, +540 kcal (0-6 mois), +380 (7 mois et +), selon la part de lait maternel ;
    4. − déficit = perte visée × 7 700 / 7, plafonné à 25 % des besoins et à 500 kcal en allaitement ;
    5. jamais sous le plancher (kcalMin), pas de déficit en pause ou grossesse.
    La formule est une estimation (±10 %) : la tendance des pesées sert ensuite à ajuster. */
-const ACTIVITY = {sedentaire: 1.2, legere: 1.375, moderee: 1.55, elevee: 1.725};
+/* Dépense totale par jour, adultes de 19 ans et plus (kcal) : base − âge × (ans) + taille × (cm) + poids × (kg).
+   À 18 ans, on utilise aussi l'équation des adultes (choix de l'app, annoncé dans les sources). */
+const TEE_AGE = {F: 7.01, H: 10.83};
+const TEE = {
+  F: {
+    sedentaire: [584.9, 5.72, 11.71],
+    legere: [575.77, 6.6, 12.14],
+    moderee: [710.25, 6.54, 12.34],
+    elevee: [511.83, 9.07, 12.56],
+  },
+  H: {
+    sedentaire: [753.07, 6.5, 14.1],
+    legere: [581.47, 8.3, 14.94],
+    moderee: [1004.82, 6.52, 15.91],
+    elevee: [-517.88, 15.61, 19.11],
+  },
+};
+function dailyNeeds(sexe, age, cm, kg, activite) {
+  const [base, h, w] = TEE[sexe][activite] || TEE[sexe].sedentaire;
+  return base - TEE_AGE[sexe] * age + h * cm + w * kg;
+}
 /* Coût de la production de lait (National Academies, DRI for Energy, 2023). On ne retire pas les 140 kcal que la
    table suppose puisées dans les réserves : le déficit de l'étape 4 les compte déjà (sinon double compte). */
 const MILK_KCAL = {'0-6': 540, '7+': 380};
@@ -40,9 +61,7 @@ function energyBreakdown() {
     h = num(p.taille),
     a = num(p.age);
   if (!(p.sexe === 'F' || p.sexe === 'H') || !(w >= 30) || !(h >= 120) || !(a >= 18)) return null;
-  const bmr = 10 * w + 6.25 * h - 5 * a + (p.sexe === 'H' ? 5 : -161),
-    act = ACTIVITY[p.activite] || 1.2,
-    tdee = bmr * act,
+  const tdee = dailyNeeds(p.sexe, a, h, w, p.activite),
     lact = isBreastfeeding() ? milkKcal(p) : 0,
     maint = tdee + lact,
     paused = isPaused(),
@@ -51,9 +70,10 @@ function energyBreakdown() {
     adj = paused
       ? 0
       : clamp(num(data.settings.kcalAdjust), goal() === 'perdre' && atHealthyMin() ? 0 : -ADJ_MAX, ADJ_MAX),
-    raw = maint - deficit + adj,
+    cut = rampCut(), // passage par étapes à la formule de 2023 (js/montee.js)
+    raw = maint - deficit + adj - cut,
     target = Math.max(kcalMin(), Math.round(raw / 10) * 10);
-  return {w, bmr, act, tdee, lact, maint, deficit, adj, target, floored: raw < kcalMin()};
+  return {w, tdee, lact, maint, deficit, adj, cut, target, floored: raw + cut < kcalMin()};
 }
 // Perte réaliste (kg/sem) si on mange au minimum sûr : quand l'objectif demandé est trop rapide
 function realisticLoss() {
@@ -70,10 +90,13 @@ function energyText() {
   if (!e)
     return 'Complète sexe, âge, taille et poids dans ton profil pour un budget calculé pour toi. En attendant, la limite manuelle ci-dessus s’applique.';
   const parts = [
-    `repos ${fmtK(e.bmr)} × activité ${fr(e.act, 3)} = ${fmtK(e.tdee)}`,
+    `dépense de la journée ${fmtK(e.tdee)}`,
     e.lact ? `+ allaitement ${fmtK(e.lact)}` : '',
     e.deficit ? `− perte visée ${fmtK(e.deficit)}` : '',
     e.adj ? `${e.adj > 0 ? '+' : '−'} ajustement ${fmtK(Math.abs(e.adj))}` : '',
+    e.cut
+      ? `${e.cut > 0 ? '−' : '+'} ${data.settings.rampe?.fixe ? 'calage sur ton budget d’avant' : 'étapes à venir'} ${fmtK(Math.abs(e.cut))}`
+      : '',
   ].filter(Boolean);
   const rl = realisticLoss(),
     slow =
@@ -165,12 +188,12 @@ function kcalSuggestion(today = todayISO()) {
   if (!t) return null;
   if (goal() === 'stabiliser') {
     if (t.loss > 0.25) return {delta: 100, loss: t.loss, why: 'stab-down'};
-    if (t.loss < -0.25) return {delta: -100, loss: t.loss, why: 'stab-up'};
+    if (t.loss < -0.25 && !rampRecent(today)) return {delta: -100, loss: t.loss, why: 'stab-up'};
     return null;
   }
   const target = weeklyLoss();
   if (t.loss > maxLoss() + 0.1) return {delta: 150, loss: t.loss, why: 'fast'};
-  if (target > 0 && t.loss < target - 0.2) {
+  if (target > 0 && t.loss < target - 0.2 && !rampRecent(today)) {
     if (e.target - 100 < kcalMin() || e.adj - 100 < -ADJ_MAX) return {delta: 0, loss: t.loss, why: 'floor'};
     return {delta: -100, loss: t.loss, why: 'slow'};
   }
