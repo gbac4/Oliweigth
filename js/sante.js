@@ -105,6 +105,16 @@ function careBanners() {
         '<div class="row wrap"><button class="primary grow" data-care-ok>D’accord</button><button data-care-ok data-goal-stab>Rester stable</button></div>',
       ),
     );
+  // 3.29.0 : « surtout le biberon » pouvait vouloir dire « mon lait, tiré ». On fait vérifier une fois.
+  if (data.meta.tireLait && isBreastfeeding())
+    b.push(
+      banner(
+        'info',
+        'info',
+        'Tu tires ton lait ? Il compte autant que le lait donné au sein, même au biberon. Vérifie ta réponse à « Quel lait boit ton bébé ? » : si l’app compte trop peu, ton budget est trop bas.',
+        `<div class="row wrap">${toProfile('Vérifier ma réponse')}<button data-lait-ok>C’est bon</button></div>`,
+      ),
+    );
   // une seule fois : le mois remplace le choix « 0 à 6 mois / 7 mois et plus », qui ne changeait jamais seul
   if (p.done && isBreastfeeding() && birthMonths(p) === null && !data.meta.birthAsked)
     b.push(
@@ -119,8 +129,10 @@ function careBanners() {
 }
 document.addEventListener('click', (e) => {
   const ok = e.target.closest('[data-care-ok]'),
-    no = e.target.closest('[data-birth-no]');
-  if (!ok && !no) return;
+    no = e.target.closest('[data-birth-no]'),
+    lait = e.target.closest('[data-lait-ok]');
+  if (!ok && !no && !lait) return;
+  if (lait) delete data.meta.tireLait;
   if (ok) delete data.meta.careNotice;
   if (no) data.meta.birthAsked = true;
   save();

@@ -18,9 +18,9 @@ const SOURCES = [
     s: [['National Academies (États-Unis et Canada), 2023', 'https://www.nationalacademies.org/read/26818/chapter/7']],
   },
   {
-    t: 'Allaitement mixte (sein et lait en poudre)',
-    v: 'Surtout le sein : 75 % du supplément. Moitié-moitié : 50 %. Surtout le biberon : 25 %.',
-    n: 'Moins de lait produit demande moins d’énergie. Dans une étude, les bébés nourris en partie au sein buvaient en moyenne les trois quarts du lait des bébés nourris seulement au sein. Les parts de 50 % et 25 % sont notre estimation.',
+    t: 'Allaitement mixte (ton lait et lait en poudre)',
+    v: 'Surtout ton lait : 75 % du supplément. Moitié-moitié : 50 %. Surtout du lait en poudre : 25 %.',
+    n: 'C’est la quantité de lait que tu produis qui compte, au sein ou au tire-lait. Dans une étude, les bébés nourris en partie au sein buvaient en moyenne les trois quarts du lait des bébés nourris seulement au sein. Les parts de 50 % et 25 % sont notre estimation.',
     ok: false,
     s: [['Haisma et collègues, 2003', 'https://www.nature.com/articles/1601735']],
   },

@@ -75,7 +75,7 @@ const PROFILE_FIELDS = [
     show: (p) => p.sexe === 'F',
     get: (p) => recentBirth(p),
   },
-  {k: 'allaitement', label: 'J’allaite', type: 'yesno', show: (p) => p.sexe === 'F'},
+  {k: 'allaitement', label: 'J’allaite ou je tire mon lait', type: 'yesno', show: (p) => p.sexe === 'F'},
   // le mois suffit : pas de jour, on garde le moins possible d'informations
   {
     k: 'bebeNaissance',
@@ -85,14 +85,15 @@ const PROFILE_FIELDS = [
   },
   {
     k: 'allaitementType',
-    label: 'Allaitement',
+    // c'est le lait PRODUIT qui coûte de l'énergie, au sein ou tiré : on demande quel lait, pas quel contenant
+    label: 'Quel lait boit ton bébé ?',
     type: 'select',
     show: (p) => p.sexe === 'F' && p.allaitement,
     opts: [
-      ['exclusif', 'Au sein, sans lait en poudre'],
-      ['partiel', 'Mixte : surtout le sein'],
-      ['moitie', 'Mixte : moitié sein, moitié biberon'],
-      ['biberon', 'Mixte : surtout le biberon'],
+      ['exclusif', 'Seulement mon lait (au sein ou tiré)'],
+      ['partiel', 'Surtout mon lait, un peu de lait en poudre'],
+      ['moitie', 'Moitié mon lait, moitié lait en poudre'],
+      ['biberon', 'Surtout du lait en poudre'],
     ],
   },
   {k: 'grossesse', label: 'Je suis enceinte', type: 'yesno', show: (p) => p.sexe === 'F'},
@@ -339,6 +340,7 @@ function applyProfile(res) {
     data.meta.profileChangedAt = data.profile.updatedAt;
   delete data.meta.laitStage; // réponse changée par la personne : pas d'annonce automatique
   delete data.meta.careNotice;
+  delete data.meta.tireLait; // réponse revue
   delete data.meta.plusTard; // profil revu : plus de rappel
   save();
 }
