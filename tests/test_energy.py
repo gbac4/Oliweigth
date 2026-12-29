@@ -1,5 +1,5 @@
 """Fiche #21 : calories personnalisées (Mifflin-St Jeor) et nombre de repas."""
-from conftest import fixture, load_state, state
+from conftest import onboard, fixture, load_state, state
 
 
 def base(**p):
@@ -96,13 +96,15 @@ def test_onboarding_hides_breastfeeding_for_men(page):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.wait_for_timeout(300)
-    assert page.is_hidden("#ob-allaitement")
-    page.select_option("#ob-sexe", "F")
+    who = dict(prenom="T", age="30", taille="170", startWeight="90")
+    onboard(page, until="bebe", sexe="F", **who)
     assert page.is_visible("#ob-allaitement") and page.is_hidden("#ob-bebeNaissance")
     page.select_option("#ob-allaitement", "oui")
     assert page.is_visible("#ob-bebeNaissance")
-    page.select_option("#ob-sexe", "H")
-    assert page.is_hidden("#ob-allaitement")
+    page.click("#obBack")
+    page.click("#obBack")
+    onboard(page, until="sante", sexe="H", **who)
+    assert "Étape 3 sur 6" in page.inner_text("#obStep")  # pas de page bébé pour un homme
 
 
 def test_all_done_only_marks_kept_meals(page):

@@ -2,6 +2,13 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.27.0 — 2026-12-28 (inscription par pages)
+- Bienvenue, puis 7 pages au plus : toi, ton corps, grossesse et bébé, ta santé, ton objectif, tes goûts, ta cuisine. À la fin, « C’est prêt » montre le budget et les sources.
+- Une page sans objet est sautée : pas de page bébé pour un homme, pas d’objectif pendant la grossesse ou avec une maladie à faire suivre.
+- Étape en cours affichée, bouton Retour (aussi celui du téléphone), réponses gardées si l’app se ferme.
+- « Plus tard » sur Tes goûts et Ta cuisine seulement, avec un rappel à partir du lendemain.
+- L’accueil dit où vont les réponses, y compris avec la synchronisation.
+
 ## 3.26.0 — 2026-12-28 (sécurité santé)
 - Antécédents de troubles alimentaires : menus et recettes seulement. Ni calories, ni poids, ni objectif, ni rappel de pesée. Les données déjà notées sont gardées.
 - Maladie des reins, ou diabète avec médicaments (ou sans réponse) : poids stable jusqu’à l’accord du médecin ou de la diététiste, à indiquer dans le profil.

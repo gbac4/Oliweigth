@@ -1,19 +1,12 @@
 """Fiche #3 : banque de recettes, filtres et menus proposés selon le profil."""
-from conftest import fixture, load_state, state
+from conftest import onboard, fixture, load_state, state
 
 
 def new_user(page, **extra):
     page.evaluate("localStorage.clear()")
     page.reload()
     page.wait_for_timeout(300)
-    page.fill("#ob-prenom", "Test")
-    page.fill("#ob-age", "35")
-    page.select_option("#ob-sexe", "F")
-    page.fill("#ob-taille", "165")
-    page.fill("#ob-startWeight", "90")
-    for k, v in extra.items():
-        page.fill(f"#ob-{k}", v)
-    page.click("#obSave")
+    onboard(page, prenom="Test", age="35", sexe="F", taille="165", startWeight="90", **extra)
 
 
 def test_bank_has_recipes_with_metadata(page):
