@@ -97,7 +97,7 @@ function renderToday() {
     nextIdx = selectedDate === t ? slots.findIndex((_, i) => act.includes(i) && !l.meals[i]?.status) : -1,
     nb = mealCount(selectedDate);
   $('todayMeals').innerHTML =
-    `<div class="mealcount" role="group" aria-label="Nombre de repas ce jour-là"><span class="small muted">Repas ce jour-là :</span>${[3, 4, 5].map((n) => `<button type="button" data-mealcount="${n}" class="${n === nb ? 'active' : ''}" aria-pressed="${n === nb}">${n}</button>`).join('')}${pf !== 1 ? `<span class="small muted">portions ×${fr(pf, 2)}</span>` : ''}</div>` +
+    `<div class="mealcount" role="group" aria-label="Nombre de repas ce jour-là"><span class="small muted">Repas ce jour-là :</span>${[3, 4, 5].map((n) => `<button type="button" data-mealcount="${n}" class="${n === nb ? 'active' : ''}" aria-pressed="${n === nb}">${n}</button>`).join('')}${pf !== 1 ? `<span class="small muted chiffres">portions ×${fr(pf, 2)}</span>` : ''}</div>` +
     slots
       .map((code, i) => {
         if (!act.includes(i)) return '';
@@ -121,7 +121,7 @@ function renderToday() {
         const [slotName, slotTime] = SLOTS[i].split(' · '),
           isNext = i === nextIdx,
           open = openMeals.has(i);
-        return `<article class="tl-item meal-card st-${v.status || 'todo'} ${isNext ? 'is-next' : ''}" data-meal="${i}"><div class="tl-time">${esc(slotTime || '')}</div><button type="button" class="tl-check ${v.status === 'done' ? 'on' : ''}" data-quick="done" aria-pressed="${v.status === 'done'}" aria-label="${v.status === 'done' ? 'Annuler : ' : 'Marquer comme respecté : '}${esc(mealName(m))}"></button><div class="tl-card"><div class="tl-head"><button type="button" class="tl-open" data-open aria-expanded="${open}">${mealThumb(m)}<span class="tl-txt"><span class="tl-slot">${esc(slotName)} · ${fmtK(mealKcal(code, v, selectedDate, i))} kcal</span><span class="tl-name">${esc(mealName(m))}</span>${v.status || isNext ? `<span class="tl-tag">${esc(v.status ? STATUS_LABEL[v.status] : 'Maintenant')}</span>` : ''}</span></button></div><div class="tl-body ${open ? '' : 'hidden'}">${renameHTML(m)}${photoBlock(m)}${!isMine && scale !== 1 ? `<div class="small muted">Quantités ajustées pour ton budget du jour (≈ ${fmtK(dayGoal(selectedDate))} kcal)${red ? ` · −${fmtK(red)} kcal de rééquilibrage` : ''}.</div>` : ''}<div class="meal-detail">${esc(detail)}</div>${l.snackDeal?.[i] === 'skip' && red ? '<div class="small muted">Collation sautée pour rééquilibrer ta journée.</div>' : l.snackDeal?.[i] === 'half' && red ? '<div class="small muted">Collation réduite de moitié pour rééquilibrer ta journée.</div>' : ''}${isMine && mode !== 'fit' ? snackOfferHTML(selectedDate) + (uncompensated(selectedDate) ? `<div class="small muted">${fmtK(uncompensated(selectedDate))} kcal non compensés aujourd’hui : ce n’est pas grave une fois.</div>` : '') : ''}${!isMine && scale !== 1 && detail !== m.details ? `<div class="small muted">Menu d’origine : ${esc(m.details)}</div>` : ''}${ingredientBlock(code, m, i, base[i])}${
+        return `<article class="tl-item meal-card st-${v.status || 'todo'} ${isNext ? 'is-next' : ''}" data-meal="${i}"><div class="tl-time">${esc(slotTime || '')}</div><button type="button" class="tl-check ${v.status === 'done' ? 'on' : ''}" data-quick="done" aria-pressed="${v.status === 'done'}" aria-label="${v.status === 'done' ? 'Annuler : ' : 'Marquer comme respecté : '}${esc(mealName(m))}"></button><div class="tl-card"><div class="tl-head"><button type="button" class="tl-open" data-open aria-expanded="${open}">${mealThumb(m)}<span class="tl-txt"><span class="tl-slot">${esc(slotName)} · ${fmtK(mealKcal(code, v, selectedDate, i))} kcal</span><span class="tl-name">${esc(mealName(m))}</span>${v.status || isNext ? `<span class="tl-tag">${esc(v.status ? STATUS_LABEL[v.status] : 'Maintenant')}</span>` : ''}</span></button></div><div class="tl-body ${open ? '' : 'hidden'}">${renameHTML(m)}${photoBlock(m)}${!isMine && scale !== 1 ? `<div class="small muted chiffres">Quantités ajustées pour ton budget du jour (≈ ${fmtK(dayGoal(selectedDate))} kcal)${red ? ` · −${fmtK(red)} kcal de rééquilibrage` : ''}.</div>` : ''}<div class="meal-detail">${esc(detail)}</div>${l.snackDeal?.[i] === 'skip' && red ? '<div class="small muted">Collation sautée pour rééquilibrer ta journée.</div>' : l.snackDeal?.[i] === 'half' && red ? '<div class="small muted">Collation réduite de moitié pour rééquilibrer ta journée.</div>' : ''}${isMine && mode !== 'fit' ? snackOfferHTML(selectedDate) + (uncompensated(selectedDate) ? `<div class="small muted">${fmtK(uncompensated(selectedDate))} kcal non compensés aujourd’hui : ce n’est pas grave une fois.</div>` : '') : ''}${!isMine && scale !== 1 && detail !== m.details ? `<div class="small muted chiffres">Menu d’origine : ${esc(m.details)}</div>` : ''}${ingredientBlock(code, m, i, base[i])}${
           opts.length > 1 || mine.length
             ? `<div class="field" style="margin-top:-4px"><label class="small muted">Changer de plat</label><select data-alt><optgroup label="Plats équivalents (calories proches)">${opts
                 .filter((c) => !isCustomCode(c))
@@ -171,13 +171,20 @@ function renderToday() {
     [hh, mm] = String(s.reminderTime || '20:00')
       .split(':')
       .map(Number);
+  const calme = sansChiffres(); // ni pesée, ni rappel de suivi, ni « cuisine fermée »
   if (
+    !calme &&
     selectedDate === t &&
     !isComplete(l, t) &&
     (now.getHours() > hh || (now.getHours() === hh && now.getMinutes() >= mm))
   )
     b.push(banner('', 'clock', 'C’est l’heure de noter ta journée : il reste des repas sans statut.'));
-  if (selectedDate === t && dateObj(t).getDay() === num(s.weighDay) && !data.weights.some((w) => w.date === t))
+  if (
+    !calme &&
+    selectedDate === t &&
+    dateObj(t).getDay() === num(s.weighDay) &&
+    !data.weights.some((w) => w.date === t)
+  )
     b.push(
       banner(
         'info',
@@ -186,7 +193,7 @@ function renderToday() {
         '<button data-goto="weigh">Aller à la pesée</button>',
       ),
     );
-  if (selectedDate === t && dateObj(t).getDay() === 0)
+  if (!calme && selectedDate === t && dateObj(t).getDay() === 0)
     b.push(
       banner(
         'info',
@@ -222,7 +229,7 @@ function renderToday() {
     const [ch, cm] = String(s.cutoffTime || '21:00')
       .split(':')
       .map(Number);
-    if (selectedDate === t && (now.getHours() > ch || (now.getHours() === ch && now.getMinutes() >= cm)))
+    if (!calme && selectedDate === t && (now.getHours() > ch || (now.getHours() === ch && now.getMinutes() >= cm)))
       b.push(
         banner(
           'info',

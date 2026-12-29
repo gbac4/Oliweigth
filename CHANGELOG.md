@@ -2,6 +2,14 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.26.0 — 2026-12-28 (sécurité santé)
+- Antécédents de troubles alimentaires : menus et recettes seulement. Ni calories, ni poids, ni objectif, ni rappel de pesée. Les données déjà notées sont gardées.
+- Maladie des reins, ou diabète avec médicaments (ou sans réponse) : poids stable jusqu’à l’accord du médecin ou de la diététiste, à indiquer dans le profil.
+- Après un accouchement : aucune perte visée jusqu’à la fin du mois suivant, avec ou sans allaitement.
+- Mois de l’accouchement au lieu de « 0 à 6 mois / 7 mois et plus » : les calories du lait suivent l’âge du bébé toutes seules, avec un message.
+- Profils existants : l’ancienne réponse est gardée, le mois est demandé une seule fois.
+- Contrôle automatique du code avant chaque envoi (tools/avant-envoi.sh).
+
 ## 3.25.0 — 2026-12-28 (allaitement : calories du lait et sources)
 - Budget en allaitement : l’énergie du lait est comptée avec les tables de 2023, +540 kcal par jour de 0 à 6 mois (avant : +330) et +380 à partir de 7 mois (avant : +400). Avant, la perte pouvait dépasser le rythme prévu.
 - Allaitement mixte : 3 choix (surtout le sein, moitié-moitié, surtout le biberon) au lieu d’un seul. « Partiel » devient « surtout le sein » et compte 75 % du supplément au lieu de 50 %.

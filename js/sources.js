@@ -47,6 +47,37 @@ const SOURCES = [
     ],
   },
   {
+    t: 'Après un accouchement',
+    v: 'Aucune perte visée jusqu’à la fin du mois suivant.',
+    n: 'Les études sur la perte de poids pendant l’allaitement commencent environ quatre semaines après l’accouchement. L’app ne demande pas le jour exact, donc elle attend un peu plus : c’est notre choix de prudence.',
+    ok: false,
+    s: [['Lovelady et collègues, 2000', 'https://www.nejm.org/doi/full/10.1056/NEJM200002173420701']],
+  },
+  {
+    t: 'Diabète avec médicaments',
+    v: 'Poids stable jusqu’à l’accord de ton médecin ou de ta diététiste.',
+    n: 'Avec l’insuline et certains comprimés, sauter ou retarder un repas peut faire trop baisser le sucre dans le sang. La règle de l’app est un choix de prudence.',
+    ok: false,
+    s: [
+      [
+        'Diabète Québec, hypoglycémie',
+        'https://santemonteregie.qc.ca/sites/default/files/2023/09/Diab%C3%A8te%20Qu%C3%A9bec_Hypoglyc%C3%A9mie.pdf',
+      ],
+    ],
+  },
+  {
+    t: 'Maladie des reins',
+    v: 'Poids stable jusqu’à l’accord de ton médecin ou de ta diététiste.',
+    n: 'L’alimentation doit être adaptée à chaque personne par une diététiste. La règle de l’app est un choix de prudence.',
+    ok: false,
+    s: [
+      [
+        'NIDDK, États-Unis (en anglais)',
+        'https://www.niddk.nih.gov/health-information/communication-programs/nkdep/identify-manage-patients/manage-ckd/slow-progression-reduce-complications',
+      ],
+    ],
+  },
+  {
     t: 'Calories des aliments',
     v: 'Fichier canadien sur les éléments nutritifs (Santé Canada) et table de la FAO pour l’Afrique de l’Ouest (2019).',
     n: 'Les calories d’un plat restent une estimation : elles changent avec l’huile, la cuisson et la portion.',
@@ -80,11 +111,11 @@ function renderSources() {
 }
 /* Annonce unique aux personnes qui allaitent déjà : leur budget change avec la 3.25.0 */
 function milkNoticeBanner() {
-  if (!data.meta.laitNotice || !isBreastfeeding() || isPaused()) return '';
+  if (!data.meta.laitNotice || !isBreastfeeding() || isPaused() || careKey()) return '';
   const e = energyBreakdown();
   if (!e) return '';
   const p = prof(),
-    m0 = e.tdee + (p.bebeAge === '7+' ? 400 : 330) * (p.allaitementType === 'partiel' ? 0.5 : 1),
+    m0 = e.tdee + (babyAge(p) === '7+' ? 400 : 330) * (p.allaitementType === 'partiel' ? 0.5 : 1),
     d0 = Math.min((weeklyLoss() * KCAL_PER_KG) / 7, m0 * 0.25, 500),
     old = Math.max(kcalMin(), Math.round((m0 - d0 + e.adj) / 10) * 10);
   if (old === e.target) return '';

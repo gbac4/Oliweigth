@@ -15,6 +15,7 @@ const PROFILE_FIELDS = [
     label: 'Ton objectif',
     type: 'select',
     def: 'perdre',
+    show: (p) => !hasTca(p),
     opts: [
       ['perdre', 'Perdre du poids'],
       ['stabiliser', 'Stabiliser mon poids'],
@@ -42,7 +43,7 @@ const PROFILE_FIELDS = [
     max: 400,
     step: 0.1,
     set: true,
-    show: (p) => p.objectif !== 'stabiliser',
+    show: (p) => p.objectif !== 'stabiliser' && !careKey(p),
   },
   {
     k: 'activite',
@@ -55,16 +56,20 @@ const PROFILE_FIELDS = [
       ['elevee', 'Élevée (sport presque tous les jours)'],
     ],
   },
-  {k: 'allaitement', label: 'J’allaite', type: 'yesno', show: (p) => p.sexe === 'F'},
   {
-    k: 'bebeAge',
-    label: 'Âge du bébé',
-    type: 'select',
-    show: (p) => p.sexe === 'F' && p.allaitement,
-    opts: [
-      ['0-6', '0 à 6 mois'],
-      ['7+', '7 mois et plus'],
-    ],
+    k: 'accouche',
+    label: 'As-tu accouché dans les 2 derniers mois ?',
+    type: 'yesno',
+    show: (p) => p.sexe === 'F',
+    get: (p) => recentBirth(p),
+  },
+  {k: 'allaitement', label: 'J’allaite', type: 'yesno', show: (p) => p.sexe === 'F'},
+  // le mois suffit : pas de jour, on garde le moins possible d'informations
+  {
+    k: 'bebeNaissance',
+    label: 'Mois de ton accouchement',
+    type: 'month',
+    show: (p) => p.sexe === 'F' && (p.allaitement || p.accouche),
   },
   {
     k: 'allaitementType',
@@ -92,6 +97,22 @@ const PROFILE_FIELDS = [
   },
   {k: 'pause', label: 'Je suis malade / en pause du programme', type: 'yesno'},
   {k: 'sante', label: 'Santé (coche ce qui s’applique)', type: 'checks', opts: HEALTH},
+  {
+    k: 'diabeteTraitement',
+    label: 'Diabète : prends-tu de l’insuline ou un médicament ?',
+    type: 'select',
+    show: (p) => (p.sante || []).includes('diabete'),
+    opts: [
+      ['oui', 'Oui'],
+      ['non', 'Non, aucun'],
+    ],
+  },
+  {
+    k: 'accordPro',
+    label: 'Mon médecin ou ma diététiste est d’accord pour que je perde du poids',
+    type: 'yesno',
+    show: (p) => needsPro(p),
+  },
   {k: 'medicaments', label: 'Médicaments réguliers (facultatif)', type: 'text', max: 120},
   {k: 'allergies', label: 'Allergies ou intolérances', type: 'text', max: 120, ph: 'Ex. arachide, lactose'},
   {
@@ -136,25 +157,56 @@ function profileFormHTML(prefix) {
 // Cases affichées selon les réponses (allaitement seulement pour une femme, etc.)
 function refreshProfileVisibility(root) {
   const v = (k) => root.querySelector(`[data-pf="${k}"]`)?.value,
-    p = {sexe: v('sexe'), allaitement: v('allaitement') === 'oui', objectif: v('objectif')};
+    p = {
+      sexe: v('sexe'),
+      allaitement: v('allaitement') === 'oui',
+      accouche: v('accouche') === 'oui',
+      objectif: v('objectif'),
+      sante: [...root.querySelectorAll('[data-pf=sante]:checked')].map((x) => x.value),
+      diabeteTraitement: v('diabeteTraitement'),
+      accordPro: v('accordPro') === 'oui',
+    };
   PROFILE_FIELDS.filter((f) => f.show).forEach((f) =>
     root.querySelector(`[data-fk="${f.k}"]`)?.classList.toggle('hidden', !f.show(p)),
   );
 }
 document.addEventListener('change', (e) => {
-  const k = e.target.dataset?.pf;
-  if (k === 'sexe' || k === 'allaitement' || k === 'objectif')
-    refreshProfileVisibility(e.target.closest('#obForm, #profileForm') || document);
+  const k = e.target.dataset?.pf,
+    root = e.target.closest?.('#obForm, #profileForm') || document;
+  // une maladie ajoutée ou un traitement changé : l'accord donné avant ne compte plus
+  if (
+    (k === 'sante' && e.target.checked && ['rein', 'diabete'].includes(e.target.value)) ||
+    k === 'diabeteTraitement'
+  ) {
+    const a = root.querySelector('[data-pf=accordPro]');
+    if (a) a.value = 'non';
+  }
+  if (e.target.dataset?.pfm) {
+    const box = e.target.closest('[data-fk]'),
+      y = box.querySelector('[data-pfm=a]').value,
+      m = box.querySelector('[data-pfm=m]').value;
+    box.querySelector('[data-pf]').value = y && m ? `${y}-${m}` : '';
+  }
+  if (['sexe', 'allaitement', 'accouche', 'objectif', 'sante', 'diabeteTraitement', 'accordPro'].includes(k))
+    refreshProfileVisibility(root);
 });
 function fieldHTML(f, prefix, p, s) {
   {
     const id = prefix + f.k,
-      v = f.set ? (s[f.k] ?? '') : (p[f.k] ?? f.def ?? ''),
+      v = f.get ? f.get(p) : f.set ? (s[f.k] ?? '') : (p[f.k] ?? f.def ?? ''),
       req = f.req ? ' <span class="muted">*</span>' : '';
     if (f.type === 'select')
       return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-pf="${f.k}"><option value="">—</option>${f.opts.map(([o, l]) => `<option value="${o}" ${v === o ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
     if (f.type === 'yesno')
       return `<div class="field"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-pf="${f.k}"><option value="non" ${v !== true ? 'selected' : ''}>Non</option><option value="oui" ${v === true ? 'selected' : ''}>Oui</option></select></div>`;
+    if (f.type === 'month') {
+      const [y, m] = String(v || '-').split('-'),
+        now = num(todayISO().slice(0, 4)),
+        opt = (o, l, cur) => `<option value="${o}" ${o === cur ? 'selected' : ''}>${l}</option>`,
+        months = Array.from({length: 12}, (_, i) => String(i + 1).padStart(2, '0')),
+        years = Array.from({length: 5}, (_, i) => String(now - i));
+      return `<div class="field"><label for="${id}">${esc(f.label)}</label><input type="hidden" data-pf="${f.k}" value="${esc(v)}"><div class="row"><select class="grow" id="${id}" data-pfm="m"><option value="">Mois</option>${months.map((o) => opt(o, esc(fmtDate(`2026-${o}-15`, {month: 'long'})), m)).join('')}</select><select class="grow" data-pfm="a" aria-label="Année"><option value="">Année</option>${years.map((o) => opt(o, o, y)).join('')}</select></div></div>`;
+    }
     if (f.type === 'checks')
       return `<div class="field"><label>${esc(f.label)}</label><div class="reason-list">${f.opts.map(([o, l]) => `<label><input type="checkbox" data-pf="${f.k}" value="${o}" ${(v || []).includes(o) ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div></div>`;
     if (f.type === 'textarea')
@@ -187,12 +239,26 @@ function readProfileForm(root) {
   });
   // cases sans objet : on ne garde pas de réponse cachée
   if (p.sexe !== 'F') Object.assign(p, {allaitement: false, grossesse: false});
+  if (p.sexe !== 'F' || (!p.allaitement && !p.accouche)) p.bebeNaissance = '';
+  else if (birthMonths(p) === null) {
+    // profil d'avant la 3.26.0 : l'ancienne réponse (0-6 / 7+) suffit, on ne bloque pas l'enregistrement
+    const old = data.profile || {};
+    if (p.bebeNaissance) errors.push('Mois de ton accouchement : il est dans le futur');
+    else if (p.accouche || !(old.allaitement && old.bebeAge)) errors.push('Mois de ton accouchement');
+  }
+  p.accouche = recentBirth(p);
   if (!p.allaitement) Object.assign(p, {bebeAge: '', allaitementType: ''});
+  else p.bebeAge = babyAge(p);
+  if (!(p.sante || []).includes('diabete')) p.diabeteTraitement = '';
+  if (!needsPro(p)) p.accordPro = false;
+  const care = careKey(p);
   if (p.age !== '' && p.age < 18) errors.push('Âge : OliWeight est réservé aux adultes (18 ans et plus)');
   if (p.taille && healthyMinFor(p.taille) === null) errors.push('Taille : en centimètres, par exemple 165');
   const min = healthyMinFor(p.taille);
   let safeTarget = null;
-  if (p.objectif === 'stabiliser') {
+  if (care) {
+    // aucun poids visé pour l'instant : on garde la réponse, sans la contrôler ni la demander
+  } else if (p.objectif === 'stabiliser') {
     s.targetWeight = '';
     // nouvel objectif : la fourchette part du poids du moment
     if ((data.profile || {}).objectif !== 'stabiliser')
@@ -234,11 +300,9 @@ function profileWarnings(p) {
     w.push(
       'Pendant la grossesse, on ne cherche pas à perdre du poids : fais valider ton alimentation par ton médecin ou ta sage-femme.',
     );
-  if ((p.sante || []).includes('tca'))
-    w.push(
-      'Avec des antécédents de troubles alimentaires, un programme de perte de poids doit être suivi par un professionnel de santé. Parles-en avant de commencer.',
-    );
-  if ((p.sante || []).some((x) => x !== 'tca') || p.medicaments)
+  const care = careText(p);
+  if (care) w.unshift(care);
+  if (!care && ((p.sante || []).length || p.medicaments))
     w.push(
       'Avec une maladie ou un traitement, fais valider le plan par ton médecin ou une diététiste (Santé811 au Canada).',
     );
@@ -250,6 +314,8 @@ function applyProfile(res) {
   Object.assign(data.settings, res.settings);
   if (JSON.stringify({...data.profile, updatedAt: 0}) !== JSON.stringify({...JSON.parse(before), updatedAt: 0}))
     data.meta.profileChangedAt = data.profile.updatedAt;
+  delete data.meta.laitStage; // réponse changée par la personne : pas d'annonce automatique
+  delete data.meta.careNotice;
   save();
 }
 /* ---------- Écran de premier lancement ---------- */
@@ -314,7 +380,12 @@ function profileBanners() {
         '<button data-goto="settings" data-sub="profil">Ouvrir mon profil</button>',
       ),
     );
-  if (p) profileWarnings(p).forEach((x) => b.push(banner('', 'info', esc(x))));
+  if (p) {
+    b.push(...careBanners());
+    profileWarnings(p)
+      .filter((x) => x !== careText(p))
+      .forEach((x) => b.push(banner('', 'info', esc(x))));
+  }
   return b;
 }
 function profileSummary() {
@@ -324,7 +395,7 @@ function profileSummary() {
   const F = Object.fromEntries(PROFILE_FIELDS.map((f) => [f.k, f]));
   return [
     `PROFIL : ${p.prenom || '—'}, ${p.sexe === 'H' ? 'homme' : p.sexe === 'F' ? 'femme' : '?'}, ${p.age || '?'} ans, ${p.taille || '?'} cm · ${defaultMealCount()} repas/jour · budget ${kcalTarget() ? fmtK(kcalTarget()) + ' kcal (calculé)' : 'manuel'} · activité ${lab(F.activite, p.activite) || '—'} · allaitement ${p.allaitement ? 'oui' : 'non'}${p.grossesse ? ' · ENCEINTE' : ''}`,
-    `   santé : ${(p.sante || []).map((x) => lab(F.sante, x)).join(', ') || 'rien de signalé'}${p.medicaments ? ' · médicaments : ' + p.medicaments : ''}${p.allergies ? ' · allergies : ' + p.allergies : ''}`,
+    `   santé : ${(p.sante || []).map((x) => lab(F.sante, x)).join(', ') || 'rien de signalé'}${careKey(p) ? ' · MODE ' + (careKey(p) === 'tca' ? 'MENUS SEULEMENT' : 'POIDS STABLE') : ''}${p.medicaments ? ' · médicaments : ' + p.medicaments : ''}${p.allergies ? ' · allergies : ' + p.allergies : ''}`,
     `   aime : ${p.aimes || '—'} · refuse : ${p.refuses || '—'} · budget ${lab(F.budget, p.budget) || '—'} · temps ${lab(F.temps, p.temps) || '—'} · foyer ${p.foyer || '?'}${p.deuxJours ? ' · cuisine pour 2 jours' : ''}`,
     '',
   ];

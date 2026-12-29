@@ -190,7 +190,7 @@ function renderCreator() {
   <h3 style="margin-top:14px">Après cuisson</h3>
   <div class="row wrap"><div class="field grow"><label for="crPot">Poids de la marmite cuite (g, sans la marmite)</label><input id="crPot" data-cr="potG" type="number" min="0" inputmode="numeric" value="${draft.potG || ''}" placeholder="Ex. 2700"></div>
   <div class="field grow"><label for="crParts">Ou nombre de parts égales</label><input id="crParts" data-cr="parts" type="number" min="1" inputmode="numeric" value="${draft.parts || ''}" placeholder="Ex. 18"></div></div>
-  <div class="alert info" id="crTotals">Marmite ≈ <b>${fmtK(t.kcal)} kcal</b> · ${t.prot} g de protéines${t.perG ? ` · ${fr(t.perG, 2)} kcal/g` : t.perPart ? ` · ${fmtK(t.perPart)} kcal la part` : ' · indique le poids cuit ou le nombre de parts'}</div>
+  <div class="alert info chiffres" id="crTotals">Marmite ≈ <b>${fmtK(t.kcal)} kcal</b> · ${t.prot} g de protéines${t.perG ? ` · ${fr(t.perG, 2)} kcal/g` : t.perPart ? ` · ${fmtK(t.perPart)} kcal la part` : ' · indique le poids cuit ou le nombre de parts'}</div>
   <div id="crErr" class="alert danger hidden" role="alert"></div>
   <div class="row wrap"><button class="primary grow" id="crSave">Enregistrer la recette</button><button id="crCancel">Annuler</button></div></div>`;
 }

@@ -98,9 +98,9 @@ def test_onboarding_hides_breastfeeding_for_men(page):
     page.wait_for_timeout(300)
     assert page.is_hidden("#ob-allaitement")
     page.select_option("#ob-sexe", "F")
-    assert page.is_visible("#ob-allaitement") and page.is_hidden("#ob-bebeAge")
+    assert page.is_visible("#ob-allaitement") and page.is_hidden("#ob-bebeNaissance")
     page.select_option("#ob-allaitement", "oui")
-    assert page.is_visible("#ob-bebeAge")
+    assert page.is_visible("#ob-bebeNaissance")
     page.select_option("#ob-sexe", "H")
     assert page.is_hidden("#ob-allaitement")
 

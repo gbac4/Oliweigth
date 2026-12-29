@@ -28,6 +28,10 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 | Perte maximale en allaitement | 0,5 kg/semaine | ⚠️ | S'appuie sur des études où ce rythme n'a pas nui à la croissance du bébé (Lovelady et al., *NEJM* 2000) | `rules.js` `maxLoss` |
 | Perte maximale hors allaitement | 1 % du poids, au plus 1 kg/semaine | ⚠️ | Repère courant (0,5 à 1 kg/semaine) | `rules.js` `maxLoss` |
 | Poids visé minimum | IMC de 18,5 | ✅ | Seuil d'insuffisance pondérale (OMS ; Santé Canada, lignes directrices pour la classification du poids chez les adultes, 2003). Limite : ce classement n'est pas prévu pour les femmes enceintes ou qui allaitent ; ici il sert seulement de plancher à l'objectif | `rules.js` `healthyMin` |
+| Troubles alimentaires | Ni calories ni poids affichés | ⚠️ choix de prudence | *Journal of Eating Disorders* 2024 (s40337-024-01069-x) : suivi du poids et des calories associé au risque, sens du lien non établi | `sante.js` |
+| Diabète avec médicaments | Poids stable jusqu'à l'accord d'un professionnel | ⚠️ choix de prudence | Diabète Québec, *Hypoglycémie* : repas sauté ou retardé, médicaments qui stimulent l'insuline ; Diabète Canada, lignes directrices 2018, hypoglycémie | `sante.js` |
+| Maladie des reins | Poids stable jusqu'à l'accord d'un professionnel | ⚠️ choix de prudence | NIDDK : diététiste spécialisée ; *American Family Physician*, mars 2025 | `sante.js` |
+| Repos après l'accouchement | Jusqu'à la fin du mois suivant | ⚠️ choix de prudence | Lovelady 2000 : programme commencé à 4 semaines ; Institute of Medicine 1991 : après le premier mois | `sante.js` `recentBirth` |
 | Zone tolérée au-dessus du budget | +150 kcal | ⚠️ | Choix d'affichage | `kcal.js` `ZONE_MIN` |
 | Calories de la marche | non ajoutées au budget | ⚠️ | Les montres surestiment la dépense (Shcherbina et al., 2017) | — |
 

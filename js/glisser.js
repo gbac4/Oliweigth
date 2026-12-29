@@ -8,7 +8,7 @@
    Le jour (Aujourd'hui) et les onglets Menus / Courses / Recettes se changent seulement au toucher. */
 const SWIPE = {edge: 30, min: 60, ratio: 2, ms: 700};
 function screenOrder() {
-  return [...document.querySelectorAll('.nav button')].map((b) => b.dataset.screen);
+  return [...document.querySelectorAll('.nav button')].filter((b) => b.offsetParent).map((b) => b.dataset.screen);
 }
 function swipeBlocked(el) {
   if (document.body.classList.contains('onboarding') || typing()) return true;

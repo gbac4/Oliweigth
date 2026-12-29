@@ -268,7 +268,7 @@ function renderMenus() {
         const code = arr[j] || '';
         const m = vMeal(code);
         const others = usedOn(code).filter((d) => d !== DAYS[day]);
-        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(mealName(m))}</div></div></div>${renameHTML(m)}${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="small me-text"><summary class="muted">${ico('pencil', 16)}Modifier les détails (les calories ne changent pas)</summary><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
+        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(mealName(m))}</div></div></div>${renameHTML(m)}${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="chiffres small me-text"><summary class="muted">${ico('pencil', 16)}Modifier les détails (les calories ne changent pas)</summary><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
       },
     ).join('')}</div></details>`;
   }).join('');

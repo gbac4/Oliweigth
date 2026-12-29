@@ -1917,3 +1917,25 @@ input[type='radio'] {
 .src-tag.ok {
   font-weight: 600;
 }
+
+/* v3.26.0 : mode sans calories ni poids (js/sante.js) */
+body.sans-chiffres .chiffres,
+body.sans-chiffres .is-stop,
+body.sans-chiffres #allDone,
+body.sans-chiffres .statuses,
+body.sans-chiffres .statuses ~ *,
+body.sans-chiffres [data-snack-offer] {
+  display: none !important;
+}
+/* le rond « fait » garde sa place dans la grille : le plat reste dans sa colonne */
+body.sans-chiffres .tl-check {
+  visibility: hidden;
+}
+body.sans-chiffres .nav {
+  grid-template-columns: repeat(3, 1fr);
+}
+body.sans-chiffres #today details.fold:not(.chiffres) {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}

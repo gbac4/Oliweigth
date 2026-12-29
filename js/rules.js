@@ -10,10 +10,11 @@ function isBreastfeeding() {
   return prof().allaitement === true && prof().sexe !== 'H';
 }
 function isPaused() {
-  return !!(prof().pause || prof().grossesse);
+  return !!(prof().pause || prof().grossesse || recentBirth());
 }
 function pauseReason() {
   if (prof().grossesse) return 'grossesse : pas de perte de poids visée';
+  if (recentBirth()) return 'repos après l’accouchement : ton corps récupère, aucune perte visée. Mange à ta faim';
   if (prof().pause) return 'pause (maladie ou autre) : alimentation normale, pas de déficit';
   return '';
 }
@@ -30,6 +31,7 @@ function maxLoss() {
 }
 // Fiche #34 : objectif choisi à l'inscription (perdre par défaut, pour les profils existants)
 function goal() {
+  if (careKey()) return 'stabiliser'; // santé : pas de perte visée (js/sante.js)
   const g = prof().objectif;
   return g === 'stabiliser' ? g : 'perdre';
 }
@@ -100,6 +102,11 @@ document.addEventListener('click', (e) => {
 });
 function ruleBanners() {
   const b = [];
+  if (sansChiffres()) {
+    if (typeof repReminders === 'function') b.push(...repReminders());
+    const sh = typeof shopBanner === 'function' ? shopBanner() : '';
+    return sh ? [...b, sh] : b;
+  }
   // fiche #50 : sécurité d'abord, la perte trop rapide en allaitement passe en tête
   const fl = typeof fastLossBanner === 'function' ? fastLossBanner() : '';
   if (fl) b.push(fl);
@@ -109,7 +116,7 @@ function ruleBanners() {
   if (hw) b.push(hw);
   if (isPaused())
     b.push(
-      `<div class="alert info banner">${ico('pause')}<div class="banner-body">Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. En cas de maladie, suis les conseils de ton médecin.</div></div>`,
+      `<div class="alert info banner">${ico('pause')}<div class="banner-body">Mode ${esc(pauseReason())}. Le compteur de calories sert seulement de repère. ${recentBirth() && !prof().pause ? 'Si quelque chose t’inquiète, parles-en à ton médecin ou à ta sage-femme.' : 'En cas de maladie, suis les conseils de ton médecin.'}</div></div>`,
     );
   if (typeof stabBanner === 'function') {
     const sb = stabBanner();

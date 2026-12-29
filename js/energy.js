@@ -14,7 +14,7 @@ const MILK_KCAL = {'0-6': 540, '7+': 380};
 // Part du lait maternel. « partiel » = surtout le sein : 603 contre 806 g/jour mesurés, soit 75 % (Haisma, 2003).
 const MILK_SHARE = {exclusif: 1, partiel: 0.75, moitie: 0.5, biberon: 0.25};
 function milkKcal(p) {
-  return Math.round((MILK_KCAL[p.bebeAge] || MILK_KCAL['0-6']) * (MILK_SHARE[p.allaitementType] || 1));
+  return Math.round((MILK_KCAL[babyAge(p)] || MILK_KCAL['0-6']) * (MILK_SHARE[p.allaitementType] || 1));
 }
 const KCAL_PER_KG = 7700;
 const ADJ_MAX = 300; // ajustement cumulé maximal, en plus ou en moins
@@ -290,6 +290,7 @@ function switchToStabilize(w) {
 }
 // En mode « perdre », poids visé atteint → proposer de stabiliser. En mode « stabiliser », hors fourchette → le dire.
 function stabBanner() {
+  if (isPaused()) return ''; // après un accouchement ou malade, le poids bouge : rien à dire
   const s = data.settings,
     cur = currentWeight();
   if (goal() === 'perdre') {
@@ -377,6 +378,7 @@ function computeRebalance(date) {
   let extra = act
     .filter(isFull)
     .reduce((t, i) => t + partsKcal(effCode(date, i), altParts(date, i)) - Math.round(plannedKcal(date, i) * pf(i)), 0);
+  if (sansChiffres()) extra = 0; // jamais de compensation dans ce mode
   // les réductions déjà faites sur des repas notés restent acquises
   const out = {};
   Object.entries(l.rebal || {}).forEach(([i, v]) => {
@@ -432,6 +434,7 @@ function computeRebalance(date) {
 }
 // excédent reçu des jours précédents : jour J−k donne au plus 100 kcal, à partir de son reste
 function carryIn(date) {
+  if (sansChiffres()) return 0; // jamais de compensation dans ce mode
   let c = 0;
   for (let k = 1; k <= CARRY_DAYS; k++) {
     const out = num(data.logs?.[shiftDate(date, -k)]?.carryOut);

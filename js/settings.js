@@ -29,6 +29,8 @@ function renderSettings() {
   if (typeof renderFeedback === 'function') renderFeedback();
 }
 function renderAll() {
+  syncCare();
+  applyCareUI();
   renderToday();
   renderMenus();
   renderWeights();
@@ -60,7 +62,13 @@ function renderSettingsList() {
     [
       p.prenom,
       p.age ? p.age + ' ans' : '',
-      p.objectif === 'stabiliser' ? 'Stabiliser' : s.targetWeight ? 'Viser ' + fr(s.targetWeight) + ' kg' : '',
+      hasTca(p)
+        ? ''
+        : goal() === 'stabiliser'
+          ? 'Stabiliser'
+          : s.targetWeight
+            ? 'Viser ' + fr(s.targetWeight) + ' kg'
+            : '',
     ]
       .filter(Boolean)
       .join(' · ') || 'À compléter',
@@ -125,6 +133,7 @@ function closeSettingsPage() {
   window.scrollTo(0, 0);
 }
 function goto(screen) {
+  if (sansChiffres() && (screen === 'weigh' || screen === 'progress')) screen = 'today';
   if (settingsPage) {
     const back = history.state?.set;
     closeSettingsPage();
