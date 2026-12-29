@@ -33,11 +33,23 @@ const PROFILE_FIELDS = [
       ['H', 'Homme'],
     ],
   },
-  {k: 'taille', label: 'Taille (cm)', type: 'number', min: 120, max: 230, req: true, ph: 'Ex. 165'},
-  {k: 'startWeight', label: 'Poids actuel (kg)', type: 'number', min: 30, max: 400, step: 0.1, set: true, req: true},
+  {k: 'taille', label: 'Taille', u: 'taille', seg: true, type: 'number', min: 120, max: 230, req: true, ph: 'Ex. 165'},
+  {
+    k: 'startWeight',
+    label: 'Poids actuel',
+    u: 'poids',
+    seg: true,
+    type: 'number',
+    min: 30,
+    max: 400,
+    step: 0.1,
+    set: true,
+    req: true,
+  },
   {
     k: 'targetWeight',
-    label: 'Poids visé (kg)',
+    label: 'Poids visé',
+    u: 'poids',
     type: 'number',
     min: 30,
     max: 400,
@@ -218,7 +230,9 @@ function fieldHTML(f, prefix, p, s) {
       f.type === 'number'
         ? ` min="${f.min}" max="${f.max}" step="${f.step || 1}" inputmode="${f.step ? 'decimal' : 'numeric'}"`
         : ` maxlength="${f.max}"`;
-    return `<div class="field"><label for="${id}">${esc(f.label)}${req}</label><input id="${id}" type="${f.type}" data-pf="${f.k}" value="${esc(v)}"${extra} placeholder="${esc(f.ph || '')}"></div>`;
+    const unit = f.u ? ` data-u="${f.u}" data-ueq data-ulabel="${esc(f.label)}"${f.seg ? ' data-useg' : ''}` : '',
+      lab = f.u === 'poids' ? ` (<span data-ulab>${uw()}</span>)` : '';
+    return `<div class="field"><label for="${id}">${esc(f.label)}${lab}${req}</label><input id="${id}" type="${f.type}" data-pf="${f.k}" value="${esc(v)}"${unit}${extra} placeholder="${esc(f.ph || '')}"></div>`;
   }
 }
 // Lit le formulaire ; renvoie {profile, settings, errors}
@@ -257,7 +271,8 @@ function readProfileForm(root) {
   if (!needsPro(p)) p.accordPro = false;
   const care = careKey(p);
   if (p.age !== '' && p.age < 18) err('age', 'Âge : OliWeight est réservé aux adultes (18 ans et plus)');
-  if (p.taille && healthyMinFor(p.taille) === null) err('taille', 'Taille : en centimètres, par exemple 165');
+  if (p.taille && healthyMinFor(p.taille) === null)
+    err('taille', isFt() ? 'Taille : vérifie les pieds et les pouces' : 'Taille : en centimètres, par exemple 165');
   const min = healthyMinFor(p.taille);
   let safeTarget = null;
   if (care || p.grossesse) {
@@ -270,13 +285,13 @@ function readProfileForm(root) {
   } else if (min !== null && s.startWeight && s.startWeight <= min)
     err(
       'targetWeight',
-      `Poids : tu es déjà au poids minimum sain pour ta taille (${fr(min)} kg). Choisis l’objectif « Stabiliser », et parles-en à ton médecin si tu veux perdre du poids`,
+      `Poids : tu es déjà au poids minimum sain pour ta taille (${kgT(safeKg(min))}). Choisis l’objectif « Stabiliser », et parles-en à ton médecin si tu veux perdre du poids`,
     );
   else if (min !== null && s.targetWeight !== '' && s.targetWeight < min) {
     safeTarget = min;
     err(
       'targetWeight',
-      `Poids visé : trop bas pour ta taille. Le minimum sain est ${fr(min)} kg. Pour en savoir plus, parles-en à ton médecin`,
+      `Poids visé : trop bas pour ta taille. Le minimum sain est ${kgT(safeKg(min))}. Pour en savoir plus, parles-en à ton médecin`,
     );
   } else if (s.targetWeight !== '' && s.startWeight !== '' && s.targetWeight >= s.startWeight)
     err('targetWeight', 'Poids visé : il doit être plus bas que le poids actuel');
@@ -290,9 +305,11 @@ function showProfileErrors(box, root, res) {
     b.type = 'button';
     b.dataset.fillTarget = '1';
     b.style.cssText = 'display:block;width:100%;margin-top:10px';
-    b.textContent = `Viser ${fr(res.safeTarget)} kg`;
+    b.textContent = `Viser ${kgT(safeKg(res.safeTarget))}`;
     b.addEventListener('click', () => {
-      root.querySelector('[data-pf="targetWeight"]').value = res.safeTarget;
+      const el = root.querySelector('[data-pf="targetWeight"]');
+      el.value = safeKg(res.safeTarget);
+      uRefresh(el);
       box.classList.add('hidden');
       toast('Poids visé corrigé.');
     });
@@ -346,6 +363,7 @@ function isNewUser() {
 function renderProfileCard() {
   if (!$('profileForm')) return;
   $('profileForm').innerHTML = profileFormHTML('pf-');
+  uRefreshAll($('profileForm'));
   const w = profileWarnings(data.profile || {});
   $('profileWarn').innerHTML = w.map((x) => `<div class="alert">${esc(x)}</div>`).join('') + regenButtonHTML();
 }

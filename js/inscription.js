@@ -73,6 +73,7 @@ function obRestore(v) {
     }
   });
   refreshProfileVisibility(root);
+  uRefreshAll(root);
 }
 // Pages utiles pour cette personne : au moins une question visible
 function obPages() {
@@ -119,6 +120,7 @@ function obCheck(keys) {
 function obNext(later) {
   const cur = OB_PAGES[ob.at];
   if (!obCheck(cur.keys)) return;
+  if (cur.id === 'corps' && askUnit($('ob-startWeight'), 0, $('ob-taille').value, () => obNext(later))) return;
   ob.later = ob.later.filter((x) => x !== cur.id);
   if (later) ob.later.push(cur.id);
   const pages = obPages(),
@@ -183,7 +185,7 @@ function obReady() {
         ? ''
         : goal() === 'stabiliser'
           ? 'Ce budget garde ton poids stable.'
-          : `Ce budget vise une perte douce, au plus ${fr(maxLoss())} kg par semaine.`,
+          : `Ce budget vise une perte douce, au plus ${kgT(maxLoss())} par semaine.`,
     budget =
       k === 'tca' || !e
         ? ''
@@ -235,6 +237,7 @@ function showOnboarding() {
   <button type="button" id="obLater" style="width:100%;margin-top:8px">Plus tard</button></div></div>`;
   document.body.classList.add('onboarding');
   document.querySelectorAll('.screen').forEach((x) => x.classList.toggle('active', x.id === 'onboarding'));
+  uRefreshAll($('obForm'));
   if (draft) obRestore(draft.v);
   const cur = draft && OB_PAGES[draft.at];
   obShow(cur && obPages().includes(cur) ? draft.at : -1, false);

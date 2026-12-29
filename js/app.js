@@ -334,12 +334,16 @@ $('addWeight').addEventListener('click', () => {
     toast('La date est dans le futur.');
     return;
   }
+  const past = sortedWeights().filter((w) => w.date !== date),
+    prev = past.length ? num(past[past.length - 1].kg) : num(data.settings.startWeight);
+  if (askUnit($('weightKg'), prev, prof().taille, () => $('addWeight').click())) return;
   data.weights = data.weights.filter((w) => w.date !== date);
   data.weights.push({date, kg, waist});
   save();
   renderWeights();
   $('weightKg').value = '';
   $('waist').value = '';
+  uRefreshAll($('weigh'));
   toast('Pesée enregistrée.');
   renderToday();
 });
@@ -364,7 +368,7 @@ $('saveSettings').addEventListener('click', () => {
   let msg = 'Réglages enregistrés.';
   if ($('targetWeight').value && tw !== num(s.targetWeight)) {
     if (min === null) msg = 'Indique d’abord ta taille dans Mon profil. Poids cible non changé.';
-    else if (tw < min) msg = `Minimum sain pour ta taille : ${fr(min)} kg. Poids cible non changé.`;
+    else if (tw < min) msg = `Minimum sain pour ta taille : ${kgT(safeKg(min))}. Poids cible non changé.`;
     else if (tw >= num(s.startWeight)) msg = 'Le poids cible doit être plus bas que le poids de départ.';
     else s.targetWeight = tw;
   }
@@ -723,6 +727,13 @@ $('profileSave').addEventListener('click', () => {
     showProfileErrors($('profileErr'), $('profileForm'), res);
     return;
   }
+  // le poids déjà enregistré n'est pas redemandé, seulement une nouvelle valeur
+  const sw = $('pf-startWeight');
+  if (
+    num(sw.value) !== num(data.settings.startWeight) &&
+    askUnit(sw, num(data.settings.startWeight), res.profile.taille, () => $('profileSave').click())
+  )
+    return;
   $('profileErr').classList.add('hidden');
   applyProfile(res);
   renderAll();

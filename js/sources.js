@@ -26,7 +26,7 @@ const SOURCES = [
   },
   {
     t: 'Perte de poids pendant l’allaitement',
-    v: 'Au plus 0,5 kg par semaine, environ 2 kg par mois.',
+    v: 'Au plus 0,5 kg (environ 1 lb) par semaine, soit environ 2 kg (4 lb) par mois.',
     n: 'Perdre plus vite est déconseillé après le premier mois. À ce rythme, les bébés d’une étude de 40 mères en surpoids ont grandi normalement.',
     ok: true,
     s: [

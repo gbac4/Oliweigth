@@ -61,7 +61,11 @@ function goalStats() {
   }
   const marks = [5, 10]
     .map((p) => ({label: `−${p} %`, kg: start * (1 - p / 100)}))
-    .concat([10, 20, 30, 40].filter((k) => k < total + 0.01).map((k) => ({label: `−${k} kg`, kg: start - k})));
+    .concat(
+      (isLb() ? [20, 40, 60, 80] : [10, 20, 30, 40])
+        .map((k) => ({label: `−${k} ${uw()}`, kg: start - (isLb() ? k * KG_PER_LB : k)}))
+        .filter((m) => start - m.kg < total + 0.01),
+    );
   marks.forEach((m) => {
     const hit = ws.find((w) => num(w.kg) <= m.kg + 1e-9 && !w.start);
     m.date = hit ? hit.date : null;
@@ -109,7 +113,7 @@ function weighMessage(today = todayISO()) {
 function weighMessageHTML() {
   const m = weighMessage();
   if (!m) return '';
-  const head = `<b>+${fr(m.diff)} kg ${esc(m.since)}.</b> `;
+  const head = `<b>+${kgT(m.diff)} ${esc(m.since)}.</b> `;
   if (m.kind === 'rapide')
     return banner(
       '',
@@ -136,7 +140,7 @@ function renderWeights() {
         .map((w, i) => {
           const prev = arr[arr.length - 2 - i],
             diff = prev ? num(w.kg) - num(prev.kg) : null;
-          return `<div class="history-row"><div><b>${esc(fmtDate(w.date, {day: 'numeric', month: 'long', year: 'numeric'}))}</b><div class="small muted">${w.start ? 'Poids de départ (Réglages)' : w.waist ? esc(w.waist) + ' cm de tour de taille' : ''}</div></div><b>${fr(num(w.kg))} kg</b><span class="small muted">${diff === null ? '—' : (diff > 0 ? '+' : '') + fr(diff) + ' kg'}</span>${w.start ? '<span></span>' : `<button data-delweight="${esc(w.date)}" aria-label="Supprimer la pesée du ${esc(w.date)}">✕</button>`}</div>`;
+          return `<div class="history-row"><div><b>${esc(fmtDate(w.date, {day: 'numeric', month: 'long', year: 'numeric'}))}</b><div class="small muted">${w.start ? 'Poids de départ (Réglages)' : w.waist ? esc(cmT(w.waist)) + ' de tour de taille' : ''}</div></div><b>${kgT(num(w.kg))}</b><span class="small muted">${diff === null ? '—' : (diff > 0 ? '+' : '') + kgT(diff)}</span>${w.start ? '<span></span>' : `<button data-delweight="${esc(w.date)}" aria-label="Supprimer la pesée du ${esc(w.date)}">✕</button>`}</div>`;
         })
         .join('')
     : '<div class="empty">Aucune pesée enregistrée.</div>';
@@ -149,14 +153,14 @@ function renderGoal() {
     $('goal').innerHTML = '<div class="empty">Indique le poids cible dans Réglages.</div>';
     return;
   }
-  $('goalTarget').textContent = `objectif ${fr(g.target)} kg`;
+  $('goalTarget').textContent = `objectif ${kgT(g.target)}`;
   $('goal').innerHTML =
-    `<div class="row between" style="margin-top:8px"><b>${fr(g.pct, 0)} % du chemin</b><span class="small muted">${fr(g.start)} → ${fr(g.target)} kg</span></div><div class="bar" style="margin:8px 0 14px"><i style="width:${g.pct}%"></i></div>
+    `<div class="row between" style="margin-top:8px"><b>${fr(g.pct, 0)} % du chemin</b><span class="small muted">${kgN(g.start)} → ${kgT(g.target)}</span></div><div class="bar" style="margin:8px 0 14px"><i style="width:${g.pct}%"></i></div>
  <details class="fold"><summary>Dates probables et étapes</summary><h3 style="margin-top:10px">Date probable</h3>
- <div class="row between" style="margin:6px 0"><span>Au rythme prévu (${fr(g.rate)} kg/sem.)</span><b>${g.planDate ? esc(fmtMonth(g.planDate)) : '—'}</b></div>
- <div class="row between" style="margin:6px 0"><span>À ton rythme réel${g.real !== null ? ` (${fr(g.real, 2)} kg/sem.)` : ''}</span><b>${g.realDate ? esc(fmtMonth(g.realDate)) : '—'}</b></div>
+ <div class="row between" style="margin:6px 0"><span>Au rythme prévu (${kgT(g.rate)}/sem.)</span><b>${g.planDate ? esc(fmtMonth(g.planDate)) : '—'}</b></div>
+ <div class="row between" style="margin:6px 0"><span>À ton rythme réel${g.real !== null ? ` (${kgT(g.real, 2)}/sem.)` : ''}</span><b>${g.realDate ? esc(fmtMonth(g.realDate)) : '—'}</b></div>
  <div class="small muted">${g.real === null ? 'Le rythme réel s’affiche après 3 pesées sur au moins 2 semaines.' : g.real > 1 ? '⚠️ Rythme réel trop rapide pour l’allaitement : on remonte les portions.' : g.real < 0.1 ? 'Le poids est stable pour l’instant : on ajustera les menus.' : ''} C’est une estimation : la perte ralentit souvent avec le temps, et le rythme sera revu avec le médecin après le sevrage.</div>
- <h3 style="margin-top:14px">Étapes</h3>${g.marks.map((m) => `<div class="row between" style="margin:6px 0"><span>${m.date ? '✅' : '⬜'} ${esc(m.label)} · ${fr(m.kg)} kg</span><span class="small muted">${m.date ? esc(fmtDate(m.date, {day: 'numeric', month: 'short'})) : ''}</span></div>`).join('')}</details>`;
+ <h3 style="margin-top:14px">Étapes</h3>${g.marks.map((m) => `<div class="row between" style="margin:6px 0"><span>${m.date ? '✅' : '⬜'} ${esc(m.label)} · ${kgT(m.kg)}</span><span class="small muted">${m.date ? esc(fmtDate(m.date, {day: 'numeric', month: 'short'})) : ''}</span></div>`).join('')}</details>`;
 }
 function drawChart() {
   const c = $('weightChart'),
@@ -187,12 +191,13 @@ function drawChart() {
     base = num(data.settings.startWeight, ws[0].kg),
     loss = weeklyLoss(),
     targetAt = (d) => base - loss * ((dateObj(d) - dateObj(start)) / 6048e5);
-  const vals = ws.map((w) => num(w.kg)).concat([base, targetAt(end)]),
+  const vals = ws.map((w) => toU(w.kg)).concat([toU(base), toU(targetAt(end))]),
     min = Math.floor(Math.min(...vals) - 1),
     max = Math.ceil(Math.max(...vals) + 1),
     step = Math.max(1, Math.ceil((max - min) / 6));
   const x = (d) => p.l + ((dateObj(d) - dateObj(start)) / 864e5 / span) * (W - p.l - p.r),
-    y = (v) => p.t + ((max - v) / (max - min)) * (H - p.t - p.b);
+    yU = (v) => p.t + ((max - v) / (max - min)) * (H - p.t - p.b), // valeur dans l'unité affichée
+    y = (kg) => yU(toU(kg));
   ctx.lineWidth = 1;
   ctx.strokeStyle = css('--line');
   ctx.fillStyle = css('--muted');
@@ -200,10 +205,10 @@ function drawChart() {
   ctx.textAlign = 'right';
   for (let v = min; v <= max; v += step) {
     ctx.beginPath();
-    ctx.moveTo(p.l, y(v));
-    ctx.lineTo(W - p.r, y(v));
+    ctx.moveTo(p.l, yU(v));
+    ctx.lineTo(W - p.r, yU(v));
     ctx.stroke();
-    ctx.fillText(v + ' kg', p.l - 6, y(v) + 4);
+    ctx.fillText(v + ' ' + uw(), p.l - 6, yU(v) + 4);
   }
   ctx.strokeStyle = css('--muted');
   ctx.setLineDash([5, 4]);

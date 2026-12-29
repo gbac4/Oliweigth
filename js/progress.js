@@ -73,18 +73,18 @@ function renderProgress() {
   const sr = goal() === 'stabiliser' ? stabRange() : null;
   $('kcalSuggest').innerHTML =
     (sr
-      ? `<div class="alert info">⚖️ Objectif <b>stabiliser</b> : ta fourchette est de <b>${fr(sr[0])} à ${fr(sr[1])} kg</b>. Une pesée en dehors n’est pas grave : c’est la tendance qui compte.</div>`
+      ? `<div class="alert info">⚖️ Objectif <b>stabiliser</b> : ta fourchette est de <b>${kgN(sr[0])} à ${kgT(sr[1])}</b>. Une pesée en dehors n’est pas grave : c’est la tendance qui compte.</div>`
       : '') + suggestionCard();
   $('progressKpis').innerHTML = [
     kp(
       'Poids actuel',
-      hasW || g.cur ? `${fr(g.cur)} kg` : '—',
-      g.cur ? `${g.lost >= 0 ? '−' : '+'}${fr(Math.abs(g.lost))} kg depuis le départ` : 'ajoute une pesée',
+      hasW || g.cur ? `${kgT(g.cur)}` : '—',
+      g.cur ? `${g.lost >= 0 ? '−' : '+'}${kgT(Math.abs(g.lost))} depuis le départ` : 'ajoute une pesée',
       g.lost > 0 ? 'good' : '',
     ),
     kp(
       'Rythme',
-      rate !== null ? `${fr(rate, 2)} kg/sem.` : `${fr(g.rate)} kg/sem.`,
+      rate !== null ? `${kgT(rate, 2)}/sem.` : `${kgT(g.rate)}/sem.`,
       rate === null
         ? 'prévu (réel après 3 pesées)'
         : rate > 1
@@ -141,7 +141,7 @@ function renderProgress() {
       weeks = (dateObj(b.date) - dateObj(a.date)) / 6048e5;
     if (weeks >= 0.5 && (num(a.kg) - num(b.kg)) / weeks > 1)
       alerts.push(
-        'Perte de plus de 1 kg par semaine entre les deux dernières pesées. On augmente un peu les portions : préviens Bertrand.',
+        `Perte de plus de ${kgT(1, 0)} par semaine entre les deux dernières pesées. On augmente un peu les portions : préviens Bertrand.`,
       );
   }
   const fl = st.dates.map((d) => data.logs[d]).filter((l) => l && num(l.feedsDay) + num(l.feedsNight) > 0);
@@ -174,7 +174,7 @@ function renderProgress() {
           (dateObj(ws[ws.length - 1].date) - dateObj(data.settings.startDate || ws[0].date)) / 6048e5,
         );
       $('weightTrendText').textContent =
-        `Depuis le départ : ${last - base > 0 ? '+' : ''}${fr(last - base)} kg${weeks >= 1 ? ` en ${fr(weeks, 0)} semaine${weeks >= 1.5 ? 's' : ''} (${fr((last - base) / weeks, 2)} kg/sem.)` : ''}.`;
+        `Depuis le départ : ${last - base > 0 ? '+' : ''}${kgT(last - base)}${weeks >= 1 ? ` en ${fr(weeks, 0)} semaine${weeks >= 1.5 ? 's' : ''} (${kgT((last - base) / weeks, 2)}/sem.)` : ''}.`;
     } else $('weightTrendText').textContent = '';
   }
   drawChart();

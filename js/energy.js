@@ -78,9 +78,9 @@ function energyText() {
   const rl = realisticLoss(),
     slow =
       rl !== null
-        ? ` Ton objectif de ${fr(weeklyLoss(), 2)} kg par semaine est trop rapide pour ton profil : au minimum sûr, le rythme réaliste est d’environ ${fr(rl, 2)} kg par semaine.`
+        ? ` Ton objectif de ${kgT(weeklyLoss(), 2)} par semaine est trop rapide pour ton profil : au minimum sûr, le rythme réaliste est d’environ ${kgT(rl, 2)} par semaine.`
         : '';
-  return `Calculé pour toi : ${fmtK(e.target)} kcal par jour (${parts.join(' ')}${e.floored ? ` ; remonté au minimum de ${fmtK(kcalMin())}` : ''}). Poids utilisé : ${fr(e.w)} kg, recalculé à chaque pesée.${slow}`;
+  return `Calculé pour toi : ${fmtK(e.target)} kcal par jour (${parts.join(' ')}${e.floored ? ` ; remonté au minimum de ${fmtK(kcalMin())}` : ''}). Poids utilisé : ${kgT(e.w)}, recalculé à chaque pesée.${slow}`;
 }
 /* ---------- Nombre de repas ---------- */
 function defaultMealCount() {
@@ -179,8 +179,8 @@ function kcalSuggestion(today = todayISO()) {
 function suggestionCard() {
   const s = kcalSuggestion();
   if (!s) return '';
-  const lost = `${s.loss >= 0 ? '−' : '+'}${fr(Math.abs(s.loss), 2)} kg par semaine`,
-    goalTxt = `${fr(weeklyLoss(), 2)} kg visés`;
+  const lost = `${s.loss >= 0 ? '−' : '+'}${kgT(Math.abs(s.loss), 2)} par semaine`,
+    goalTxt = `${kgT(weeklyLoss(), 2)} visés`;
   if (s.why === 'floor')
     return `<div class="alert info"><b>Rythme plus lent que prévu</b> (${lost}, ${goalTxt}). Ton budget est déjà au minimum sûr : on ne baisse pas. Ajoute de la marche, vérifie les extras et les portions, ou parles-en à une diététiste. <button data-kadj="0" style="margin-top:8px;width:100%">Compris</button></div>`;
   const txt =
@@ -297,14 +297,14 @@ function stabBanner() {
     const tw = num(s.targetWeight);
     if (atHealthyMin()) return ''; // healthyWeightBanner s'en charge
     if (!(tw >= 30) || !(cur > 0) || cur > tw || s.stabOfferDismissed === tw) return '';
-    return `<div class="alert banner">${ico('info')}<div class="banner-body">Tu as atteint ton poids visé (${fr(tw)} kg) ! On passe à l’objectif <b>stabiliser</b> : tu manges selon tes besoins et l’app surveille une fourchette de ±1 kg.<div class="row wrap" style="margin-top:8px"><button class="primary grow" data-goal-stab>Oui, stabiliser</button><button data-goal-stab-no>Continuer à perdre</button></div></div></div>`;
+    return `<div class="alert banner">${ico('info')}<div class="banner-body">Tu as atteint ton poids visé (${kgT(tw)}) ! On passe à l’objectif <b>stabiliser</b> : tu manges selon tes besoins et l’app surveille une fourchette de ±${kgT(STAB_RANGE, 0)}.<div class="row wrap" style="margin-top:8px"><button class="primary grow" data-goal-stab>Oui, stabiliser</button><button data-goal-stab-no>Continuer à perdre</button></div></div></div>`;
   }
   const r = stabRange();
   if (!r || !(data.weights || []).length) return '';
   if (cur > r[1])
-    return `<div class="alert banner">${ico('scale')}<div class="banner-body">Ton poids (${fr(cur)} kg) est au-dessus de ta fourchette (${fr(r[0])} à ${fr(r[1])} kg). Pas d’inquiétude pour une pesée : regarde la tendance sur 2 à 3 semaines.</div></div>`;
+    return `<div class="alert banner">${ico('scale')}<div class="banner-body">Ton poids (${kgT(cur)}) est au-dessus de ta fourchette (${kgN(r[0])} à ${kgT(r[1])}). Pas d’inquiétude pour une pesée : regarde la tendance sur 2 à 3 semaines.</div></div>`;
   if (cur < r[0])
-    return `<div class="alert banner">${ico('scale')}<div class="banner-body">Ton poids (${fr(cur)} kg) est sous ta fourchette (${fr(r[0])} à ${fr(r[1])} kg). Si ça continue, mange un peu plus : l’app te proposera un ajustement.</div></div>`;
+    return `<div class="alert banner">${ico('scale')}<div class="banner-body">Ton poids (${kgT(cur)}) est sous ta fourchette (${kgN(r[0])} à ${kgT(r[1])}). Si ça continue, mange un peu plus : l’app te proposera un ajustement.</div></div>`;
   return '';
 }
 document.addEventListener('click', (e) => {
