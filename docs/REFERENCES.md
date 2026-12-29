@@ -11,8 +11,8 @@ Toute modification d'une valeur ci-dessous passe par une PR qui met ce fichier �
 
 | Règle | Valeur | Statut | Source | Code |
 |---|---|---|---|---|
-| Besoins au repos | Mifflin-St Jeor | ✅ | Mifflin et al., *Am J Clin Nutr* 1990 ; recommandée par l'Academy of Nutrition and Dietetics | `energy.js` `energyBreakdown` |
-| Facteurs d'activité | 1,2 / 1,375 / 1,55 / 1,725 | ⚠️ | Usage courant, pas une norme officielle ; la personne choisit souvent un niveau trop haut | `energy.js` `ACTIVITY` |
+| Besoins de la journée | Équations 2023 selon sexe, âge, taille, poids et 4 niveaux d'activité (19 ans et plus) ; erreur moyenne 191 kcal (femmes), 266 (hommes) | ✅ ; ⚠️ à 18 ans | National Academies, *Dietary Reference Intakes for Energy* (2023), tableau S-3 ; Santé Canada, « Équations servant à estimer le besoin énergétique » | `energy.js` `dailyNeeds` |
+| Passage aux équations de 2023 | +150 kcal par semaine au maximum, arrêt à +1 kg | ⚠️ | Choix de l'app : éviter un saut de portions | `montee.js` |
 | Supplément d'allaitement | +540 kcal (0-6 mois), +380 (7 mois et +) : coût du lait | ✅ | National Academies, *Dietary Reference Intakes for Energy* (2023), chap. 5. La table retire 140 kcal puisées dans les réserves (0-6 mois) ; nous ne les retirons pas, car le déficit les compte déjà. Repère plus élevé : FAO/OMS/UNU 2004 (675 et 460 kcal). Aucune valeur au-delà de 12 mois dans la table : on garde 380 | `energy.js` `MILK_KCAL` |
 | Allaitement mixte | 75 % (surtout mon lait), 50 %, 25 % (surtout du lait en poudre) du supplément ; le lait tiré compte comme le lait au sein | ✅ 75 % ; ⚠️ 50 et 25 % | Haisma et al., *Eur J Clin Nutr* 2003 : 603 g de lait/jour en allaitement partiel contre 806 en exclusif, soit 75 %. L'énergie suit la quantité de lait (FAO/OMS/UNU 2004) ; les parts de 50 et 25 % sont déclarées par la personne | `energy.js` `MILK_SHARE` |
 | Énergie d'un kg perdu | 7 700 kcal | ✅ | Règle classique ; Hall (NIH) montre qu'elle surestime la perte à long terme, d'où l'ajustement du §3 | `energy.js` `KCAL_PER_KG` |

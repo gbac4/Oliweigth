@@ -6,7 +6,7 @@ from test_energy import base
 def small_profile():
     # petite femme peu active, sans allaitement, 1 kg/sem visé : le calcul tombe sous 1 500
     d = base(allaitement=False, age=40, taille=160, activite="sedentaire")
-    d["settings"]["startWeight"] = 70
+    d["settings"]["startWeight"] = 62
     d["settings"]["targetLoss"] = 1
     return d
 
@@ -53,8 +53,8 @@ def test_back_after_long_pause_returns_to_today(page):
 
 
 def test_needs_below_floor(page):
-    d = base(allaitement=False, age=45, taille=152, activite="sedentaire")
-    d["settings"]["startWeight"] = 62
+    d = base(allaitement=False, age=75, taille=145, activite="sedentaire")
+    d["settings"]["startWeight"] = 48
     load_state(page, d)
     assert page.evaluate("realisticLoss()") == 0
     assert "activité" in page.inner_text("#banners")

@@ -250,10 +250,17 @@ const PATCHES = [
     },
   },
   {
-    // 3.25.0 : le supplément d'allaitement change, on l'annonce une fois (js/sources.js)
+    // 3.25.0 : le supplément d'allaitement change ; js/montee.js part alors de l'ancien budget
     id: 'lait-2023',
     run: (d) => {
-      if (d.profile?.allaitement === true && d.profile.done) d.meta.laitNotice = true;
+      if (d.profile?.allaitement === true && d.profile.done) d.meta.laitVieux = true;
+    },
+  },
+  {
+    // 3.30.0 : formule de 2023, par étapes pour les profils en place (js/montee.js, au premier affichage)
+    id: 'formule-2023',
+    run: (d) => {
+      if (d.profile?.done) d.meta.formule = 'a-faire';
     },
   },
   {
