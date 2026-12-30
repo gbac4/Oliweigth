@@ -262,13 +262,17 @@ function renderMenus() {
   const today = String(dayIndex(todayISO()));
   $('menuDays').innerHTML = Array.from({length: 7}, (_, i) => {
     const day = String(i + 1),
-      arr = plan[day] || [];
-    return `<details class="day-panel" ${!w && day === today ? 'open' : ''}><summary>${mealThumb(vMeal(arr[4]))}<span class="dp-txt"><b>${DAYS[day]} ${fmtDate(shiftDate(st, i), {day: 'numeric'})}</b><span class="dp-meta">${esc(mealName(vMeal(arr[4])))} · ≈ ${fmtK(arr.reduce((t, c) => t + kcalOf(c, vMeal(c)), 0))} kcal</span></span></summary><div class="day-content">${repeatDayHTML(day)}${SLOTS.map(
+      arr = plan[day] || [],
+      date = shiftDate(st, i),
+      act = activeSlots(date),
+      f = arr.map((_, j) => (act.includes(j) ? menuFactor(w, date, j) : 1)),
+      k = arr.map((c, j) => Math.round(kcalOf(c, vMeal(c)) * f[j])); // portions de la personne, comme Aujourd'hui
+    return `<details class="day-panel" ${!w && day === today ? 'open' : ''}><summary>${mealThumb(vMeal(arr[4]))}<span class="dp-txt"><b>${DAYS[day]} ${fmtDate(shiftDate(st, i), {day: 'numeric'})}</b><span class="dp-meta">${esc(mealName(vMeal(arr[4])))} · ≈ ${fmtK(act.reduce((t, j) => t + (k[j] || 0), 0))} kcal</span></span></summary><div class="day-content">${repeatDayHTML(day)}${SLOTS.map(
       (slot, j) => {
         const code = arr[j] || '';
         const m = vMeal(code);
         const others = usedOn(code).filter((d) => d !== DAYS[day]);
-        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ≈ ${fmtK(kcalOf(code, m))} kcal${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(mealName(m))}</div></div></div>${renameHTML(m)}${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code)}${repeatMealHTML(day, j, code)}<details class="chiffres small me-text"><summary class="muted">${ico('pencil', 16)}Modifier les détails (les calories ne changent pas)</summary><div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
+        return `<div class="meal-edit"><div class="me-head">${mealThumb(m)}<div class="me-txt"><div class="me-meta">${esc(slot)} · ${act.includes(j) ? `≈ ${fmtK(k[j] || 0)} kcal` : `pas dans tes ${act.length} repas`}${others.length ? ' · aussi ' + esc(others.join(', ')) : ''}</div><div class="me-name">${esc(mealName(m))}</div></div></div>${renameHTML(m)}${photoRowHTML(m)}${replSelectHTML(vStart(), day, j, code, f[j])}${repeatMealHTML(day, j, code)}<details class="chiffres small me-text"><summary class="muted">${ico('pencil', 16)}Modifier les détails (les calories ne changent pas)</summary>${f[j] && f[j] !== 1 ? `<p class="small muted">Quantités de la recette de base. Pour toi, l’app les multiplie par ${fr(f[j], 2)}, comme dans Aujourd’hui.</p>` : ''}<div class="field"><label>Détails et portions</label><textarea data-menu-details="${day}-${j}" maxlength="900">${esc(m.details)}</textarea></div></details></div>`;
       },
     ).join('')}</div></details>`;
   }).join('');

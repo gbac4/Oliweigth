@@ -2,6 +2,10 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.30.1 — 2026-12-29 (calories des menus)
+- L’écran Menus montre les calories des portions de la personne, comme Aujourd’hui, pour toutes les semaines. Avant, il montrait la recette de base : le total ne suivait pas le budget.
+- Avec 3 ou 4 repas, les repas non prévus ne comptent plus dans le total du jour.
+
 ## 3.30.0 — 2026-12-29 (besoins mieux calculés)
 - Le budget utilise les équations de 2023 des National Academies, reprises par Santé Canada, pour les femmes et les hommes. L’ancien calcul comptait trop peu l’énergie d’une journée, surtout pour les personnes peu actives.
 - Profils déjà en place : le budget monte de 150 kcal par semaine au maximum, pas d’un coup. La montée s’arrête si le poids dépasse de plus de 1 kg celui du départ.

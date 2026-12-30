@@ -71,6 +71,24 @@ function planBaseFactor(w, date) {
 function repFactor(w, b) {
   return Math.min(...b.days.map((d) => planBaseFactor(w, dayDate(w.startDate, d))));
 }
+// Portion d'un repas dans l'écran Menus, pour n'importe quelle semaine : même calcul que l'écran Aujourd'hui (3.30.1)
+function menuFactor(w, date, slot) {
+  if (!w || w === data.current) return portionFactor(date, slot);
+  const day = String(dayIndex(date)),
+    plan = effPlan(w)[day] || [],
+    k = (i) => (plan[i] ? kcalOf(plan[i], mealOfWeek(w, plan[i])) : 0),
+    fx = {};
+  activeSlots(date).forEach((i) => {
+    const b = repBlockAt(w, day, i);
+    if (b) fx[i] = repFactor(w, b);
+  });
+  if (fx[slot] != null) return fx[slot];
+  const act = activeSlots(date),
+    fixedK = act.filter((i) => fx[i] != null).reduce((t, i) => t + k(i) * fx[i], 0),
+    free = act.filter((i) => fx[i] == null).reduce((t, i) => t + k(i), 0);
+  if (!fixedK || !(free > 0)) return planBaseFactor(w, date);
+  return clamp(Math.floor(((dayGoal(date) - fixedK) / free) * 20 + 1e-9) / 20, 0.6, 1.6);
+}
 // Repas à portion fixe ce jour-là (semaine en cours) : {créneau: facteur}
 function fixedSlots(date) {
   const w = data.current;
