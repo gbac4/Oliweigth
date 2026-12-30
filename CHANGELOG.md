@@ -2,6 +2,11 @@
 
 Format : une entrée par version publiée sur GitHub Pages. La version s'affiche dans Réglages, tout en bas.
 
+## 3.30.2 — 2026-12-29 (jours passés)
+- Un jour déjà noté garde son budget et son nombre de repas : ses calories ne changent plus quand le budget change.
+- Jours notés avant la montée du budget : l’app reprend l’ancien budget.
+- Progrès compare chaque jour à son propre budget.
+
 ## 3.30.1 — 2026-12-29 (calories des menus)
 - L’écran Menus montre les calories des portions de la personne, comme Aujourd’hui, pour toutes les semaines. Avant, il montrait la recette de base : le total ne suivait pas le budget.
 - Avec 3 ou 4 repas, les repas non prévus ne comptent plus dans le total du jour.

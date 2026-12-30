@@ -112,14 +112,15 @@ function defaultMealCount() {
 }
 function mealCount(date) {
   const o = num(data.logs[date]?.mealCount);
-  return o === 3 || o === 4 || o === 5 ? o : defaultMealCount();
+  if (o === 3 || o === 4 || o === 5) return o;
+  return (date < todayISO() && num(data.logs[date]?.nbRepas)) || defaultMealCount();
 }
 function activeSlots(date) {
   return MEAL_SLOTS[mealCount(date)];
 }
 // Total visé du jour : budget personnalisé, sinon les 5 repas prévus (rien ne change pour l'ancien fonctionnement)
 function dayGoal(date) {
-  const g = kcalTarget() ?? effCodes(date).reduce((t, c) => t + kcalOf(c), 0);
+  const g = dayBudget(date) ?? effCodes(date).reduce((t, c) => t + kcalOf(c), 0);
   // fiche #40 : un excédent des jours précédents est étalé ici, sans jamais passer sous le minimum
   const c = carryIn(date);
   return c ? Math.max(kcalMin(), g - c) : g;

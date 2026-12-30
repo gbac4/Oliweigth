@@ -17,7 +17,7 @@ function renderExtras() {
 function renderRing() {
   const d = selectedDate,
     {k, unknown} = eatenKcal(d),
-    lim = kcalLimit(),
+    lim = kcalLimit(d),
     plan = dayKcal(d),
     R = 88,
     C = 2 * Math.PI * R,

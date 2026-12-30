@@ -29,7 +29,9 @@ def test_budget_change_moves_the_menus(page):
     before = totals(page)
     page.evaluate("data.settings.kcalAdjust = -300; renderAll()")
     after = totals(page)
-    assert all(b < a for a, b in zip(before, after))
+    assert all(b < a for a, b in zip(before[3:], after[3:]))  # aujourd'hui (jeudi) et la suite
+    noted = page.evaluate("[0, 1, 2].map((i) => dayNoted(data.logs[shiftDate('2026-11-09', i)]))")
+    assert any(noted) and all(before[i] == after[i] for i in range(3) if noted[i])  # jours notés : figés (3.30.2)
 
 
 def test_meals_not_planned_are_marked(page):
