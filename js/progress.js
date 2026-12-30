@@ -18,7 +18,7 @@ function renderKcalBars() {
       const x = p.l + i * bw + bw * 0.18,
         w = bw * 0.64,
         col =
-          v > lim
+          v > kcalLimit(dates[i])
             ? 'var(--warn)'
             : v >= kcalMin()
               ? 'var(--brand)'
@@ -31,7 +31,7 @@ function renderKcalBars() {
   const logged = vals.filter((v) => v > 0),
     avg = logged.length ? logged.reduce((a, b) => a + b, 0) / logged.length : 0;
   $('kcalBarsText').textContent = logged.length
-    ? `Moyenne : ${fmtK(avg)} kcal par jour noté. Bande verte = zone visée (${fmtK(kcalMin())} à ${fmtK(lim)}), pointillés = limite à ne pas dépasser. Les jours en cours ne sont pas terminés.`
+    ? `Moyenne : ${fmtK(avg)} kcal par jour noté. Bande verte = zone visée (${fmtK(kcalMin())} à ${fmtK(lim)}), pointillés = limite d’aujourd’hui ; chaque jour est comparé à son propre budget. Les jours en cours ne sont pas terminés.`
     : 'Les barres apparaissent dès que des repas sont notés.';
 }
 /* ---------- Progrès ---------- */
