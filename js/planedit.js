@@ -17,14 +17,14 @@ function replOptions(code, slot) {
   opts.forEach(ensureMeal);
   return {opts, mine: customOptions(slot)};
 }
-function replSelectHTML(start, day, slot, code) {
+function replSelectHTML(start, day, slot, code, f = 1) {
   if (!code || slotLocked(dayDate(start, day), slot)) return '';
   const {opts, mine} = replOptions(code, slot);
   if (opts.length < 2 && !mine.length) return '';
   const o = opts
     .map(
       (c) =>
-        `<option value="${esc(c)}" ${c === code ? 'selected' : ''}>${c === code ? 'Prévu : ' : ''}${esc(mealName(vMeal(c)))} · ≈ ${fmtK(kcalOf(c, vMeal(c)))} kcal</option>`,
+        `<option value="${esc(c)}" ${c === code ? 'selected' : ''}>${c === code ? 'Prévu : ' : ''}${esc(mealName(vMeal(c)))} · ≈ ${fmtK(Math.round(kcalOf(c, vMeal(c)) * f))} kcal</option>`,
     )
     .join('');
   const m = mine.length
